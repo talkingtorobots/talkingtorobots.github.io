@@ -38,7 +38,14 @@ class Stint(BaseModel):
     capt: Optional[str] = None  # website-card caption (may contain HTML)
     topic: Optional[str] = None  # plain-text CV blurb
     thesis: Optional[str] = None  # formal thesis/dissertation title, phd alumni only
-    pos: Optional[str] = None  # next position, alumni only
+    # Where an alumnus is now -- kept current rather than frozen at the job they
+    # took straight out of the lab, since this is what the lab page shows.
+    pos: Optional[str] = None  # current position, alumni only
+    # The same employer as `pos`, spelled out for official forms (the NSF COA's
+    # Table 3/4 "Organizational Affiliation"). `pos` is a lab-page byline and
+    # abbreviates ("RS @ OpenAI"), so the COA reads `org` instead and falls back
+    # to yaml/affiliations.yaml when it is missing.
+    org: Optional[str] = None  # current employer, alumni only
     co: Optional[str] = None
     co_url: Optional[str] = None
 
@@ -52,6 +59,10 @@ class PersonRecord(BaseModel):
     # matches on -- publications.yaml, websites.yaml, the COA -- and only the
     # rendered author lists use `pubname`.
     pubname: Optional[str] = None
+    # Name and email as they should appear on official forms (the NSF COA). Only
+    # needed when they differ from, or aren't implied by, `name`.
+    legal_name: Optional[str] = None
+    email: Optional[str] = None
     url: Optional[str] = None
     pron: Optional[str] = None
     pic: Optional[str] = None

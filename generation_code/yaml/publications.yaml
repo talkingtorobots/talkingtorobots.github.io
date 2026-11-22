@@ -240,7 +240,7 @@
 - year: '2026'
   field: WS4
   type: Conference
-  title: "RobotArena $\\infty$: Scalable Robot Benchmarking via Real-to-Sim Translation"
+  title: "RobotArena ∞: Scalable Robot Benchmarking via Real-to-Sim Translation"
   onepager: true
   student: Yash Jangir
   authors:
@@ -335,7 +335,7 @@
   - Kai Huang
   - Joyce Chai
   - Zhenshan Bing
-  - Alois Knoll"
+  - Alois Knoll
   url: https://arxiv.org/abs/2312.10807
   venue: "International Journal of Robotics Research"
   venue_acr: "IJRR"

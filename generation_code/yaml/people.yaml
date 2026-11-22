@@ -13,6 +13,7 @@
     capt: Proactive Robotics
 - name: Yingshan Chang
   pron: she/her
+  email: yingshac@andrew.cmu.edu
   native: 常影杉
   pic: yingshanchang.jpg
   x: _Yingshan
@@ -25,6 +26,7 @@
     start: 2022
     capt: Generalization
     pos: Postdoc Univ of Amsterdam
+    org: University of Amsterdam
     year: 2026
     thesis: Generalization Beyond Observed Support
   - program: other
@@ -36,6 +38,7 @@
     topic: Multimodal Reasoning
 - name: Jared Fernandez
   pron: he/him
+  email: jaredfern@cmu.edu
   pic: jaredfernandez.webp
   x: FernJared
   url: https://www.jaredfern.com/
@@ -49,10 +52,12 @@
     start: 2020
     capt: Energy/Resource Efficiency
     pos: Postdoc @ Cornell
+    org: Cornell University
     thesis: "Towards Efficient & Sustainable AI: Workload Characterizations and Algorithmic Mitigations"
     year: 2026
 - name: Abitha Thankaraj
   pron: she/her
+  email: athankar@cs.cmu.edu
   native: അബിത തങ്കരാജ്
   pic: abithathankaraj.jpg
   x: abitha___
@@ -68,6 +73,8 @@
     co_url: https://zicokolter.com
 - name: Rosa Vitiello
   pron: she/her
+  legal_name: Rosanna Vitiello
+  email: rvitiell@andrew.cmu.edu
   native: Technically Rosanna
   pic: rosavitiello.jpg
   x: rosie_vitiello
@@ -184,6 +191,7 @@
     co_url: http://users.ece.cmu.edu/~fedder/
 - name: Vidhi Jain
   pron: she/her
+  email: vidhij@andrew.cmu.edu
   native: विधि जैन
   pic: vidhijain.webp
   x: viddivj
@@ -194,12 +202,14 @@
     status: alumni
     dept: RI
     capt: Life is multimodal, your robot instructions better be too
-    pos: RS @ OpenAI
+    pos: Google
+    org: Google
     start: 2021
     year: 2025
     thesis: Lowering Barriers in Human-Robot Communication
 - name: So Yeon Min
   pron: she/her
+  email: soyeonm@andrew.cmu.edu
   native: 민소연
   pic: soyeonmin.webp
   x: SoYeonTiffMin
@@ -213,11 +223,13 @@
     co_url: https://www.cs.cmu.edu/~rsalakhu/
     capt: Models don't know what they don't know
     pos: RS @ Microsoft
+    org: Microsoft
     start: 2021
     year: 2025
     thesis: Situated Instruction Following
 - name: Hao Zhu
   pron: he/him/他
+  email: hzhu2@andrew.cmu.edu
   native: 朱昊
   pic: haozhu.jpg
   x: _Hao_Zhu
@@ -227,7 +239,8 @@
   - program: phd
     status: alumni
     dept: LTI
-    pos: Postdoc @ Stanford
+    pos: Thinking Machines Lab
+    org: Thinking Machines Lab
     start: 2019
     year: 2024
     thesis: 'Artificial Social Intelligence: Challenges, Environments, and Mechanisms'

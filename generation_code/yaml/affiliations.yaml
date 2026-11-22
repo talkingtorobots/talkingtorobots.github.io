@@ -1,3 +1,6 @@
+- affiliation: Carnegie Mellon University
+  name: Aarav Bajaj
+  scholar_id: null
 - affiliation: Hello Robot, Inc.
   name: Aaron Edsinger
   scholar_id: null
@@ -28,6 +31,9 @@
 - affiliation: Carnegie Mellon University
   name: Alan W Black
   scholar_id: Es-YRKMAAAAJ
+- affiliation: Lockheed Martin
+  name: Alberto Speranzon
+  scholar_id: null
 - affiliation: Semantic Machines
   name: Aleksandr Nisnevich
   scholar_id: oeg_NN4AAAAJ
@@ -67,6 +73,9 @@
 - affiliation: Carnegie Mellon University
   name: Alice Lai
   scholar_id: 5DN4XJsAAAAJ
+- affiliation: Technical University of Munich
+  name: Alois Knoll
+  scholar_id: null
 - affiliation: Ariel University
   name: Amos Azaria
   scholar_id: sdfKs_sAAAAJ
@@ -76,15 +85,27 @@
 - affiliation: New York University
   name: Anant Rai
   scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Andrea Bajcsy
+  scholar_id: null
 - affiliation: AssemblyAI
   name: Andrea Vanzo
   scholar_id: zL1LutcAAAAJ
 - affiliation: Georgetown University
   name: Andrew Bennett
   scholar_id: 2lkCCFEAAAAJ
+- affiliation: Carnegie Mellon University
+  name: Andrew Luo
+  scholar_id: null
+- affiliation: Bielefeld University
+  name: Andrew Melnik
+  scholar_id: null
 - affiliation: Georgia Institute of Technology
   name: Andrew Szot
   scholar_id: IwIWKPYAAAAJ
+- affiliation: Carnegie Mellon University
+  name: Andrew Zou Li
+  scholar_id: null
 - affiliation: Carnegie Mellon University
   name: Andy Liu
   scholar_id: FtdDAMoAAAAJ
@@ -94,6 +115,9 @@
 - affiliation: Simon Fraser University
   name: Angel X. Chang
   scholar_id: 8gfs8XIAAAAJ
+- affiliation: University of Pittsburgh
+  name: Angela Stewart
+  scholar_id: null
 - affiliation: Google Deepmind
   name: Angeliki Lazaridou
   scholar_id: BMgUIC0AAAAJ
@@ -127,6 +151,9 @@
 - affiliation: Georgia Institute of Technology
   name: Arjun Majumdar
   scholar_id: nyicsDgAAAAJ
+- affiliation: Indian Institute of Technology (ISM) Dhanbad
+  name: Arjun PS
+  scholar_id: null
 - affiliation: University of Washington
   name: Artidoro Pagnoni
   scholar_id: oLXBw0YAAAAJ
@@ -142,6 +169,9 @@
 - affiliation: Meta, Inc
   name: Asli Celikyilmaz
   scholar_id: aLHWnHsAAAAJ
+- affiliation: Fujitsu Limited
+  name: Atsunori Moteki
+  scholar_id: null
 - affiliation: Georgia Institute of Technology
   name: Austin Wang
   scholar_id: null
@@ -157,20 +187,26 @@
 - affiliation: Queensland University of Technology
   name: Ben Talbot
   scholar_id: oDCvYTEAAAAJ
+- affiliation: Carnegie Mellon University
+  name: Benjamin A. Newman
+  scholar_id: null
 - affiliation: Korea Advanced Institute of Science & Technology
   name: Beomjoon Kim
   scholar_id: null
 - affiliation: Max Planck Institute
-  name: "Bernhard Sch\xF6lkopf"
+  name: Bernhard Schölkopf
   scholar_id: DZ-fHPgAAAAJ
 - affiliation: Carnegie Mellon University
   name: Bhiksha Raj
   scholar_id: IWcGY98AAAAJ
+- affiliation: China Nanhu Academy of Electronics and Information Technology
+  name: Bingyi Lu
+  scholar_id: null
 - affiliation: Hello Robot, Inc.
   name: Binit Shah
   scholar_id: null
-- affiliation: "Technische Universit\xE4t M\xFCnchen"
-  name: "Bj\xF6rn W. Schuller"
+- affiliation: Technische Universität München
+  name: Björn W. Schuller
   scholar_id: null
 - affiliation: Yale University
   name: Borui Wang
@@ -184,6 +220,9 @@
 - affiliation: Stanford University
   name: Camille Noufi
   scholar_id: EHplYcEAAAAJ
+- affiliation: Boise State University
+  name: Casey Kennington
+  scholar_id: null
 - affiliation: Shanghai Jiao Tong University
   name: Cewu Lu
   scholar_id: null
@@ -214,6 +253,15 @@
 - affiliation: null
   name: Chenguang Huang
   scholar_id: null
+- affiliation: China Nanhu Academy of Electronics and Information Technology
+  name: Chenxiao Dou
+  scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Chenyan Xiong
+  scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Chenyu Zhang
+  scholar_id: null
 - affiliation: Hello Robot, Inc.
   name: Chris Paxton
   scholar_id: null
@@ -225,6 +273,9 @@
   scholar_id: jSvSfIMAAAAJ
 - affiliation: Google Deepmind
   name: Christine Chan
+  scholar_id: null
+- affiliation: University of Colorado Boulder
+  name: Christoffer Heckman
   scholar_id: null
 - affiliation: Amazon
   name: Christos Christodoulopoulos
@@ -245,7 +296,7 @@
   name: Clara Na
   scholar_id: yNOUURAAAAAJ
 - affiliation: NVIDIA
-  name: "Claudia P\xE9rez D'Arpino"
+  name: Claudia Pérez D'Arpino
   scholar_id: null
 - affiliation: null
   name: Claudia Yan
@@ -255,6 +306,15 @@
   scholar_id: UfGgfKMAAAAJ
 - affiliation: null
   name: Coline Devin
+  scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Constantine Samaras
+  scholar_id: null
+- affiliation: Stanford University
+  name: Cristobal Eyzaguirre
+  scholar_id: null
+- affiliation: University of Maryland, Baltimore County
+  name: Cynthia Matuszek
   scholar_id: null
 - affiliation: Carnegie Mellon University
   name: Daniel Fried
@@ -298,8 +358,11 @@
 - affiliation: Bytedance
   name: Di Fu
   scholar_id: null
+- affiliation: University of Pittsburgh
+  name: Diane Litman
+  scholar_id: null
 - affiliation: null
-  name: "Dieter B\xFCchler"
+  name: Dieter Büchler
   scholar_id: null
 - affiliation: University of Washington and NVIDIA
   name: Dieter Fox
@@ -310,6 +373,9 @@
 - affiliation: Google
   name: Dmitry Kalashnikov
   scholar_id: 2DBmo-wAAAAJ
+- affiliation: Davidson College
+  name: Dmytro Kurdydyk
+  scholar_id: null
 - affiliation: Singapore University of Technology and Design
   name: Dorien Herremans
   scholar_id: Hp5W5f0AAAAJ
@@ -322,12 +388,18 @@
 - affiliation: Google
   name: Eduardo Fonseca
   scholar_id: pkymF68AAAAJ
-- affiliation: null
+- affiliation: Imperial College London
   name: Edward Johns
+  scholar_id: null
+- affiliation: Stanford University
+  name: Ehsan Adeli
   scholar_id: null
 - affiliation: Philips
   name: Emanuele Bastianelli
   scholar_id: 8FNn0SEAAAAJ
+- affiliation: Carnegie Mellon University
+  name: Emiliano Garcia-Lopez
+  scholar_id: null
 - affiliation: Carnegie Mellon University
   name: Emma Strubell
   scholar_id: UCDMtM0AAAAJ
@@ -343,16 +415,28 @@
 - affiliation: Amazon
   name: Evangelia Spiliopoulou
   scholar_id: e7_-zl8AAAAJ
+- affiliation: Allen Institute for AI
+  name: Faeze Brahman
+  scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Fahim Tajwar
+  scholar_id: null
+- affiliation: Fujitsu Research of America
+  name: Fan Yang
+  scholar_id: null
 - affiliation: null
   name: Federico Ceola
   scholar_id: null
 - affiliation: Google Deepmind
   name: Fei Xia
   scholar_id: pqP5_PgAAAAJ
+- affiliation: Army Research Laboratory
+  name: Felix Gervits
+  scholar_id: null
 - affiliation: Amazon
   name: Feng Gao
   scholar_id: null
-- affiliation: USC's Information Sciences Institute 
+- affiliation: USC's Information Sciences Institute
   name: Filip Ilievski
   scholar_id: 4ZScBc0AAAAJ
 - affiliation: Meta, Inc.
@@ -376,6 +460,12 @@
 - affiliation: null
   name: Gaoyue Zhou
   scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Gary K. Fedder
+  scholar_id: null
+- affiliation: Indian Institute of Information Technology, Allahabad
+  name: Gaurav Kumar Yadav
+  scholar_id: null
 - affiliation: null
   name: Gaurav S. Sukhatme
   scholar_id: null
@@ -395,8 +485,17 @@
   name: Giulio Schiavi
   scholar_id: null
 - affiliation: Carnegie Mellon University
+  name: Gokul Swamy
+  scholar_id: null
+- affiliation: Indian Institute of Information Technology, Allahabad
+  name: Gora Chand Nandi
+  scholar_id: null
+- affiliation: Carnegie Mellon University
   name: Graham Neubig
   scholar_id: wlosgkoAAAAJ
+- affiliation: Lockheed Martin
+  name: Gregory Grebe
+  scholar_id: null
 - affiliation: Microsoft Inc
   name: Guihong Cao
   scholar_id: null
@@ -427,14 +526,26 @@
 - affiliation: Carnegie Mellon University
   name: Haofei Yu
   scholar_id: null
+- affiliation: Northwestern University
+  name: Haosen Sun
+  scholar_id: null
+- affiliation: Mount Holyoke College
+  name: Heather Pon-Barry
+  scholar_id: null
 - affiliation: null
   name: Heni Ben Amor
+  scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Henny Admoni
   scholar_id: null
 - affiliation: null
   name: Henrik I Christensen
   scholar_id: null
 - affiliation: null
   name: Hiroki Furuta
+  scholar_id: null
+- affiliation: Fujitsu Limited
+  name: Hiroyuki Ishida
   scholar_id: null
 - affiliation: Microsoft Inc
   name: Hisami Suzuki
@@ -451,15 +562,27 @@
 - affiliation: null
   name: Hongjie Fang
   scholar_id: null
+- affiliation: Robert Bosch GmbH
+  name: Hongkuan Zhou
+  scholar_id: null
+- affiliation: University of Texas at Austin
+  name: Huihan Liu
+  scholar_id: null
 - affiliation: IIT Roorkee
   name: Humair Raj Khan
   scholar_id: gc4wyvgAAAAJ
+- affiliation: Carnegie Mellon University
+  name: Ignacy Stepka
+  scholar_id: null
 - affiliation: University of Toronto
   name: Igor Gilitschenski
   scholar_id: Nuw1Y4oAAAAJ
 - affiliation: Google Deepmind
   name: Igor Mordatch
   scholar_id: Vzr1RukAAAAJ
+- affiliation: Fujitsu Limited
+  name: Ikuo Kusajima
+  scholar_id: null
 - affiliation: null
   name: Ilija Radosavovic
   scholar_id: null
@@ -471,6 +594,18 @@
   scholar_id: null
 - affiliation: null
   name: Isabel Leal
+  scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Ishaan Masilamony
+  scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: J. Zico Kolter
+  scholar_id: null
+- affiliation: Anthropic
+  name: Jack Hessel
+  scholar_id: null
+- affiliation: University of Texas at Austin
+  name: Jack Pittenger
   scholar_id: null
 - affiliation: Google, Inc
   name: Jacky Liang
@@ -484,8 +619,14 @@
 - affiliation: Meta
   name: Jacob Krantz
   scholar_id: null
+- affiliation: Korea Advanced Institute of Science and Technology
+  name: Jaegul Choo
+  scholar_id: null
 - affiliation: null
   name: Jaehyung Kim
+  scholar_id: null
+- affiliation: Seoul National University
+  name: Jaeyoung Lee
   scholar_id: null
 - affiliation: null
   name: James Hemp
@@ -495,6 +636,12 @@
   scholar_id: TlqDbGYAAAAJ
 - affiliation: null
   name: Jan Schneider
+  scholar_id: null
+- affiliation: Duke University
+  name: Jana Schaich Borg
+  scholar_id: null
+- affiliation: Meta
+  name: Jane Yu
   scholar_id: null
 - affiliation: Carnegie Mellon University
   name: Jared Fernandez
@@ -511,12 +658,24 @@
 - affiliation: Carnegie Mellon University
   name: Jayant Sravan Tamarapalli
   scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Jean Oh
+  scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Jean de Dieu Nyandwi
+  scholar_id: null
 - affiliation: Stanford University
   name: Jeannette Bohg
   scholar_id: rjnJnEkAAAAJ
 - affiliation: Google
   name: Jeffrey Bingham
   scholar_id: c9QnkJMAAAAJ
+- affiliation: Carnegie Mellon University
+  name: Jenny T. Liang
+  scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Jeremiah Milbauer
+  scholar_id: null
 - affiliation: Google Deepmind
   name: Jesse Engel
   scholar_id: Sc7qOfcAAAAJ
@@ -556,8 +715,20 @@
 - affiliation: null
   name: Jihoon Oh
   scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Jimin Mun
+  scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Jimin Sun
+  scholar_id: null
 - affiliation: null
   name: Jingjing Liu
+  scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Jinhui Ye
+  scholar_id: null
+- affiliation: China Nanhu Academy of Electronics and Information Technology
+  name: Jinxin Zhu
   scholar_id: null
 - affiliation: University of California, Berkeley
   name: Jitendra Malik
@@ -568,12 +739,15 @@
 - affiliation: Georgia Tech
   name: Joanne Truong
   scholar_id: tlbCMqsAAAAJ
-- affiliation: German Aerospace Center
-  name: "Jo\xE3o Silv\xE9rio"
-  scholar_id: BqkkXaQAAAAJ
+- affiliation: Stanford University
+  name: Joey Hejna
+  scholar_id: null
 - affiliation: Google, Inc
   name: John Blitzer
   scholar_id: fGZMMKUAAAAJ
+- affiliation: Carnegie Mellon University
+  name: John Keller
+  scholar_id: null
 - affiliation: Meta
   name: John Turner
   scholar_id: null
@@ -604,13 +778,28 @@
 - affiliation: University of Michigan
   name: Joyce Chai
   scholar_id: null
+- affiliation: German Aerospace Center
+  name: João Silvério
+  scholar_id: BqkkXaQAAAAJ
+- affiliation: Salesforce
+  name: Juan Carlos Niebles
+  scholar_id: null
 - affiliation: University of Illinois at Urbana-Champaign
   name: Julia Hockenmaier
   scholar_id: iIiVrrQAAAAJ
+- affiliation: Carnegie Mellon University
+  name: Jun Liu
+  scholar_id: null
+- affiliation: Fujitsu Limited
+  name: Jun Takahashi
+  scholar_id: null
+- affiliation: Korea Advanced Institute of Science and Technology
+  name: Junha Song
+  scholar_id: null
 - affiliation: null
   name: Junhyek Han
   scholar_id: null
-- affiliation: Hong Kong University 
+- affiliation: Hong Kong University
   name: Junxian He
   scholar_id: BIFGeoUAAAAJ
 - affiliation: null
@@ -619,14 +808,26 @@
 - affiliation: Adobe Research
   name: Justin Salamon
   scholar_id: fxoq8qgAAAAJ
+- affiliation: Sun Yat-sen University
+  name: Kai Huang
+  scholar_id: null
 - affiliation: Carnegie Mellon University
   name: Kaiwen Geng
   scholar_id: b9Ly8lYAAAAJ
 - affiliation: Tencent AI Lab
   name: Kaixin Ma
   scholar_id: gDIMQp4AAAAJ
+- affiliation: University of Colorado Boulder
+  name: Kali Hamilton
+  scholar_id: null
+- affiliation: Meta
+  name: Kalyan Saladi
+  scholar_id: null
 - affiliation: null
   name: Kanishka Rao
+  scholar_id: null
+- affiliation: Fujitsu Research of America
+  name: Kanji Uchino
   scholar_id: null
 - affiliation: University of California, Berkeley ; Stanford
   name: Karl Pertsch
@@ -640,6 +841,15 @@
 - affiliation: Google
   name: Karol Hausman
   scholar_id: yy0UFOwAAAAJ
+- affiliation: Carnegie Mellon University
+  name: Kashu Yamazaki
+  scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Katerina Fragkiadaki
+  scholar_id: null
+- affiliation: Northeastern University
+  name: Katherine Atwell
+  scholar_id: null
 - affiliation: Carnegie Mellon University
   name: Katia Sycara
   scholar_id: VWv6a9kAAAAJ
@@ -669,6 +879,9 @@
   scholar_id: null
 - affiliation: null
   name: Kento Kawaharazuka
+  scholar_id: null
+- affiliation: Stanford University
+  name: Keshigeyan Chandrasegaran
   scholar_id: null
 - affiliation: Didi
   name: Kevin Knight
@@ -703,6 +916,12 @@
 - affiliation: University of Victoria
   name: Kirk McNally
   scholar_id: P-kaG3sAAAAJ
+- affiliation: Keio University
+  name: Komei Sugiura
+  scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Kris Kitani
+  scholar_id: null
 - affiliation: null
   name: Krishan Rana
   scholar_id: null
@@ -712,6 +931,9 @@
 - affiliation: University of Texas at Austin
   name: Kristen Grauman
   scholar_id: Jp6Mz1sAAAAJ
+- affiliation: National Taiwan University
+  name: Kuan-Hsun Tu
+  scholar_id: null
 - affiliation: null
   name: Lawrence Yunliang Chen
   scholar_id: null
@@ -720,6 +942,15 @@
   scholar_id: loh93ZkAAAAJ
 - affiliation: null
   name: Lei Ji
+  scholar_id: null
+- affiliation: Tencent
+  name: Lei Ke
+  scholar_id: null
+- affiliation: Bielefeld University
+  name: Leon Harz
+  scholar_id: null
+- affiliation: Meta
+  name: Leonid Shamis
   scholar_id: null
 - affiliation: New York University
   name: Lerrel Pinto
@@ -742,24 +973,45 @@
 - affiliation: null
   name: Lisa Lee
   scholar_id: null
+- affiliation: Bosch Center for AI
+  name: Liu Ren
+  scholar_id: null
 - affiliation: University of Washington
   name: Liyiming Ke
   scholar_id: 35KZZ-kAAAAJ
+- affiliation: University of Colorado Boulder
+  name: Lorin Achey
+  scholar_id: null
 - affiliation: Carnegie Mellon University
   name: Louis-Philippe Morency
   scholar_id: APgaFK0AAAAJ
+- affiliation: Hong Kong University of Science and Technology
+  name: Lu Dai
+  scholar_id: null
 - affiliation: TikTok
   name: Lu Jiang
   scholar_id: jIKjjSYAAAAJ
+- affiliation: Meta
+  name: Luca Wehrstedt
+  scholar_id: null
 - affiliation: Allen Institute for AI
   name: Luca Weihs
   scholar_id: F_RBceUAAAAJ
 - affiliation: University of Washington; Meta
   name: Luke Zettlemoyer
   scholar_id: UjpbO6IAAAAJ
+- affiliation: Bielefeld University
+  name: Lyon Brown
+  scholar_id: null
 - affiliation: Carnegie Mellon University
   name: Maarten Sap
   scholar_id: gFN4QUYAAAAJ
+- affiliation: Northeastern University
+  name: Malihe Alikhani
+  scholar_id: null
+- affiliation: Northwestern University
+  name: Manling Li
+  scholar_id: null
 - affiliation: Simon Fraser University
   name: Manolis Savva
   scholar_id: 4D2vsdYAAAAJ
@@ -769,9 +1021,15 @@
 - affiliation: University of Toronto
   name: Maria Attarian
   scholar_id: 6Hk7QdkAAAAJ
+- affiliation: Carnegie Mellon University
+  name: Marion Kipsang
+  scholar_id: null
 - affiliation: University of Edinburgh
   name: Mark Steedman
   scholar_id: ccCd0_YAAAAJ
+- affiliation: Meta
+  name: Maryam Fazel-Zarandi
+  scholar_id: null
 - affiliation: null
   name: Masayoshi Tomizuka
   scholar_id: null
@@ -784,20 +1042,38 @@
 - affiliation: Carnegie Mellon University
   name: Matthew Johnson-Roberson
   scholar_id: vzay0DoAAAAJ
+- affiliation: DARPA
+  name: Matthew Marge
+  scholar_id: null
+- affiliation: Rutgers University
+  name: Matthew Stone
+  scholar_id: null
 - affiliation: McGill University
   name: Max Henry
   scholar_id: eSG4wAcAAAAJ
+- affiliation: University of Toronto
+  name: Max Kaufmann
+  scholar_id: null
 - affiliation: null
   name: Maximilian Du
   scholar_id: null
 - affiliation: University of Washington
   name: Melanie Sclar
   scholar_id: 4uNPtZgAAAAJ
+- affiliation: Northeastern University
+  name: Mert Inan
+  scholar_id: null
 - affiliation: null
   name: Michael Ahn
   scholar_id: null
+- affiliation: Bielefeld University
+  name: Michael Büttner
+  scholar_id: null
 - affiliation: null
   name: Michael Hahn
+  scholar_id: null
+- affiliation: Amazon
+  name: Michael Johnston
   scholar_id: null
 - affiliation: Meta
   name: Mikael Henaff
@@ -805,14 +1081,23 @@
 - affiliation: Intel Labs
   name: Mike Roberts
   scholar_id: null
+- affiliation: University of Tokyo
+  name: Mimo Shirasaka
+  scholar_id: null
 - affiliation: Google
   name: Ming-Hsuan Yang
   scholar_id: null
 - affiliation: null
   name: Mingtong Zhang
   scholar_id: null
+- affiliation: University of Central Florida
+  name: Mingyo Seo
+  scholar_id: null
 - affiliation: null
   name: Mingyu Ding
+  scholar_id: null
+- affiliation: Massachusetts Institute of Technology
+  name: Minyoung Hwang
   scholar_id: null
 - affiliation: University of Edinburgh
   name: Mirella Lapata
@@ -826,8 +1111,14 @@
 - affiliation: Dyson Technology
   name: Mohit Shridhar
   scholar_id: CrfsfFSiS0kC
+- affiliation: Carnegie Mellon University
+  name: Mohith Rajesh
+  scholar_id: null
 - affiliation: null
   name: Moo Jin Kim
+  scholar_id: null
+- affiliation: Cerebras Systems
+  name: Mostafa Elhoushi
   scholar_id: null
 - affiliation: Microsoft Inc.
   name: Mridu Narang
@@ -843,6 +1134,9 @@
   scholar_id: null
 - affiliation: null
   name: Naoaki Kanazawa
+  scholar_id: null
+- affiliation: University of Illinois Chicago
+  name: Natalie Parde
   scholar_id: null
 - affiliation: null
   name: Nicklas Hansen
@@ -863,7 +1157,7 @@
   name: Niko Suenderhauf
   scholar_id: null
 - affiliation: QUT Centre for Robotics
-  name: "Niko S\xFCnderhauf"
+  name: Niko Sünderhauf
   scholar_id: null
 - affiliation: University of Washington
   name: Noah A. Smith
@@ -881,11 +1175,17 @@
   name: Oleksandr Maksymets
   scholar_id: ZKDLDQoAAAAJ
 - affiliation: Carnegie Mellon University
+  name: Olexandr Isayev
+  scholar_id: null
+- affiliation: Carnegie Mellon University
   name: Oliver Kroemer
   scholar_id: _tbXjP4AAAAJ
 - affiliation: Herriot-Watt University
   name: Oliver Lemon
   scholar_id: YYWptO4AAAAJ
+- affiliation: Carnegie Mellon University
+  name: Omar Alama
+  scholar_id: null
 - affiliation: Google Deepmind
   name: Pannag R Sanketi
   scholar_id: null
@@ -898,7 +1198,7 @@
 - affiliation: null
   name: Peng Xu
   scholar_id: null
-- affiliation: Institut de Recherche et Coordination Acoustique Musique 
+- affiliation: Institut de Recherche et Coordination Acoustique Musique
   name: Philippe Esling
   scholar_id: soZrPYAAAAAJ
 - affiliation: Google
@@ -907,8 +1207,17 @@
 - affiliation: Carnegie Mellon University
   name: Pradeep Ravikumar
   scholar_id: Q4DTPw4AAAAJ
+- affiliation: Fujitsu Research
+  name: Prajit KrisshnaKumar
+  scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Prakanshul Saxena
+  scholar_id: null
 - affiliation: Meta, Inc
   name: Pranav Putta
+  scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Pranay Gupta
   scholar_id: null
 - affiliation: Princeton University
   name: Pranay Manocha
@@ -924,6 +1233,12 @@
   scholar_id: UpZmJI0AAAAJ
 - affiliation: null
   name: Qiaolin Xia
+  scholar_id: null
+- affiliation: China Nanhu Academy of Electronics and Information Technology
+  name: Qinyuan Liu
+  scholar_id: null
+- affiliation: China Nanhu Academy of Electronics and Information Technology
+  name: Qiting Ye
   scholar_id: null
 - affiliation: Microsoft Research
   name: Qiuyuan Huang
@@ -943,6 +1258,15 @@
 - affiliation: Carnegie Mellon University
   name: Raghav Kapoor
   scholar_id: null
+- affiliation: ABV-Indian Institute of Information Technology and Management Gwalior
+  name: Rahul Kala
+  scholar_id: null
+- affiliation: Hunter College, City University of New York
+  name: Raj Korpan
+  scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Raj Maheshwari
+  scholar_id: null
 - affiliation: Georgia Tech
   name: Ram Ramrakhya
   scholar_id: 5CWDP9QAAAAJ
@@ -952,14 +1276,23 @@
 - affiliation: null
   name: Ranjani Murali
   scholar_id: null
+- affiliation: University of Texas at Austin
+  name: Raymond Mooney
+  scholar_id: null
 - affiliation: null
   name: Ria Doshi
+  scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Rishi Veerapaneni
+  scholar_id: null
+- affiliation: Bielefeld University
+  name: Robert Haschke
   scholar_id: null
 - affiliation: Carnegie Mellon University
   name: Robert Lo
   scholar_id: null
 - affiliation: The University of Texas at Austin
-  name: "Roberto Mart\xEDn-Mart\xEDn"
+  name: Roberto Martín-Martín
   scholar_id: XOJE8OEAAAAJ
 - affiliation: Allen Institute for AI
   name: Ronan Le Bras
@@ -970,6 +1303,9 @@
 - affiliation: University of Washington
   name: Rosario Scalise
   scholar_id: vHs01IMAAAAJ
+- affiliation: Semio
+  name: Ross Mead
+  scholar_id: null
 - affiliation: OpenAI
   name: Rowan Zellers
   scholar_id: CFp3IakAAAAJ
@@ -985,6 +1321,9 @@
 - affiliation: Carnegie Mellon University
   name: Ruohong Zhang
   scholar_id: RiDZxz8AAAAJ
+- affiliation: Carnegie Mellon University
+  name: Rushikesh Zawar
+  scholar_id: null
 - affiliation: Ukrainian Catholic University
   name: Ruslan Partsey
   scholar_id: 6h1O4AMAAAAJ
@@ -994,7 +1333,7 @@
 - affiliation: null
   name: Russell Mendonca
   scholar_id: null
-- affiliation: null
+- affiliation: University of Texas at Austin
   name: Rutav Shah
   scholar_id: null
 - affiliation: null
@@ -1006,6 +1345,9 @@
 - affiliation: IBM
   name: Ryan Musa
   scholar_id: 6hRclqIAAAAJ
+- affiliation: Keio University
+  name: Ryosuke Korekata
+  scholar_id: null
 - affiliation: University of California, Los Angeles
   name: Saadia Gabriel
   scholar_id: VrFFU84AAAAJ
@@ -1020,6 +1362,12 @@
   scholar_id: null
 - affiliation: null
   name: Samuel Bustamante
+  scholar_id: null
+- affiliation: University of Rochester
+  name: Sangwu Lee
+  scholar_id: null
+- affiliation: Sustainable AI Group
+  name: Sasha Luccioni
   scholar_id: null
 - affiliation: Meta, Inc.
   name: Sasha Sax
@@ -1039,6 +1387,15 @@
 - affiliation: Carnegie Mellon University
   name: Seungchan Kim
   scholar_id: null
+- affiliation: Fujitsu Limited
+  name: Shan Jiang
+  scholar_id: null
+- affiliation: Fujitsu Research
+  name: Shaunak A. Mehta
+  scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Shaurya Dewan
+  scholar_id: null
 - affiliation: null
   name: Sherry Moore
   scholar_id: null
@@ -1057,6 +1414,12 @@
 - affiliation: null
   name: Shivin Dass
   scholar_id: null
+- affiliation: SRI International
+  name: Shiwali Mohan
+  scholar_id: null
+- affiliation: Agent Research Collective
+  name: Shoichi Masui
+  scholar_id: null
 - affiliation: NVIDIA
   name: Shrimai Prabhumoye
   scholar_id: 8DKNKhkAAAAJ
@@ -1066,6 +1429,12 @@
 - affiliation: Google DeepMind
   name: Shruti Rijhwani
   scholar_id: _MQ_lNgAAAAJ
+- affiliation: Carnegie Mellon University
+  name: Shuhao Zhang
+  scholar_id: null
+- affiliation: University of Texas at Austin
+  name: Shuijing Liu
+  scholar_id: null
 - affiliation: Columbia University
   name: Shuran Song
   scholar_id: 5031vK4AAAAJ
@@ -1105,6 +1474,9 @@
 - affiliation: null
   name: Soroush Nasiriany
   scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Soumya Teotia
+  scholar_id: null
 - affiliation: Georgia Institute of Technology
   name: Sriram Yenamandra
   scholar_id: 22oxVYkAAAAJ
@@ -1116,6 +1488,9 @@
   scholar_id: YGQs1AYAAAAJ
 - affiliation: Google Deepmind
   name: Stefan Welker
+  scholar_id: null
+- affiliation: Brown University
+  name: Stefanie Tellex
   scholar_id: null
 - affiliation: Carnegie Mellon University
   name: Stephen McAleer
@@ -1131,6 +1506,15 @@
   scholar_id: null
 - affiliation: null
   name: Suneel Belkhale
+  scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Syeda Akter
+  scholar_id: tZFFHYcAAAAJ
+- affiliation: Carnegie Mellon University
+  name: Syeda Nahida Akter
+  scholar_id: null
+- affiliation: Ulsan National Institute of Science and Technology
+  name: Taehwan Kim
   scholar_id: null
 - affiliation: null
   name: Takayuki Osa
@@ -1171,6 +1555,9 @@
 - affiliation: Carnegie Mellon University
   name: Tom Mitchell
   scholar_id: MnfzuPYAAAAJ
+- affiliation: Colorado School of Mines
+  name: Tom Williams
+  scholar_id: null
 - affiliation: University of Padova
   name: Tommaso Campari
   scholar_id: null
@@ -1183,6 +1570,9 @@
 - affiliation: University of California, Berkeley
   name: Trevor Darrell
   scholar_id: bh-uRFMAAAAJ
+- affiliation: National Taiwan University
+  name: Tsung-Wei Ke
+  scholar_id: null
 - affiliation: Meta
   name: Tsung-Yen Yang
   scholar_id: null
@@ -1192,10 +1582,16 @@
 - affiliation: Google, Inc
   name: Uri Alon
   scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Vashisth Tiwari
+  scholar_id: null
+- affiliation: Stony Brook University
+  name: Vasudha Varadarajan
+  scholar_id: null
 - affiliation: null
   name: Victoria Orphan
   scholar_id: null
-- affiliation: Carngie Mellon University
+- affiliation: Carnegie Mellon University
   name: Vidhi Jain
   scholar_id: null
 - affiliation: Meta, Inc
@@ -1207,11 +1603,23 @@
 - affiliation: Google
   name: Vivek Kumar
   scholar_id: null
+- affiliation: Ukrainian Catholic University
+  name: Vladyslav Humennyy
+  scholar_id: null
+- affiliation: Ukrainian Catholic University
+  name: Volodymyr Kuzma
+  scholar_id: null
 - affiliation: Apple
   name: Wei Ding
   scholar_id: null
 - affiliation: null
   name: Wei Zhan
+  scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Wenkai Li
+  scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Wenshan Wang
   scholar_id: null
 - affiliation: Carnegie Mellon University
   name: Wenxin Zhang
@@ -1231,8 +1639,14 @@
 - affiliation: null
   name: Wolfram Burgard
   scholar_id: null
+- affiliation: Meta
+  name: Xavi Puig
+  scholar_id: null
 - affiliation: null
   name: Xi Chen
+  scholar_id: null
+- affiliation: Technical University of Munich
+  name: Xiangtong Yao
   scholar_id: null
 - affiliation: Carnegie Mellon University
   name: Xianyi Cheng
@@ -1242,6 +1656,12 @@
   scholar_id: null
 - affiliation: University of California, San Diego
   name: Xiaolong Wang
+  scholar_id: null
+- affiliation: University of Washington
+  name: Ximing Lu
+  scholar_id: null
+- affiliation: Bosch Center for AI
+  name: Xin Ye
   scholar_id: null
 - affiliation: Microsoft
   name: Xingdi Yuan
@@ -1255,8 +1675,14 @@
 - affiliation: University of Washington, Apple
   name: Xiujun Li
   scholar_id: SW_WaQ0AAAAJ
+- affiliation: China Nanhu Academy of Electronics and Information Technology
+  name: Xuan Gu
+  scholar_id: null
 - affiliation: null
   name: Xuanlin Li
+  scholar_id: null
+- affiliation: University of Colorado Boulder
+  name: Xuefei Sun
   scholar_id: null
 - affiliation: Carnegie Mellon University
   name: Xuhui Zhou
@@ -1264,8 +1690,17 @@
 - affiliation: Carnegie Mellon University
   name: Yafei Hu
   scholar_id: 1s8jWIsAAAAJ
+- affiliation: China Nanhu Academy of Electronics and Information Technology
+  name: Yang Luo
+  scholar_id: null
 - affiliation: Google
   name: Yanping Huang
+  scholar_id: null
+- affiliation: China Nanhu Academy of Electronics and Information Technology
+  name: Yansen Han
+  scholar_id: null
+- affiliation: China Nanhu Academy of Electronics and Information Technology
+  name: Yansong Chua
   scholar_id: null
 - affiliation: null
   name: Yao Lu
@@ -1273,11 +1708,23 @@
 - affiliation: Apple
   name: Yao-Hung Hubert Tsai
   scholar_id: TMimDRoAAAAJ
+- affiliation: China Nanhu Academy of Electronics and Information Technology
+  name: Yaping Zhao
+  scholar_id: null
 - affiliation: Carnegie Mellon University
   name: Yaqi Xie
   scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Yash Agarwal
+  scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Yash Jangir
+  scholar_id: null
 - affiliation: University of California, Los Angeles
   name: Yasi Zhang
+  scholar_id: null
+- affiliation: Fujitsu Limited
+  name: Yasuto Watanabe
   scholar_id: null
 - affiliation: University of Washington
   name: Yejin Choi
@@ -1287,6 +1734,12 @@
   scholar_id: null
 - affiliation: Carnegie Mellon University
   name: Yewen Fan
+  scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Yidi Zhang
+  scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Yiding Jiang
   scholar_id: null
 - affiliation: null
   name: Yifan Zhou
@@ -1315,6 +1768,9 @@
 - affiliation: null
   name: Yixuan Wang
   scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Yiyang Du
+  scholar_id: null
 - affiliation: Cornell
   name: Yoav Artzi
   scholar_id: XuQW7ogAAAAJ
@@ -1324,17 +1780,26 @@
 - affiliation: Google
   name: Yong Cheng
   scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Yongsik Jo
+  scholar_id: null
 - affiliation: null
   name: Yoonyoung Cho
   scholar_id: null
 - affiliation: University of Montreal
   name: Yoshua Bengio
   scholar_id: kukA0LcAAAAJ
+- affiliation: Seoul National University
+  name: Youngjae Yu
+  scholar_id: null
 - affiliation: null
   name: Youngwoon Lee
   scholar_id: null
 - affiliation: Carnegie Mellon University
   name: Yu Quan Chong
+  scholar_id: null
+- affiliation: Technical University of Munich
+  name: Yuan Meng
   scholar_id: null
 - affiliation: Nanyang Technological University
   name: Yuanhan Zhang
@@ -1342,7 +1807,7 @@
 - affiliation: Carnegie Mellon University; Microsoft
   name: Yuanzhi Li
   scholar_id: null
-- affiliation: null
+- affiliation: University of California, Los Angeles
   name: Yuchen Cui
   scholar_id: null
 - affiliation: Carnegie Mellon University; Microsoft
@@ -1351,12 +1816,18 @@
 - affiliation: null
   name: Yueh-hua Wu
   scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Yueqi Song
+  scholar_id: null
 - affiliation: null
   name: Yujin Tang
   scholar_id: null
 - affiliation: University of Texas at Austin
   name: Yuke Zhu
   scholar_id: mWGyYMsAAAAJ
+- affiliation: University of Washington
+  name: Yulia Tsvetkov
+  scholar_id: null
 - affiliation: null
   name: Yunzhu Li
   scholar_id: null
@@ -1366,14 +1837,29 @@
 - affiliation: null
   name: Yutaka Matsuo
   scholar_id: null
+- affiliation: Carnegie Mellon University
+  name: Yuyang Wu
+  scholar_id: null
+- affiliation: Stanford University
+  name: Zane Durante
+  scholar_id: null
 - affiliation: Adobe Research
   name: Zeyu Jin
   scholar_id: R-PFLHMAAAAJ
+- affiliation: Carnegie Mellon University
+  name: Zhanqiu Guo
+  scholar_id: null
+- affiliation: University of South Florida
+  name: Zhao Han
+  scholar_id: null
 - affiliation: Apple, Inc
   name: Zhe Gan
   scholar_id: E64XWyMAAAAJ
 - affiliation: Carnegie Mellon University
   name: Zhengyang Qi
+  scholar_id: null
+- affiliation: Technical University of Munich
+  name: Zhenshan Bing
   scholar_id: null
 - affiliation: null
   name: Zhifang Sui
@@ -1393,9 +1879,9 @@
 - affiliation: null
   name: Zichen Jeff Cui
   scholar_id: null
+- affiliation: Northwestern University
+  name: Zihan Wang
+  scholar_id: null
 - affiliation: Georiga Institute of Technology
   name: Zsolt Kira
   scholar_id: 2a5XgNAAAAAJ
-- affiliation: Carnegie Mellon University
-  name: Syeda Akter
-  scholar_id: tZFFHYcAAAAJ

@@ -352,6 +352,69 @@ def generate_llms_txt():
     with open("../llms.txt", 'wt') as output_file:
         output_file.write("\n".join(lines))
 
+def last_first(name):
+    """"Yonatan Bisk" -> "Bisk, Yonatan", the order every COA table wants."""
+    first, last = name.rsplit(' ', 1)
+    return last + ", " + first
+
+
+# A black border, so a row inserted into one of the COA tables looks like the
+# ruled rows the template ships with.
+COA_BORDER = Border(
+    left=Side(style='thin', color='000000'),
+    right=Side(style='thin', color='000000'),
+    top=Side(style='thin', color='000000'),
+    bottom=Side(style='thin', color='000000')
+)
+
+
+def coa_insert_rows(sheet, start_row, amount):
+    """Insert `amount` rows above `start_row`, carrying the sheet's furniture along.
+
+    openpyxl's insert_rows moves cell values and styles but leaves merged ranges,
+    table refs and row heights pinned to their old row numbers, so each of those is
+    shifted by hand here. A table that `start_row` falls inside grows by `amount`
+    instead of moving, which is how a table gains rows.
+    """
+    if amount <= 0:
+        return
+    for merge in list(sheet.merged_cells.ranges):
+        min_col, min_row, max_col, max_row = range_boundaries(str(merge))
+        if min_row >= start_row:
+            sheet.merged_cells.remove(merge)
+            sheet.merged_cells.add(f"{get_column_letter(min_col)}{min_row + amount}:"
+                                   f"{get_column_letter(max_col)}{max_row + amount}")
+    for tbl in sheet.tables.values():
+        min_col, min_row, max_col, max_row = range_boundaries(tbl.ref)
+        if min_row >= start_row:        # whole table is below: move it
+            min_row, max_row = min_row + amount, max_row + amount
+        elif max_row >= start_row:      # rows land inside it: grow it
+            max_row += amount
+        else:
+            continue
+        tbl.ref = (f"{get_column_letter(min_col)}{min_row}:"
+                   f"{get_column_letter(max_col)}{max_row}")
+    # Walk downward so a height never lands on a row that hasn't moved yet.
+    for idx in sorted((i for i in sheet.row_dimensions if i >= start_row), reverse=True):
+        dim = sheet.row_dimensions.pop(idx)
+        dim.index = idx + amount
+        sheet.row_dimensions[idx + amount] = dim
+    sheet.insert_rows(start_row, amount=amount)
+
+
+def coa_write_rows(sheet, first_row, last_row, rows):
+    """Fill `rows` into first_row.. and blank any leftover rows up to `last_row`."""
+    for row in range(first_row, max(last_row, first_row + len(rows) - 1) + 1):
+        data = rows[row - first_row] if row - first_row < len(rows) else []
+        for col in range(1, 6):
+            value = data[col - 1] if col - 1 < len(data) else None
+            cell = sheet.cell(row=row, column=col, value=value)
+            cell.border = COA_BORDER
+            # The template's own rows carry mailto: links. Writing a value over one
+            # leaves the link behind, pointing at whoever used to be on that row.
+            cell.hyperlink = None
+
+
 def generate_COA():
 
     ## Create a list of collaborators from the last 48 months with affiliations (for NSF)
@@ -360,64 +423,63 @@ def generate_COA():
     for pub in pubs:
         if int(pub["year"]) > cutoff_year and "Open X-" not in pub["title"]:
             for a in pub["authors"]:
+              # Keyed by the name as publications.yaml spells it ("First Last"), the
+              # form affiliations.yaml and people.yaml also use; the table itself
+              # prints last-name-first.
               if a != "Yonatan Bisk" and a not in student_names:
-                parts = a.rsplit(' ',1)
-                last_first = parts[1] + ", "+ parts[0]
-                collaborators[last_first] = max(int(pub["year"]), collaborators.get(last_first, 0))
+                collaborators[a] = max(int(pub["year"]), collaborators.get(a, 0))
 
     aff_yaml = load_validated("yaml/affiliations.yaml", Affiliation)
     affiliations = {}
     for entry in aff_yaml:
         affiliations[entry["name"]] = entry["affiliation"]
-    
-    new_entries = len(collaborators)
+
+    # affiliations.yaml is scraped from co-authors' papers, so it still lists the
+    # lab for anyone who published from here and has since left. people.yaml is the
+    # record that gets updated when someone graduates, so its `org` wins.
+    for person in people:
+        for stint in person["stints"]:
+            if stint.get("org"):
+                affiliations[person["name"]] = stint["org"]
 
     # Load the COA excel spreadsheet
     # Heavily ChatGPT based code here
     workbook = openpyxl.load_workbook('templates/COA.xlsx')
     sheet = workbook.active
-    start_row = 52
 
-    # Create a black border style
-    border_style = Border(
-        left=Side(style='thin', color='000000'),
-        right=Side(style='thin', color='000000'),
-        top=Side(style='thin', color='000000'),
-        bottom=Side(style='thin', color='000000')
-    )
+    # Table 3 ("T:") wants every PhD thesis advisee ever, so it is built from
+    # people.yaml rather than typed into the template: current students sit at CMU,
+    # alumni carry wherever they went. The 'G:' advisor rows the template ships with
+    # come first in the table and stay put.
+    advisee_rows = []
+    for person in sorted(alumni_phd + student_yaml, key=lambda p: last_first(p["name"])):
+        if person["status"] == "current":
+            org = "Carnegie Mellon University"
+        else:
+            org = person.get("org") or affiliations.get(person["name"]) or ''
+        advisee_rows.append(['T:',
+                             last_first(person.get("legal_name") or person["name"]),
+                             org,
+                             person.get("email") or ''])
 
-    # Adjust merged cells ranges
-    for merge in list(sheet.merged_cells.ranges):
-        min_col, min_row, max_col, max_row = range_boundaries(str(merge))
-        if min_row >= start_row:
-            sheet.merged_cells.remove(merge)
-            new_merge = f"{openpyxl.utils.get_column_letter(min_col)}{min_row + new_entries}:{openpyxl.utils.get_column_letter(max_col)}{max_row + new_entries}"
-            sheet.merged_cells.add(new_merge)
-    
-    # Adjust the TableD5 position (this is the Editorial board)
-    table_d5 = None
-    for tbl in sheet.tables.values():
-        if tbl.name == 'TableD5':
-            table_d5 = tbl
-            break
+    _, header_row, _, last_row = range_boundaries(sheet.tables['TableC'].ref)
+    first_row = header_row + 1
+    while sheet.cell(row=first_row, column=1).value == 'G:':
+        first_row += 1
+    coa_insert_rows(sheet, first_row, len(advisee_rows) - (last_row - first_row + 1))
+    _, _, _, last_row = range_boundaries(sheet.tables['TableC'].ref)
+    coa_write_rows(sheet, first_row, last_row, advisee_rows)
 
-    if table_d5:
-        min_col, min_row, max_col, max_row = range_boundaries(table_d5.ref)
-        new_ref = f"{get_column_letter(min_col)}{min_row + new_entries}:{get_column_letter(max_col)}{max_row + new_entries}"
-        table_d5.ref = new_ref
+    # Table 4: the co-authors collected above, one row each.
+    _, header_row, _, last_row = range_boundaries(sheet.tables['TableD'].ref)
+    first_row = header_row + 1
+    coa_insert_rows(sheet, first_row, len(collaborators) - (last_row - first_row + 1))
+    _, _, _, last_row = range_boundaries(sheet.tables['TableD'].ref)
+    coa_write_rows(sheet, first_row, last_row,
+                   [['A:', last_first(author), affiliations.get(author) or '', '',
+                     '1/1/' + str(year)]
+                    for author, year in collaborators.items()])
 
-    sheet.insert_rows(start_row, amount=new_entries)
-
-    for i, author in enumerate(collaborators, start=start_row):
-        data = ['A:', 
-                author, 
-                affiliations[author] if author in affiliations else '',
-                '',
-                '1/1/' + str(collaborators[author])
-                ]
-        for col_num, value in enumerate(data, start=1):
-            cell = sheet.cell(row=i, column=col_num, value=value)
-            cell.border = border_style
     workbook.save('current_COA.xlsx')
 
 def main():
