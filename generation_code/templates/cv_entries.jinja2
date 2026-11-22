@@ -1,0 +1,85 @@
+%% Shared entry macros for CV_template.jinja2 and CV_template_1p.jinja2.
+%%
+%% The CV templates pull this in with Jinja's import-as-with-context (spelled out
+%% in each of them; it is deliberately not written here, because Jinja executes a
+%% tag inside a %% comment too, and this file would then import itself).
+%% Nothing here is emitted on its own -- it only defines the macros and the two
+%% role lookups both templates need, so the full CV and the one-pager render the
+%% same yaml the same way instead of each keeping its own copy of Positions,
+%% Education and Area Chair (which is how the one-pager ended up still calling
+%% Yonatan an Assistant Professor).
+%%
+%% Values are always wrapped in braces (key={value}): keyval splits the list on
+%% commas, and plenty of fields contain commas. Text from the yaml files added
+%% with this refactor goes through `prose`; people.yaml, theses.yaml,
+%% teaching.yaml and area_chair.yaml predate it and already carry LaTeX escapes,
+%% so those are passed through untouched. URLs always go through `url`.
+
+%% Short tags for the CV's role column; the yaml spells roles out in full.
+\BLOCK{set role_tag = {'Intern': 'Intern', 'Undergrad': 'Ugrad', 'Undergraduate': 'Ugrad',
+                       '5th Year MS': '5th', '5th year MS': '5th',
+                       'MSR': 'MSR', 'MLT': 'MLT', 'MS': 'MS'}}
+\BLOCK{set intern_roles = ['Intern', 'Undergrad', 'Undergraduate']}
+
+%% One lab member. `role` overrides the stint's own role tag (current postdocs and
+%% PhD students get a fixed tag); `when` overrides the computed date range.
+\BLOCK{macro person(entry, role=none, when=none) -}
+\cvperson{%
+  role={\VAR{role if role else role_tag.get(entry['role'], entry['role'])}},
+  name={\VAR{entry['name']}},
+  url={\VAR{(entry.get('url') or '')|url}},
+  pron={\VAR{entry.get('pron') or ''}},
+  topic={\VAR{entry.get('topic') or entry.get('capt') or ''}},
+  co={\VAR{entry.get('co') or ''}},
+  courl={\VAR{(entry.get('co_url') or '')|url}},
+  dept={\VAR{entry.get('dept') or ''}},
+  when={\VAR{when if when else ((entry['start'] ~ ' -- ' ~ (entry.get('year') or '')) if entry.get('start') and entry.get('start') != entry.get('year') else (entry.get('year') or ''))}}}
+\BLOCK{- endmacro}
+
+%% One appointment.
+\BLOCK{macro position(p) -}
+\cvposition{%
+  when={\VAR{p['when']|prose}},
+  title={\VAR{p['title']|prose}},
+  where={\VAR{(p.get('where') or '')|prose}},
+  url={\VAR{(p.get('url') or '')|url}},
+  with={\VAR{(p.get('with') or '')|prose}},
+  detail={\VAR{(p.get('detail') or [])|map('prose')|join('\\newline ')}}}
+\BLOCK{- endmacro}
+
+%% One degree.
+\BLOCK{macro degree(d) -}
+\cvdegree{%
+  when={\VAR{d['when']}},
+  degree={\VAR{d['degree']|prose}},
+  where={\VAR{(d.get('where') or '')|prose}},
+  honor={\VAR{(d.get('honor') or '')|prose}},
+  thesis={\VAR{(d.get('thesis') or '')|prose}},
+  thesisurl={\VAR{(d.get('thesisurl') or '')|url}},
+  advisor={\VAR{(d.get('advisor') or '')|prose}},
+  committee={\VAR{(d.get('committee') or '')|prose}},
+  reader={\VAR{(d.get('reader') or '')|prose}}}
+\BLOCK{- endmacro}
+
+%% One publication. Titles and venues already carry LaTeX (math, escaped &), so
+%% only the bare & is fixed up, exactly as the old template did.
+\BLOCK{macro publication(entry) -}
+\cvpublication{%
+  number={\VAR{entry['idx']}},
+  title={\VAR{entry['title'].replace('&', '\\&')}},
+  url={\VAR{(entry.get('url') or '')|url}},
+  authors={\VAR{entry['authors_display']|join(', ')|replace("Yonatan Bisk", "\YB{}")}},
+  venue={\VAR{entry['venue']}},
+  note={\VAR{entry.get('note') or ''}},
+  pres={\VAR{entry.get('pres') or ''}},
+  year={\VAR{entry['year']}}}
+\BLOCK{- endmacro}
+
+%% One (senior) area chair / action editor row.
+\BLOCK{macro areachair_row(when, role, venue, area) -}
+\cvareachair{%
+  when={\VAR{when}},
+  role={\VAR{role}},
+  venue={\VAR{venue}},
+  area={\VAR{area}}}
+\BLOCK{- endmacro}

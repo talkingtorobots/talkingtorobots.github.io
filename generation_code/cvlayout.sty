@@ -1,0 +1,289 @@
+%% cvlayout.sty -- semantic entry macros for the CV.
+%%
+%% The CV used to be built out of moderncv's \cventry/\pub, which take six
+%% positional arguments and glue them together with fixed punctuation. Nothing in
+%% an academic CV has that shape, so every section worked around it: columns faked
+%% with \makebox[\widthof{<the longest student name I happen to have>}], years
+%% right-aligned three different ways, and body widths hardcoded in inches that
+%% silently ignored \geometry.
+%%
+%% Here each kind of entry is one macro taking named keys, and every width is
+%% derived from \maincolumnwidth. Add a key, or change the page margins, and the
+%% layout follows.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{cvlayout}[2026/10/20 semantic CV entries]
+
+\RequirePackage{keyval}
+\RequirePackage{etoolbox}
+\RequirePackage{calc}
+\RequirePackage{array}
+
+%% ------------------------------------------------------------------ widths --
+%% The fractions below reproduce, to within 0.001pt, the widths the old sentinel
+%% strings happened to measure at letter/10pt with hintscolumnwidth=30pt (main
+%% column = 418.848pt). They are now proportions of the column rather than of one
+%% particular person's name, so nothing overflows when a longer name arrives.
+\newlength{\cvnamewidth}        % student / postdoc name
+\newlength{\cvpronwidth}        % pronouns, set small after the name
+\newlength{\cvtopicwidth}       % research-topic blurb
+\newlength{\cvdeptwidth}        % department tag, right-aligned
+\newlength{\cvcountwidth}       % "# Students: NNN" in Teaching
+\newlength{\cvareawidth}        % NLP / Robo / AI/ML / CV tag
+\newlength{\cvacrowidth}        % venue acronym in Reviewer
+\newlength{\cvrosterindent}     % indent of a capstone roster under its project
+\newlength{\cvpubwidth}         % publication title / author block
+\newlength{\cvpubvenuewidth}    % publication venue block
+
+%% Re-derive every width from the current column. Call after \recomputelengths
+%% (or after anything that moves the margins); also runs at \begin{document} so
+%% a late \geometry change is picked up.
+\newcommand*{\cvrecomputewidths}{%
+  \setlength{\cvnamewidth}     {0.224028\maincolumnwidth}%  93.83pt, bold
+  \setlength{\cvpronwidth}     {0.066615\maincolumnwidth}%  27.91pt, bold \footnotesize
+  \setlength{\cvtopicwidth}    {0.283415\maincolumnwidth}% 118.71pt, slanted
+  \setlength{\cvdeptwidth}     {0.068707\maincolumnwidth}%  28.78pt
+  \setlength{\cvcountwidth}    {0.168179\maincolumnwidth}%  70.44pt
+  \setlength{\cvareawidth}     {0.068310\maincolumnwidth}%  28.61pt, slanted
+  \setlength{\cvacrowidth}     {0.105051\maincolumnwidth}%  44.00pt, bold 4em
+  \setlength{\cvrosterindent}  {0.100276\maincolumnwidth}%  42.00pt
+  % The old template set these two to 5.2in and 5in, which left 10% and 14% of
+  % the main column unused. Set either to \maincolumnwidth to reclaim it -- that
+  % reflows the publication list, so it is a look decision, not a plumbing one.
+  \setlength{\cvpubwidth}      {0.8972296\maincolumnwidth}% 375.80pt
+  \setlength{\cvpubvenuewidth} {0.8627143\maincolumnwidth}% 361.35pt
+}
+\cvrecomputewidths
+\AtBeginDocument{\cvrecomputewidths}
+
+%% ----------------------------------------------------------- key machinery --
+%% \cvfamily{<name>}{<key,key,...>} declares one keyval family. Each key stores
+%% its value in \cv@<name>@<key>; \cv@<name>@reset blanks them all, so a value
+%% never leaks from one entry into the next.
+%% The assignments are global on purpose. \cvline emits the & that closes the hint
+%% column, and an alignment cell is a group: values stored locally before the &
+%% are rolled back before the body cell is typeset, which left every key empty
+%% (or, worse, undefined, so an optional key read as "set" and its \newline fired
+%% in vertical mode). Each entry resets every key before setting any, so going
+%% global cannot leak a value from one entry to the next.
+\newcommand*{\cv@declarekey}[2]{%
+  \define@key{#1}{#2}{\csgdef{cv@#1@#2}{##1}}%
+  \csgappto{cv@#1@reset}{\csgdef{cv@#1@#2}{}}%
+}
+\newcommand*{\cvfamily}[2]{%
+  \csgdef{cv@#1@reset}{}%
+  \forcsvlist{\cv@declarekey{#1}}{#2}%
+}
+
+\newcommand*{\cvv}[2]{\csuse{cv@#1@#2}}            % value of a key
+
+%% \cvif{<fam>}{<key>}{<if unset or empty>}{<if set>}
+%%
+%% The test is a plain \ifx against an empty macro, which compares the stored
+%% definition without expanding it. That matters: several values legitimately
+%% contain LaTeX (math in a paper title, \YB{} in an author list, \textit{} from
+%% the prose filter), so anything that expands the value to inspect it is wrong.
+%% etoolbox's \ifcsempty also mis-selects the branch here when the first branch is
+%% empty -- which is the common case, since most keys are optional.
+\newcommand*{\cv@empty}{}
+%% Every line here ends in %% -- without it the line break is a space token, and
+%% \expandafter then expands the space instead of \else, so \@firstoftwo swallows
+%% \else as its argument.
+\newcommand*{\cvif}[2]{%
+  \expandafter\ifx\csname cv@#1@#2\endcsname\cv@empty%
+    \expandafter\@firstoftwo%
+  \else%
+    \expandafter\@secondoftwo%
+  \fi}
+
+\newcommand*{\cvbegin}[2]{\csuse{cv@#1@reset}\setkeys{#1}{#2}}
+
+%% Text that may or may not be a link. \cvlink reads the url out of a key, so the
+%% emptiness test sees the stored value rather than an unexpanded macro call;
+%% \cvhref takes a literal url. Either way an entry with no url gets plain text
+%% instead of a link to nowhere (the old template emitted \href{}{...} for roster
+%% members and capstone teams with no page).
+\newcommand*{\cvlink}[3]{\cvif{#1}{#2}{#3}{\href{\cvv{#1}{#2}}{#3}}}
+\newcommand*{\cvhref}[2]{\ifblank{#1}{#2}{\href{#1}{#2}}}
+
+%% Pronouns, in their own fixed box so names stay aligned.
+\newcommand*{\cvpron}[1]{%
+  \makebox[\cvpronwidth][l]{\textcolor{black}{\scriptsize\normalfont#1}}}
+
+%% ------------------------------------------------------------------ entries --
+
+%% Positions. `with` right-aligns a "w/ <collaborator>" on whichever line the
+%% institution ended up on.
+\cvfamily{cvpos}{when,title,where,url,with,detail}
+\newcommand{\cvposition}[1]{%
+  \cvbegin{cvpos}{#1}%
+  \cvline{\hfill\cvv{cvpos}{when}}{%
+    {\bfseries\cvv{cvpos}{title}}%
+    \cvif{cvpos}{where}{}{ {\slshape\cvlink{cvpos}{url}{\cvv{cvpos}{where}}}%
+      \cvif{cvpos}{with}{}{\hfill w/ \cvv{cvpos}{with}}}%
+    \cvif{cvpos}{detail}{}{\newline{}\small\cvv{cvpos}{detail}%
+      \cvif{cvpos}{where}{\cvif{cvpos}{with}{}{\hfill w/ \cvv{cvpos}{with}}}{}}%
+  }}
+
+%% Degrees. The old version passed the thesis through \cventry's fifth argument,
+%% which prefixes ", " -- that is where the stray comma after "Urbana-Champaign,"
+%% and "Turing Scholar," came from. Dropped here.
+\cvfamily{cvdeg}{when,degree,where,honor,thesis,thesisurl,advisor,committee,reader}
+\newcommand{\cvdegree}[1]{%
+  \cvbegin{cvdeg}{#1}%
+  \cvline{\hfill\cvv{cvdeg}{when}}{%
+    {\bfseries\cvv{cvdeg}{degree}}%
+    \cvif{cvdeg}{where}{}{ {\slshape\cvv{cvdeg}{where}}}%
+    \cvif{cvdeg}{honor}{}{ \cvv{cvdeg}{honor}}%
+    \cvif{cvdeg}{thesis}{}{\newline{}Thesis:
+      \cvlink{cvdeg}{thesisurl}{\textbf{\cvv{cvdeg}{thesis}}}}%
+    \cvif{cvdeg}{advisor}{}{\newline{}\small Advisor: \cvv{cvdeg}{advisor}%
+      \cvif{cvdeg}{reader}{}{\hspace{2em}Second Reader: \cvv{cvdeg}{reader}}}%
+    \cvif{cvdeg}{committee}{}{\newline{}\small Committee: \cvv{cvdeg}{committee}}%
+  }}
+
+%% A lab member: postdoc, PhD student, masters student, intern, undergrad.
+%% Replaces \stud/\studnoL and their four sentinel-width boxes.
+\cvfamily{cvperson}{role,name,url,pron,topic,co,courl,dept,when}
+\newcommand{\cvperson}[1]{%
+  \cvbegin{cvperson}{#1}%
+  \cvline{\hfill\cvv{cvperson}{role}}{%
+    {\bfseries\makebox[\cvnamewidth][l]{%
+       \cvlink{cvperson}{url}{\cvv{cvperson}{name}}} %
+     \cvpron{\cvv{cvperson}{pron}}}%
+    { \slshape\makebox[\cvtopicwidth][l]{\cvv{cvperson}{topic}} %
+      \cvif{cvperson}{co}{}{(co-\cvlink{cvperson}{courl}{\cvv{cvperson}{co}})}}%
+    { \hfill\makebox[\cvdeptwidth][l]{\cvv{cvperson}{dept}} \cvv{cvperson}{when}}%
+  }}
+
+%% PhD alumni carry a thesis title and put the department in the hint column.
+\cvfamily{cvphd}{dept,name,url,co,courl,when,thesis}
+\newcommand{\cvalumnusphd}[1]{%
+  \cvbegin{cvphd}{#1}%
+  \cvline{\hfill\cvv{cvphd}{dept}}{%
+    {\bfseries\cvlink{cvphd}{url}{\cvv{cvphd}{name}}}%
+    \cvif{cvphd}{co}{}{ {\slshape(co-\cvlink{cvphd}{courl}{\cvv{cvphd}{co}})}}%
+    \hfill\cvv{cvphd}{when}%
+    \cvif{cvphd}{thesis}{}{\newline{}\small\cvv{cvphd}{thesis}}%
+  }}
+
+%% Capstone project, followed by a roster. The roster used to be a hand-written
+%% tabular per project with @{\hspace{42pt}} and p{5cm} baked in.
+\cvfamily{cvcap}{program,project,url,co,courl,when}
+\newcommand{\cvcapstone}[1]{%
+  \cvbegin{cvcap}{#1}%
+  \cvline{\hfill\cvv{cvcap}{program}}{%
+    {\bfseries\cvlink{cvcap}{url}{\cvv{cvcap}{project}}}%
+    \cvif{cvcap}{co}{}{ (*co-\cvlink{cvcap}{courl}{\cvv{cvcap}{co}})}%
+    \hfill\textnormal{\hintfont{\cvv{cvcap}{when}}}%
+  }}
+
+%% \begin{cvroster}{<columns>} ... rows of \cvmember separated by & and \\ ...
+%% Columns are equal slices of what is left of the main column after the indent,
+%% so a long name wraps inside its cell instead of shoving the row sideways.
+\newlength{\cv@rostercol}
+\newenvironment{cvroster}[1]
+  {\setlength{\cv@rostercol}{\dimexpr(\maincolumnwidth-\cvrosterindent)/#1\relax}%
+   % No \nopagebreak here: longtable makes it a \noalign, which is only legal
+   % between rows, and this runs inside the body cell.
+   \par
+   \begin{tabular}{@{\hspace{\cvrosterindent}}*{#1}{p{\cv@rostercol}}}}
+  {\end{tabular}}
+
+%% One roster member: \cvmember{<url or empty>}{<name>}{<pronouns or empty>}
+\newcommand*{\cvmember}[3]{\cvhref{#1}{#2}\ifblank{#3}{}{ \cvpron{#3}}}
+
+%% Publications. Numbering is supplied by generate.py (promotion materials want a
+%% single running count across Journal/Conference/Workshop/Preprint).
+\cvfamily{cvpub}{number,title,url,authors,venue,note,pres,year}
+\newcommand{\cvpublication}[1]{%
+  \cvbegin{cvpub}{#1}%
+  \cvline{\cvv{cvpub}{number}}{%
+    {\bfseries\begin{minipage}[t]{\cvpubwidth}%
+       \cvlink{cvpub}{url}{\cvv{cvpub}{title}}%
+     \end{minipage}\hfill\textnormal{\cvv{cvpub}{year}}}%
+    \newline{}\small
+      \begin{tabular}{@{}p{\cvpubwidth}}\cvv{cvpub}{authors}\end{tabular}%
+    \newline{}\small\itshape
+      \begin{tabular}{@{}p{\cvpubvenuewidth}}%
+        \cvv{cvpub}{venue}%
+        \cvif{cvpub}{note}{}{\\ -- \textbf{\cvv{cvpub}{note}}}%
+        \cvif{cvpub}{pres}{}{ (\cvv{cvpub}{pres})}%
+      \end{tabular}%
+  }}
+
+%% Thesis committees.
+\cvfamily{cvcom}{when,kind,student,url,advisor,uni}
+\newcommand{\cvcommittee}[1]{%
+  \cvbegin{cvcom}{#1}%
+  \cvline{\hfill\cvv{cvcom}{when}}{%
+    {\bfseries\cvv{cvcom}{kind}}%
+    { \slshape\cvlink{cvcom}{url}{\cvv{cvcom}{student}}}%
+    \hfill\cvv{cvcom}{advisor}%
+    \cvif{cvcom}{uni}{}{, \cvv{cvcom}{uni}}%
+  }}
+
+%% Courses. `size` lands in a fixed box so the enrollment counts line up.
+\cvfamily{cvcourse}{when,course,co,size,term}
+\newcommand{\cvteaching}[1]{%
+  \cvbegin{cvcourse}{#1}%
+  \cvline{\hfill\cvv{cvcourse}{when}}{%
+    {\bfseries\cvv{cvcourse}{course}}%
+    \cvif{cvcourse}{co}{}{ {\slshape w/ \cvv{cvcourse}{co}}}%
+    \cvif{cvcourse}{size}{}{%
+      \hfill\makebox[\cvcountwidth][l]{\# Students: \cvv{cvcourse}{size}}}%
+    \cvif{cvcourse}{term}{}{, \cvv{cvcourse}{term}}%
+  }}
+
+%% (Senior) area chair / action editor.
+\cvfamily{cvac}{when,role,venue,area}
+\newcommand{\cvareachair}[1]{%
+  \cvbegin{cvac}{#1}%
+  \cvline{\hfill\cvv{cvac}{when}}{%
+    {\bfseries\cvv{cvac}{role}: \cvv{cvac}{venue}}%
+    \hfill\makebox[\cvareawidth][l]{\cvv{cvac}{area}}%
+  }}
+
+%% Reviewing. `area` is only printed on the first venue of each area, which the
+%% template decides; the acronym sits in a fixed box ahead of the venue name.
+\cvfamily{cvrev}{area,acronym,venue,years}
+\newcommand{\cvreviewing}[1]{%
+  \cvbegin{cvrev}{#1}%
+  \cvline{\hfill\cvv{cvrev}{area}}{%
+    \makebox[\cvacrowidth][l]{\textbf{\cvv{cvrev}{acronym}}}%
+    \cvv{cvrev}{venue}%
+    \hfill\cvv{cvrev}{years}%
+  }}
+
+%% Workshops and conference roles.
+\cvfamily{cvorg}{when,kind,what,url,venue}
+\newcommand{\cvorganizing}[1]{%
+  \cvbegin{cvorg}{#1}%
+  \cvline{\hfill\cvv{cvorg}{when}}{%
+    {\bfseries\cvv{cvorg}{kind}}%
+    { \slshape\cvlink{cvorg}{url}{\cvv{cvorg}{what}}}%
+    \cvif{cvorg}{venue}{}{\newline{}\small\cvv{cvorg}{venue}}%
+  }}
+
+%% Invited talks. A seminar visit with no talk title prints just the venue, and
+%% either the title or the venue may carry the link.
+\cvfamily{cvtalk}{when,title,url,venue,venueurl,host}
+\newcommand{\cvtalkentry}[1]{%
+  \cvbegin{cvtalk}{#1}%
+  \cvline{\hfill\cvv{cvtalk}{when}}{%
+    \cvif{cvtalk}{title}{}{%
+      {\bfseries\cvlink{cvtalk}{url}{\cvv{cvtalk}{title}}}}%
+    \cvif{cvtalk}{venue}{}{ {\slshape
+      \cvlink{cvtalk}{venueurl}{\cvv{cvtalk}{venue}}}}%
+    \cvif{cvtalk}{host}{}{, \cvv{cvtalk}{host}}%
+  }}
+
+%% Department / university service.
+\cvfamily{cvsvc}{when,what,detail}
+\newcommand{\cvservice}[1]{%
+  \cvbegin{cvsvc}{#1}%
+  \cvline{\hfill\cvv{cvsvc}{when}}{%
+    {\bfseries\cvv{cvsvc}{what}}%
+    \cvif{cvsvc}{detail}{}{ {\slshape\cvv{cvsvc}{detail}}}%
+  }}
+
+\endinput
