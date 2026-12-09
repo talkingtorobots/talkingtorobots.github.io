@@ -31,8 +31,8 @@
 \newlength{\cvareawidth}        % NLP / Robo / AI/ML / CV tag
 \newlength{\cvacrowidth}        % venue acronym in Reviewer
 \newlength{\cvrosterindent}     % indent of a capstone roster under its project
-\newlength{\cvpubwidth}         % publication title / author block
-\newlength{\cvpubvenuewidth}    % publication venue block
+\newlength{\cvpubwidth}         % publication title (leaves room for the year)
+\newlength{\cvpubbodywidth}     % publication authors / venue block
 
 %% Re-derive every width from the current column. Call after \recomputelengths
 %% (or after anything that moves the margins); also runs at \begin{document} so
@@ -46,11 +46,11 @@
   \setlength{\cvareawidth}     {0.068310\maincolumnwidth}%  28.61pt, slanted
   \setlength{\cvacrowidth}     {0.105051\maincolumnwidth}%  44.00pt, bold 4em
   \setlength{\cvrosterindent}  {0.100276\maincolumnwidth}%  42.00pt
-  % The old template set these two to 5.2in and 5in, which left 10% and 14% of
-  % the main column unused. Set either to \maincolumnwidth to reclaim it -- that
-  % reflows the publication list, so it is a look decision, not a plumbing one.
-  \setlength{\cvpubwidth}      {0.8972296\maincolumnwidth}% 375.80pt
-  \setlength{\cvpubvenuewidth} {0.8627143\maincolumnwidth}% 361.35pt
+  % Title, authors and venue share one right edge, a clear gutter short of the
+  % year column, so the list reads as a block rather than running to the margin.
+  % \cvbalance (below) keeps the narrower measure from stranding single words.
+  \setlength{\cvpubwidth}      {\maincolumnwidth-\widthof{\normalfont 0000}-3em}%
+  \setlength{\cvpubbodywidth}  {\cvpubwidth}%
 }
 \cvrecomputewidths
 \AtBeginDocument{\cvrecomputewidths}
@@ -152,7 +152,10 @@
      \cvpron{\cvv{cvperson}{pron}}}%
     { \slshape\makebox[\cvtopicwidth][l]{\cvv{cvperson}{topic}} %
       \cvif{cvperson}{co}{}{(co-\cvlink{cvperson}{courl}{\cvv{cvperson}{co}})}}%
-    { \hfill\makebox[\cvdeptwidth][l]{\cvv{cvperson}{dept}} \cvv{cvperson}{when}}%
+    % An empty department box still costs its width, which was enough to wrap the
+    % date of a long name with a co-advisor; skip it when there is no department.
+    { \hfill\cvif{cvperson}{dept}{}{\makebox[\cvdeptwidth][l]{\cvv{cvperson}{dept}} }%
+      \cvv{cvperson}{when}}%
   }}
 
 %% PhD alumni carry a thesis title and put the department in the hint column.
@@ -192,19 +195,29 @@
 %% One roster member: \cvmember{<url or empty>}{<name>}{<pronouns or empty>}
 \newcommand*{\cvmember}[3]{\cvhref{#1}{#2}\ifblank{#3}{}{ \cvpron{#3}}}
 
+%% Balanced ragged-right for text that wraps onto a second line. A plain
+%% \raggedright breaks greedily: fill the first line, push whatever is left (often
+%% one word) onto the next. Here both the ragged edge and the last line get a
+%% finite stretch, so a one-word last line scores as badly as it looks and TeX
+%% moves a few more words down instead. Text that fits on one line is untouched.
+\newcommand*{\cvbalance}{%
+  \rightskip=0pt plus .35\hsize\relax
+  \parfillskip=0pt plus .4\hsize\relax
+  \tolerance=9999\relax}
+
 %% Publications. Numbering is supplied by generate.py (promotion materials want a
 %% single running count across Journal/Conference/Workshop/Preprint).
 \cvfamily{cvpub}{number,title,url,authors,venue,note,pres,year}
 \newcommand{\cvpublication}[1]{%
   \cvbegin{cvpub}{#1}%
   \cvline{\cvv{cvpub}{number}}{%
-    {\bfseries\begin{minipage}[t]{\cvpubwidth}%
+    {\bfseries\begin{minipage}[t]{\cvpubwidth}\cvbalance
        \cvlink{cvpub}{url}{\cvv{cvpub}{title}}%
      \end{minipage}\hfill\textnormal{\cvv{cvpub}{year}}}%
     \newline{}\small
-      \begin{tabular}{@{}p{\cvpubwidth}}\cvv{cvpub}{authors}\end{tabular}%
+      \begin{tabular}{@{}p{\cvpubbodywidth}@{}}\cvbalance\cvv{cvpub}{authors}\end{tabular}%
     \newline{}\small\itshape
-      \begin{tabular}{@{}p{\cvpubvenuewidth}}%
+      \begin{tabular}{@{}p{\cvpubbodywidth}@{}}\cvbalance
         \cvv{cvpub}{venue}%
         \cvif{cvpub}{note}{}{\\ -- \textbf{\cvv{cvpub}{note}}}%
         \cvif{cvpub}{pres}{}{ (\cvv{cvpub}{pres})}%

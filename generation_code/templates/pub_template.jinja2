@@ -345,7 +345,9 @@
                                {% endif %}
                   {% endif %}
               </div>
-              <div class="col-md-7">
+              {# No figure -> the text column absorbs the figure column's width instead of
+                 leaving it empty, which was truncating author lists for no reason. #}
+              <div class="col-md-{{ 7 if 'fig' in entry else 11 }}">
                 <h6 class="pub-title" id="pub-title-{{- loop.revindex -}}" style="font-weight: 600; font-size:12pt"
                     tabindex="0" role="button" aria-expanded="false" aria-controls="ellipsis-ex{{- loop.revindex -}}"
                     onclick="toggleEllipsis({{- loop.revindex -}});"
@@ -394,13 +396,13 @@
                     </div>
                 </div> <!-- text -->
               </div>
+              {% if 'fig' in entry %}
               <div class="col-md-4">
-                {% if 'fig' in entry %}
                   <img src="figures/{{- entry['fig'] -}}"
                     alt="{{- entry['caption']|e -}}"
-                    style="width:100%; height:120px; object-fit:cover; border-radius:4px;">
-                {% endif %}
+                    class="pub-fig" loading="lazy">
               </div>
+              {% endif %}
             </div>
           </div> <!-- body -->
         </div> <!-- card -->

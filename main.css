@@ -522,3 +522,42 @@ h6.pub-title {
   text-align: center;
   margin: 1.5rem 0 0.5rem;
 }
+
+/* publications.html card figure thumbnails.
+
+   The box is sized by ASPECT RATIO rather than a fixed pixel height, so it
+   scales with its column instead of staying 120px tall at every width:
+   measured 271x135 beside the text at a 1200px viewport, and 460x230 once
+   the column stacks full-width at 500px. The old fixed height made that
+   stacked box a 3.6:1 slot that cropped ALL 51 figures vertically, costing
+   the median one 47% of its height and visreas 69%; it is now 20%/45%.
+
+   object-position:left top anchors the unavoidable remaining crop to the
+   figure's starting corner, so nothing is ever trimmed from two opposite
+   sides at once. Vertically the default (centre) ate the headline panel
+   AND the caption row -- the two bands that make a paper figure
+   recognizable -- so the whole loss now comes off the bottom. Horizontally
+   it kept the middle of a wide figure while shaving both ends; the 2:1 box
+   crops 33-44% of the width off the six widest (echo, workflows,
+   embodiedmidtrain, casper, webarena, trelawney), and for pipeline-style
+   figures that read left-to-right, keeping the left end beats keeping an
+   equal sliver of each.
+
+   Figure aspect ratios across figures/ span 1.13 (visreas) to 3.60 (echo),
+   so no single box can fit all of them uncropped. On desktop this 2:1 box
+   is roughly a wash against the old 2.14:1 one -- it helps the 31 tall
+   figures by 3-4pp and costs the 20 wide ones 3-5pp; the desktop win is
+   the top anchoring, not the ratio. See conversation with Yonatan for the
+   contain/letterbox and natural-height alternatives that were weighed. */
+.pub-fig {
+  width: 100%;
+  /* The global `img` rule caps every image at max-width:95% (and 100% below
+     768px). Harmless when a pixel height was hardcoded, but now that width
+     drives height via aspect-ratio it would leave a 5% dead gutter on
+     desktop only. Opt out so the box matches its column on both. */
+  max-width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  object-position: left top;
+  border-radius: 4px;
+}

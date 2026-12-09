@@ -167,10 +167,10 @@
   caption: "Two 3D loss-landscape plots comparing standard VLA finetuning, which has sharp peaks, against flatness-preserving finetuning, which yields a smoother loss surface."
 - year: "2026"
   field: WS4
-  type: Preprint
+  type: Conference
   title: "ELASTIC: Efficiently Learning to Adaptively Scale Test-Time Compute for Generative Control Policies"
-  venue: ArXiv
-  venue_acr: ArXiv
+  venue: 10th Annual Conference on Robot Learning
+  venue_acr: CoRL
   url: "https://arxiv.org/abs/2606.31132"
   authors:
   - Andrew Zou Li
@@ -205,7 +205,7 @@
 - year: "2026"
   field: O
   type: Preprint
-  title: "When Should AI Read the Room? Public Perceptions of Social Intelligence in AI Agents"
+  title: "Public Perceptions and Acceptance of Socially Intelligent AI Agents"
   venue: "ArXiv"
   venue_acr: "ArXiv"
   url: "https://arxiv.org/abs/2605.29938"
@@ -440,7 +440,7 @@
 - year: '2025'
   field: O
   type: Preprint
-  title: "Model Successor Functions"
+  title: "Learning Model Successors"
   student: Yingshan Chang
   authors:
   - Yingshan Chang
@@ -617,22 +617,24 @@
     GitHub: https://github.com/RifleZhang/LLaVA-Hound-DPO
 - year: '2024'
   field: WS4
-  type: Preprint
+  type: Workshop
   title: "Embodied-RAG: General non-parametric Embodied Memory for Retrieval and Generation"
   student: Quanting Xie
   authors:
   - Quanting Xie
   - So Yeon Min
   - Tianyi Zhang
+  - Kedi Xu
   - Aarav Bajaj
   - Ruslan Salakhutdinov
   - Matthew Johnson-Roberson
   - Yonatan Bisk
-  venue: "ArXiv"
-  venue_acr: "ArXiv"
+  venue: "Adaptive Foundation Models Workshop at NeurIPS 2024"
+  venue_acr: "AFM Wksp"
   url: "https://arxiv.org/abs/2409.18313"
   extras:
     Website: https://quanting-xie.github.io/Embodied-RAG-web/
+    OpenReview: https://openreview.net/forum?id=tZWwK7Si4A
   fig: embodied-rag.jpg
   caption: "Diagram of Embodied-RAG's pipeline: building a semantic forest memory from robot and human trajectories over a campus map, then retrieving from it to answer global, implicit, and explicit natural-language queries."
 - year: '2024'

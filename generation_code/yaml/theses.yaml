@@ -1,6 +1,24 @@
 ---
 --:
   PhD:
+    Kimihiro Hasegawa:
+      url: https://kimihiroh.github.io
+      adv: Teruko Mitamura
+      uni: CMU
+    Rohit Sonker:
+      url: https://rohit-sonker.github.io
+      adv: Jeff Schneider
+      uni: CMU
+    Yunus Seker:
+      url: https://myunusseker.github.io
+      adv: Oliver Kroemer
+      uni: CMU
+    Renos Zabounidis:
+      url: https://scholar.google.com/citations?user=qHBAFTQAAAAJ&hl=en
+      adv: Katerina Fragkiadaki 
+      uni: CMU
+2026:
+  PhD:
     Albert Yu:
       url: https://scholar.google.com/citations?user=ZzURcb4AAAAJ&hl=en
       adv: Raymond Mooney and Roberto Martín-Martín
@@ -13,8 +31,6 @@
       url: https://seungchan-kim.github.io/
       adv:  Sebastian Scherer
       uni: CMU
-2026:
-  PhD:
     Huihan Liu:
       url: https://huihanl.github.io/
       adv: Yuke Zhu
