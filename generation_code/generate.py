@@ -120,23 +120,33 @@ webs = load_yaml("yaml/websites.yaml")
 # did a Masters in the lab and is now a PhD student) shows up in both derived lists below.
 people = load_validated("yaml/people.yaml", PersonRecord)
 
+def stints_for_person(p):
+    return [{**{k: v for k, v in p.items() if k != "stints"}, **stint} for stint in p["stints"]]
+
 def stints_for(program, status):
-    return [{**{k: v for k, v in p.items() if k != "stints"}, **stint}
-            for p in people for stint in p["stints"]
-            if stint["program"] == program and stint["status"] == status]
+    return [s for p in people for s in stints_for_person(p)
+            if s["program"] == program and s["status"] == status]
 
 postdoc_yaml = stints_for("postdoc", "current")
-student_yaml = stints_for("phd", "current")
+# PhD students on leave are still enrolled: the CV and COA list them with the current
+# students, but the website moves them from the student cards to the alumni table.
+student_yaml = [s for p in people for s in stints_for_person(p)
+                if s["program"] == "phd" and s["status"] in ("current", "leave")]
+student_website = [s for s in student_yaml if s["status"] == "current"]
 student_names = set([s["name"] for s in student_yaml])
 alumni_phd = stints_for("phd", "alumni")
 masters = stints_for("other", "current")
 alumni = stints_for("other", "alumni")
 
-# The CV counts every degree, so someone who did a Masters here and is now a current
-# PhD student here appears in both `alumni` and `student_yaml`. The website's alumni
-# table would be redundant for them (they're already shown as a current PhD card), so
-# it gets the subset that excludes anyone currently active as a PhD student here.
+# The CV counts every degree, so someone who did a Masters here and is now a PhD
+# student here appears in both `alumni` and `student_yaml`. The website's alumni
+# table would be redundant for them (they're already shown as a PhD card), so it
+# gets the subset that excludes anyone who is a PhD student here, on leave included.
 alumni_website = [a for a in alumni if a["name"] not in student_names]
+# The website's "Alumni & Ventures" cards: PhD graduates, plus PhD students on leave
+# (e.g. to found a company), in people.yaml order.
+alumni_cards = [s for p in people for s in stints_for_person(p)
+                if s["program"] == "phd" and s["status"] in ("alumni", "leave")]
 
 # publications.yaml always spells a lab member the way people.yaml does, so name
 # matching stays exact everywhere. `authors_display` is the byline to actually print
@@ -310,15 +320,15 @@ def generate_CV():
 def generate_group_page():
     ## Generate group page
     group_template = jinja_env.get_template("group_template.jinja2")
-    for stud in student_yaml:
+    for stud in student_website:
         stud["research"] = []
         for pub in pubs:
             if stud["name"] in pub["authors"] and pub["type"] != "Workshop":
                 stud["research"].append(pub)
-    group_render = group_template.render(students=student_yaml,
+    group_render = group_template.render(students=student_website,
                                          postdocs=postdoc_yaml,
                                          alumni=alumni_website,
-                                         alumni_phd=alumni_phd,
+                                         alumni_phd=alumni_cards,
                                          masters=masters)
     with open("../CLAW/index.html", 'wt') as output_file:
         output_file.write(group_render)
@@ -453,7 +463,7 @@ def generate_COA():
     # come first in the table and stay put.
     advisee_rows = []
     for person in sorted(alumni_phd + student_yaml, key=lambda p: last_first(p["name"])):
-        if person["status"] == "current":
+        if person["status"] in ("current", "leave"):
             org = "Carnegie Mellon University"
         else:
             org = person.get("org") or affiliations.get(person["name"]) or ''

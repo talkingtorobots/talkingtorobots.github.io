@@ -95,10 +95,13 @@
   ws: 4
   stints:
   - program: phd
-    status: current
+    status: leave
     dept: RI
     capt: Dexterity
     start: 2024
+    year: 2026
+    pos: Founder & CEO @ Origami Robotics
+    pos_url: https://www.origami-robotics.com
   - program: other
     status: alumni
     year: 2023

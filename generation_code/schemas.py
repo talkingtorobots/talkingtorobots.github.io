@@ -30,22 +30,26 @@ class Stint(BaseModel):
     """One appointment (postdoc/phd/masters/intern/undergrad) a person held in the lab."""
     model_config = ConfigDict(extra="allow")
     program: Literal["postdoc", "phd", "other"]
-    status: Literal["current", "alumni"]
+    # "leave": a student on leave of absence. Still enrolled (CV, COA) but not in the
+    # lab, so the website shows them under "Alumni & Ventures" with `pos` as what
+    # they're doing.
+    status: Literal["current", "alumni", "leave"]
     role: Optional[str] = None  # short CV/website tag for non-phd/postdoc stints, e.g. "MSR", "Intern"
     dept: Optional[str] = None
     start: Optional[int | str] = None
-    year: Optional[int | str] = None  # graduation/departure year, alumni stints only
+    year: Optional[int | str] = None  # graduation/departure year (alumni) or year the leave began (leave)
     capt: Optional[str] = None  # website-card caption (may contain HTML)
     topic: Optional[str] = None  # plain-text CV blurb
     thesis: Optional[str] = None  # formal thesis/dissertation title, phd alumni only
     # Where an alumnus is now -- kept current rather than frozen at the job they
     # took straight out of the lab, since this is what the lab page shows.
-    pos: Optional[str] = None  # current position, alumni only
+    pos: Optional[str] = None  # current position, alumni and leave only
+    pos_url: Optional[str] = None  # link for `pos` on the lab page, e.g. a founder's company
     # The same employer as `pos`, spelled out for official forms (the NSF COA's
     # Table 3/4 "Organizational Affiliation"). `pos` is a lab-page byline and
     # abbreviates ("RS @ OpenAI"), so the COA reads `org` instead and falls back
     # to yaml/affiliations.yaml when it is missing.
-    org: Optional[str] = None  # current employer, alumni only
+    org: Optional[str] = None  # current employer, alumni only (leave students stay at CMU on the COA)
     co: Optional[str] = None
     co_url: Optional[str] = None
 

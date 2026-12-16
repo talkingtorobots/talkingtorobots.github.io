@@ -34,7 +34,7 @@
 
 \section{PhD Students}
 \BLOCK{for entry in students}
-\VAR{e.person(entry, role='PhD', when=entry['start'] ~ ' --')}
+\VAR{e.person(entry, role='PhD', when=entry['start'] ~ (' -- (on leave)' if entry['status'] == 'leave' else ' --'))}
 \BLOCK{endfor}
 
 \section{Masters}
