@@ -1,3 +1,72 @@
+- year: "2027"
+  field: WS4
+  type: Conference
+  title: "EmbodiedMidtrain: Bridging the Gap between Vision-Language Models and Vision-Language-Action Models via Mid-training"
+  authors:
+  - Yiyang Du
+  - Zhanqiu Guo
+  - Haochen Zhang
+  - Annabella Macaluso
+  - Xin Ye
+  - Liu Ren
+  - Yonatan Bisk
+  - Chenyan Xiong
+  student: Haochen Zhang
+  venue: "The Fifteenth International Conference on Learning Representations"
+  venue_acr: "ICLR"
+  url: https://openreview.net/forum?id=MeVsuBHOpo
+  extras:
+    ArXiv: https://arxiv.org/abs/2604.20012
+  fig: embodiedmidtrain.jpg
+- year: "2027"
+  field: O
+  type: Conference
+  title: "Energy-Optimal Test-Time Scaling: Latency and Power Tradeoffs in Sequential and Parallel Scaling"
+  authors:
+  - Jared Fernandez
+  - Faryn Campbell
+  - Clara Na
+  - Amanda Bertsch
+  - Yonatan Bisk
+  - Emma Strubell
+  student: Jared Fernandez
+  venue: "The Fifteenth International Conference on Learning Representations"
+  venue_acr: "ICLR"
+  url: https://openreview.net/forum?id=ElNbbliNdP
+- year: "2027"
+  field: WS3
+  type: Conference
+  title: "Teaching Video Agents When and Where to Look with Counterfactual Information Gain"
+  authors:
+  - Yijie Ding
+  - Yuxiao Qu
+  - Gunjan Dhanuka
+  - Yonatan Bisk
+  - Leena Mathur
+  student: Leena Mathur
+  venue: "The Fifteenth International Conference on Learning Representations"
+  venue_acr: "ICLR"
+  url: https://openreview.net/forum?id=25Uw3lwdWM
+- year: "2027"
+  field: O
+  type: Conference
+  title: "Public Perceptions and Acceptance of Socially Intelligent AI Agents"
+  venue: "The 2027 CHI Conference on Human Factors in Computing Systems"
+  venue_acr: "CHI"
+  url: "https://arxiv.org/abs/2605.29938"
+  student: Leena Mathur
+  authors:
+  - Leena Mathur
+  - Jenny T. Liang
+  - Vasudha Varadarajan
+  - Jimin Mun
+  - Xuhui Zhou
+  - Jana Schaich Borg
+  - Yonatan Bisk
+  - Louis-Philippe Morency
+  - Maarten Sap
+  fig: readroom.png
+  caption: "Bar chart of survey responses on whether current AI agents are sociable, understand emotion, have social intelligence, and other social-intelligence traits."
 - year: "2026"
   field: O
   type: Journal
@@ -54,24 +123,6 @@
   venue_acr: ArXiv
   url: https://arxiv.org/abs/2610.10438
   fig: echo.jpg
-- year: "2026"
-  field: WS4
-  type: Preprint
-  title: "EmbodiedMidtrain: Bridging the Gap between Vision-Language Models and Vision-Language-Action Models via Mid-training"
-  authors:
-  - Yiyang Du
-  - Zhanqiu Guo
-  - Haochen Zhang
-  - Annabella Macaluso
-  - Xin Ye
-  - Liu Ren
-  - Yonatan Bisk
-  - Chenyan Xiong
-  student: Haochen Zhang
-  venue: ArXiv
-  venue_acr: ArXiv
-  url: https://arxiv.org/abs/2604.20012
-  fig: embodiedmidtrain.jpg
 - year: "2026"
   field: O
   type: Conference
@@ -202,26 +253,6 @@
     Website: "https://fandulu.github.io/IndoorR2X_project_page/"
   fig: indoorR2X.jpg
   caption: "System diagram of IndoorR2X showing a house floorplan with cameras and IoT sensors feeding a coordination hub and LLM-based planner that assigns tasks to three robots."
-- year: "2026"
-  field: O
-  type: Preprint
-  title: "Public Perceptions and Acceptance of Socially Intelligent AI Agents"
-  venue: "ArXiv"
-  venue_acr: "ArXiv"
-  url: "https://arxiv.org/abs/2605.29938"
-  student: Leena Mathur
-  authors:
-  - Leena Mathur
-  - Jenny T. Liang
-  - Vasudha Varadarajan
-  - Jimin Mun
-  - Xuhui Zhou
-  - Jana Schaich Borg
-  - Yonatan Bisk
-  - Louis-Philippe Morency
-  - Maarten Sap
-  fig: readroom.png
-  caption: "Bar chart of survey responses on whether current AI agents are sociable, understand emotion, have social intelligence, and other social-intelligence traits."
 - year: "2026"
   field: O
   type: Conference
