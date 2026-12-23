@@ -3,3 +3,9 @@
 *.log
 *.out
 .ipynb_checkpoints
+__pycache__/
+*.pyc
+.vscode/
+.claude/
+generation_code/current_COA.xlsx
+

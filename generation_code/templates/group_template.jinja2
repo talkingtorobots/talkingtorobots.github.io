@@ -284,7 +284,7 @@
               {% call person_card(entry, max_width=200, show_dept=true) %}
                       <h6> {% if entry['status'] == 'leave' %}Ph.D. (on leave){% else %}Ph.D. {{entry['year']}}{% endif %} <br>
                           <i><b>{% if entry['pos_url'] %}<a href="{{ entry['pos_url'] }}">{{entry['pos']}}</a>{% else %}{{entry['pos']}}{% endif %}</b></i></h6>
-                      <h6><a href="https://twitter.com/{{ entry['x'] }}">@{{ entry['x'] }}</a>
+                      <h6>{% if entry.get('x') %}<a href="https://twitter.com/{{ entry['x'] }}">@{{ entry['x'] }}</a> {% endif %}
                           <font class="pronoun">{{ entry['pron'] }}</font></h6>
               {% endcall %}
             {% endfor %}

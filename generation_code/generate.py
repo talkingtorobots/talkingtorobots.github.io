@@ -1,4 +1,3 @@
-import os
 import re
 import sys
 import json
@@ -403,9 +402,9 @@ def coa_insert_rows(sheet, start_row, amount):
     """Insert `amount` rows above `start_row`, carrying the sheet's furniture along.
 
     openpyxl's insert_rows moves cell values and styles but leaves merged ranges,
-    table refs and row heights pinned to their old row numbers, so each of those is
-    shifted by hand here. A table that `start_row` falls inside grows by `amount`
-    instead of moving, which is how a table gains rows.
+    table refs, data validations and row heights pinned to their old row numbers,
+    so each of those is shifted by hand here. A table that `start_row` falls inside
+    grows by `amount` instead of moving, which is how a table gains rows.
     """
     if amount <= 0:
         return
@@ -466,6 +465,30 @@ def coa_write_rows(sheet, first_row, last_row, rows):
             cell.hyperlink = None
 
 
+def coa_shrink_table(sheet, table_name, new_last_row):
+    """Trim trailing unused rows from `table_name`'s ref and its data validations."""
+    tbl = sheet.tables[table_name]
+    min_col, min_row, max_col, max_row = range_boundaries(tbl.ref)
+    if new_last_row >= max_row:
+        return
+    tbl.ref = (f"{get_column_letter(min_col)}{min_row}:"
+               f"{get_column_letter(max_col)}{new_last_row}")
+    for dv in sheet.data_validations.dataValidation:
+        new_ranges = []
+        changed = False
+        for cr in dv.sqref.ranges:
+            if (min_col <= cr.min_col and cr.max_col <= max_col
+                    and min_row < cr.min_row and cr.max_row == max_row):
+                new_ranges.append(CellRange(min_col=cr.min_col, min_row=cr.min_row,
+                                            max_col=cr.max_col,
+                                            max_row=max(cr.min_row, new_last_row)))
+                changed = True
+            else:
+                new_ranges.append(cr)
+        if changed:
+            dv.sqref = MultiCellRange(new_ranges)
+
+
 def generate_COA():
 
     ## Create a list of collaborators from the last 48 months with affiliations (for NSF)
@@ -520,6 +543,7 @@ def generate_COA():
     coa_insert_rows(sheet, first_row, len(advisee_rows) - (last_row - first_row + 1))
     _, _, _, last_row = range_boundaries(sheet.tables['TableC'].ref)
     coa_write_rows(sheet, first_row, last_row, advisee_rows)
+    coa_shrink_table(sheet, 'TableC', first_row + len(advisee_rows) - 1)
 
     # Table 4: the co-authors collected above, sorted alphabetically, one row each.
     sorted_collaborators = sorted(collaborators.items(), key=lambda item: last_first(item[0]))
@@ -535,6 +559,7 @@ def generate_COA():
                    [['A:', last_first(author), affiliations.get(author) or '', '',
                      '1/1/' + str(year)]
                     for author, year in sorted_collaborators])
+    coa_shrink_table(sheet, 'TableD', first_row + len(sorted_collaborators) - 1)
 
     workbook.save(BASE_DIR / 'current_COA.xlsx')
 

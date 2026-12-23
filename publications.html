@@ -84,6 +84,15 @@
                 card.hidden = true;
               }
             });
+
+            document.querySelectorAll(".year-group").forEach(function(group) {
+              var hasVisible = group.querySelector(".card:not([hidden])") !== null;
+              if (hasVisible) {
+                group.removeAttribute("hidden");
+              } else {
+                group.hidden = true;
+              }
+            });
           }
 
           function toggleArxiv(hide) {
@@ -6364,7 +6373,9 @@
         
           
              
-             <div class="row" style="margin-top:18px; margin-bottom:4px;">
+             
+        <div class="year-group" data-year="2027">
+             <div class="row year-header" style="margin-top:18px; margin-bottom:4px;">
                <div class="col-12">
                  <h5 style="color:#767676; font-weight:300; border-bottom:1px solid #ddd; padding-bottom:4px;">
                    2027
@@ -6410,7 +6421,7 @@
                       <br>
                   
                     
-                      <a href=https://openreview.net/forum?id=MeVsuBHOpo class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
+                      <a href="https://openreview.net/forum?id=MeVsuBHOpo" class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
                     
                   
                   <a  title class="icon-link"
@@ -6487,7 +6498,7 @@
                       <br>
                   
                     
-                      <a href=https://openreview.net/forum?id=ElNbbliNdP class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
+                      <a href="https://openreview.net/forum?id=ElNbbliNdP" class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
                     
                   
                   <a  title class="icon-link"
@@ -6552,7 +6563,7 @@
                       <br>
                   
                     
-                      <a href=https://openreview.net/forum?id=25Uw3lwdWM class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
+                      <a href="https://openreview.net/forum?id=25Uw3lwdWM" class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
                     
                   
                   <a  title class="icon-link"
@@ -6617,7 +6628,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2605.29938 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2605.29938" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -6651,7 +6662,11 @@
         
           
              
-             <div class="row" style="margin-top:18px; margin-bottom:4px;">
+        </div> <!-- year-group -->
+             
+             
+        <div class="year-group" data-year="2026">
+             <div class="row year-header" style="margin-top:18px; margin-bottom:4px;">
                <div class="col-12">
                  <h5 style="color:#767676; font-weight:300; border-bottom:1px solid #ddd; padding-bottom:4px;">
                    2026
@@ -6697,7 +6712,7 @@
                       <br>
                   
                     
-                      <a href=https://openreview.net/forum?id=V6X6OuDJ0f class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
+                      <a href="https://openreview.net/forum?id=V6X6OuDJ0f" class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
                     
                   
                   <a  title class="icon-link"
@@ -6774,7 +6789,6 @@
     title     = {Position: Anthropomorphic Language in AI Discourse Can Be Constructive},
     booktitle = {NeurIPS 2026 Position Paper Track},
     year      = {2026},
-    url       = {},
 }</pre>
                     </div>
                 </div> <!-- text -->
@@ -6823,7 +6837,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2611.24925 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2611.24925" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -6894,7 +6908,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2610.10438 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2610.10438" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -6965,7 +6979,7 @@
                       <br>
                   
                     
-                      <a href=https://openreview.net/forum?id=61HAlyC5Iy class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
+                      <a href="https://openreview.net/forum?id=61HAlyC5Iy" class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
                     
                   
                   <a  title class="icon-link"
@@ -7030,7 +7044,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2609.06880 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2609.06880" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -7107,7 +7121,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2608.13760 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2608.13760" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -7179,7 +7193,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2606.20999 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2606.20999" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -7251,7 +7265,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2608.10484 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2608.10484" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -7323,7 +7337,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2606.23641 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2606.23641" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -7393,7 +7407,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2606.31132 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2606.31132" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -7457,7 +7471,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2603.20182 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2603.20182" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -7534,7 +7548,7 @@
                       <br>
                   
                     
-                      <a href=https://openreview.net/forum?id=8voi61IiZC class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
+                      <a href="https://openreview.net/forum?id=8voi61IiZC" class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
                     
                   
                   <a  title class="icon-link"
@@ -7598,7 +7612,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2508.21451 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2508.21451" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -7675,7 +7689,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2510.23571 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2510.23571" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -7746,7 +7760,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2511.14945 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2511.14945" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -7810,7 +7824,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2509.23563 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2509.23563" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -7874,7 +7888,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2505.19662 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2505.19662" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -7938,7 +7952,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2312.10807 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2312.10807" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -8009,7 +8023,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2504.11336 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2504.11336" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -8043,7 +8057,11 @@
         
           
              
-             <div class="row" style="margin-top:18px; margin-bottom:4px;">
+        </div> <!-- year-group -->
+             
+             
+        <div class="year-group" data-year="2025">
+             <div class="row year-header" style="margin-top:18px; margin-bottom:4px;">
                <div class="col-12">
                  <h5 style="color:#767676; font-weight:300; border-bottom:1px solid #ddd; padding-bottom:4px;">
                    2025
@@ -8089,7 +8107,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2512.18987 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2512.18987" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -8160,7 +8178,7 @@
                       <br>
                   
                     
-                      <a href=https://openreview.net/forum?id=qbWpEufkqk class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
+                      <a href="https://openreview.net/forum?id=qbWpEufkqk" class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
                     
                   
                   <a  title class="icon-link"
@@ -8224,7 +8242,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2509.00063 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2509.00063" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -8295,7 +8313,7 @@
                       <br>
                   
                     
-                      <a href=https://openreview.net/forum?id=kJzB6lQmcb class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
+                      <a href="https://openreview.net/forum?id=kJzB6lQmcb" class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
                     
                   
                   <a  title class="icon-link"
@@ -8367,7 +8385,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2502.00197 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2502.00197" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -8431,7 +8449,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2506.14727 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2506.14727" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -8502,7 +8520,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2504.17674 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2504.17674" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -8574,7 +8592,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2502.04576 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2502.04576" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -8638,7 +8656,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2504.02259 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2504.02259" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -8702,7 +8720,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2412.12175 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2412.12175" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -8779,7 +8797,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2411.13055 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2411.13055" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -8843,7 +8861,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2409.10683 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2409.10683" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -8920,7 +8938,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2405.20131 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2405.20131" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -8978,7 +8996,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2404.01258 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2404.01258" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -9018,7 +9036,11 @@
         
           
              
-             <div class="row" style="margin-top:18px; margin-bottom:4px;">
+        </div> <!-- year-group -->
+             
+             
+        <div class="year-group" data-year="2024">
+             <div class="row year-header" style="margin-top:18px; margin-bottom:4px;">
                <div class="col-12">
                  <h5 style="color:#767676; font-weight:300; border-bottom:1px solid #ddd; padding-bottom:4px;">
                    2024
@@ -9064,7 +9086,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2409.18313 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2409.18313" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -9145,7 +9167,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2410.18932 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2410.18932" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -9222,7 +9244,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2407.12061 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2407.12061" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -9299,7 +9321,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2411.04448 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2411.04448" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -9363,7 +9385,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2407.00369 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2407.00369" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -9434,7 +9456,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2406.19228 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2406.19228" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -9499,7 +9521,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2407.08876 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2407.08876" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -9564,7 +9586,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2406.05191 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2406.05191" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -9629,7 +9651,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2404.01158 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2404.01158" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -9700,7 +9722,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2403.10534 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2403.10534" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -9764,7 +9786,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2404.11483 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2404.11483" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -9835,7 +9857,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2403.16394 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2403.16394" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -9906,7 +9928,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2403.12943 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2403.12943" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -9983,7 +10005,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2403.08715 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2403.08715" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -10057,7 +10079,7 @@
                       <br>
                   
                     
-                      <a href=https://open-eqa.github.io/assets/pdfs/paper.pdf class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
+                      <a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
                     
                   
                   <a  title class="icon-link"
@@ -10138,7 +10160,7 @@
                       <br>
                   
                     
-                      <a href=http://arxiv.org/abs/2310.11667 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="http://arxiv.org/abs/2310.11667" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -10209,7 +10231,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2310.08864 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2310.08864" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -10273,7 +10295,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2309.08508 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2309.08508" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -10350,7 +10372,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2307.13854 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2307.13854" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -10394,7 +10416,11 @@
         
           
              
-             <div class="row" style="margin-top:18px; margin-bottom:4px;">
+        </div> <!-- year-group -->
+             
+             
+        <div class="year-group" data-year="2023">
+             <div class="row year-header" style="margin-top:18px; margin-bottom:4px;">
                <div class="col-12">
                  <h5 style="color:#767676; font-weight:300; border-bottom:1px solid #ddd; padding-bottom:4px;">
                    2023
@@ -10441,7 +10467,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2312.08782 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2312.08782" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -10523,7 +10549,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2309.10103 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2309.10103" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -10594,7 +10620,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2304.11235 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2304.11235" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -10662,7 +10688,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2306.17842 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2306.17842" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -10727,7 +10753,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2306.11565 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2306.11565" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -10812,7 +10838,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2305.15486 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2305.15486" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -10884,7 +10910,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2305.02412 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2305.02412" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -10949,7 +10975,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2407.06939 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2407.06939" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -11020,7 +11046,7 @@
                       <br>
                   
                     
-                      <a href=https://openaccess.thecvf.com/content/CVPR2023/html/Zhu_EXCALIBUR_Encouraging_and_Evaluating_Embodied_Exploration_CVPR_2023_paper.html class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
+                      <a href="https://openaccess.thecvf.com/content/CVPR2023/html/Zhu_EXCALIBUR_Encouraging_and_Evaluating_Embodied_Exploration_CVPR_2023_paper.html" class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
                     
                   
                   <a  title class="icon-link"
@@ -11095,7 +11121,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2302.06117 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2302.06117" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -11160,7 +11186,7 @@
                       <br>
                   
                     
-                      <a href=https://openreview.net/forum?id=C2ulri4duIs class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
+                      <a href="https://openreview.net/forum?id=C2ulri4duIs" class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
                     
                   
                   <a  title class="icon-link"
@@ -11231,7 +11257,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2212.05923 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2212.05923" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -11302,7 +11328,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2205.09256 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2205.09256" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -11336,7 +11362,11 @@
         
           
              
-             <div class="row" style="margin-top:18px; margin-bottom:4px;">
+        </div> <!-- year-group -->
+             
+             
+        <div class="year-group" data-year="2022">
+             <div class="row year-header" style="margin-top:18px; margin-bottom:4px;">
                <div class="col-12">
                  <h5 style="color:#767676; font-weight:300; border-bottom:1px solid #ddd; padding-bottom:4px;">
                    2022
@@ -11382,7 +11412,7 @@
                       <br>
                   
                     
-                      <a href=https://openreview.net/pdf?id=OUs2us5Xhx class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
+                      <a href="https://openreview.net/pdf?id=OUs2us5Xhx" class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
                     
                   
                   <a  title class="icon-link"
@@ -11447,7 +11477,7 @@
                       <br>
                   
                     
-                      <a href=https://openreview.net/forum?id=AqkPRUZ-YkO class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
+                      <a href="https://openreview.net/forum?id=AqkPRUZ-YkO" class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
                     
                   
                   <a  title class="icon-link"
@@ -11506,7 +11536,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2210.06849 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2210.06849" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -11571,7 +11601,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2210.04443 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2210.04443" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -11635,7 +11665,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2211.05392 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2211.05392" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -11693,7 +11723,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2205.11686 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2205.11686" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -11758,7 +11788,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2207.02442 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2207.02442" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -11822,7 +11852,7 @@
                       <br>
                   
                     
-                      <a href=https://proceedings.mlr.press/v162/sclar22a.html class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
+                      <a href="https://proceedings.mlr.press/v162/sclar22a.html" class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
                     
                   
                   <a  title class="icon-link"
@@ -11890,7 +11920,7 @@
                       <br>
                   
                     
-                      <a href=http://arxiv.org/abs/2110.08258 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="http://arxiv.org/abs/2110.08258" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -11961,7 +11991,7 @@
                       <br>
                   
                     
-                      <a href=https://escholarship.org/uc/item/7p65n371 class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
+                      <a href="https://escholarship.org/uc/item/7p65n371" class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
                     
                   
                   <a  title class="icon-link"
@@ -12019,7 +12049,7 @@
                       <br>
                   
                     
-                      <a href=http://arxiv.org/abs/2203.03022 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="http://arxiv.org/abs/2203.03022" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -12083,7 +12113,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2112.08614 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2112.08614" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -12154,7 +12184,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2110.07342 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2110.07342" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -12233,7 +12263,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2109.00590 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2109.00590" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -12305,7 +12335,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2104.08666 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2104.08666" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -12333,7 +12363,11 @@
         
           
              
-             <div class="row" style="margin-top:18px; margin-bottom:4px;">
+        </div> <!-- year-group -->
+             
+             
+        <div class="year-group" data-year="2021">
+             <div class="row year-header" style="margin-top:18px; margin-bottom:4px;">
                <div class="col-12">
                  <h5 style="color:#767676; font-weight:300; border-bottom:1px solid #ddd; padding-bottom:4px;">
                    2021
@@ -12379,7 +12413,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2109.09790 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2109.09790" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -12443,7 +12477,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2107.12514 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2107.12514" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -12507,7 +12541,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2108.09980 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2108.09980" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -12565,7 +12599,7 @@
                       <br>
                   
                     
-                      <a href=https://www.microsoft.com/en-us/research/publication/kb-vlp-knowledge-based-vision-and-language-pretraining-2/ class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
+                      <a href="https://www.microsoft.com/en-us/research/publication/kb-vlp-knowledge-based-vision-and-language-pretraining-2/" class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
                     
                   
                   <a  title class="icon-link"
@@ -12630,7 +12664,7 @@
                       <br>
                   
                     
-                      <a href=http://proceedings.mlr.press/v139/zhu21d.html class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
+                      <a href="http://proceedings.mlr.press/v139/zhu21d.html" class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
                     
                   
                   <a  title class="icon-link"
@@ -12694,7 +12728,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2106.02192 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2106.02192" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -12752,7 +12786,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2102.00424 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2102.00424" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -12810,7 +12844,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2011.03863 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2011.03863" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -12874,7 +12908,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2010.03768 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2010.03768" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -12912,7 +12946,11 @@
         
           
              
-             <div class="row" style="margin-top:18px; margin-bottom:4px;">
+        </div> <!-- year-group -->
+             
+             
+        <div class="year-group" data-year="2020">
+             <div class="row year-header" style="margin-top:18px; margin-bottom:4px;">
                <div class="col-12">
                  <h5 style="color:#767676; font-weight:300; border-bottom:1px solid #ddd; padding-bottom:4px;">
                    2020
@@ -12951,7 +12989,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2011.02917 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2011.02917" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -13016,7 +13054,7 @@
                       <br>
                   
                     
-                      <a href=http://arxiv.org/abs/2007.15135 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="http://arxiv.org/abs/2007.15135" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -13080,7 +13118,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2004.10151 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2004.10151" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -13144,7 +13182,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2005.00728 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2005.00728" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -13208,7 +13246,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2005.00706 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2005.00706" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -13273,7 +13311,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/2003.00857 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/2003.00857" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -13331,7 +13369,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/1912.01734 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/1912.01734" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -13399,7 +13437,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/1911.11641 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/1911.11641" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -13433,7 +13471,11 @@
         
           
              
-             <div class="row" style="margin-top:18px; margin-bottom:4px;">
+        </div> <!-- year-group -->
+             
+             
+        <div class="year-group" data-year="2019">
+             <div class="row year-header" style="margin-top:18px; margin-bottom:4px;">
                <div class="col-12">
                  <h5 style="color:#767676; font-weight:300; border-bottom:1px solid #ddd; padding-bottom:4px;">
                    2019
@@ -13472,7 +13514,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/1909.02244 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/1909.02244" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -13530,7 +13572,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/1905.12616 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/1905.12616" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -13599,7 +13641,7 @@
                       <br>
                   
                     
-                      <a href=https://www.biorxiv.org/content/10.1101/592808v1 class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
+                      <a href="https://www.biorxiv.org/content/10.1101/592808v1" class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
                     
                   
                   <a  title class="icon-link"
@@ -13657,7 +13699,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/1904.01650 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/1904.01650" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -13725,7 +13767,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/1811.08824 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/1811.08824" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -13783,7 +13825,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/1905.07830 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/1905.07830" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -13847,7 +13889,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/1811.10830 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/1811.10830" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -13915,7 +13957,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/1903.02547 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/1903.02547" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -13983,7 +14025,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/1903.08309 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/1903.08309" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -14041,7 +14083,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/1811.00613 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/1811.00613" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -14099,7 +14141,7 @@
                       <br>
                   
                     
-                      <a href=https://www.aclweb.org/anthology/N19-1412 class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
+                      <a href="https://www.aclweb.org/anthology/N19-1412" class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
                     
                   
                   <a  title class="icon-link"
@@ -14163,7 +14205,7 @@
                       <br>
                   
                     
-                      <a href=https://psyarxiv.com/zcwgn/ class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://psyarxiv.com/zcwgn/" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -14191,7 +14233,11 @@
         
           
              
-             <div class="row" style="margin-top:18px; margin-bottom:4px;">
+        </div> <!-- year-group -->
+             
+             
+        <div class="year-group" data-year="2018">
+             <div class="row year-header" style="margin-top:18px; margin-bottom:4px;">
                <div class="col-12">
                  <h5 style="color:#767676; font-weight:300; border-bottom:1px solid #ddd; padding-bottom:4px;">
                    2018
@@ -14230,7 +14276,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/1808.05326 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/1808.05326" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -14299,7 +14345,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/1805.07719 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/1805.07719" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -14357,7 +14403,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/1805.10850 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/1805.10850" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -14415,7 +14461,7 @@
                       <br>
                   
                     
-                      <a href=https://openreview.net/pdf?id=rJxEso0osm class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
+                      <a href="https://openreview.net/pdf?id=rJxEso0osm" class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
                     
                   
                   <a  title class="icon-link"
@@ -14473,7 +14519,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/1711.02173 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/1711.02173" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -14532,7 +14578,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/1801.07357 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/1801.07357" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -14596,7 +14642,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/1712.03463 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/1712.03463" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -14630,7 +14676,11 @@
         
           
              
-             <div class="row" style="margin-top:18px; margin-bottom:4px;">
+        </div> <!-- year-group -->
+             
+             
+        <div class="year-group" data-year="2017">
+             <div class="row year-header" style="margin-top:18px; margin-bottom:4px;">
                <div class="col-12">
                  <h5 style="color:#767676; font-weight:300; border-bottom:1px solid #ddd; padding-bottom:4px;">
                    2017
@@ -14669,7 +14719,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/1710.02925 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/1710.02925" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -14697,7 +14747,11 @@
         
           
              
-             <div class="row" style="margin-top:18px; margin-bottom:4px;">
+        </div> <!-- year-group -->
+             
+             
+        <div class="year-group" data-year="2016">
+             <div class="row year-header" style="margin-top:18px; margin-bottom:4px;">
                <div class="col-12">
                  <h5 style="color:#767676; font-weight:300; border-bottom:1px solid #ddd; padding-bottom:4px;">
                    2016
@@ -14736,7 +14790,7 @@
                       <br>
                   
                     
-                      <a href=https://www.aclweb.org/anthology/N16-1089/ class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
+                      <a href="https://www.aclweb.org/anthology/N16-1089/" class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
                     
                   
                   <a  title class="icon-link"
@@ -14800,7 +14854,7 @@
                       <br>
                   
                     
-                      <a href=https://www.aclweb.org/anthology/N16-1027/ class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
+                      <a href="https://www.aclweb.org/anthology/N16-1027/" class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
                     
                   
                   <a  title class="icon-link"
@@ -14858,7 +14912,7 @@
                       <br>
                   
                     
-                      <a href=https://cdn.aaai.org/ocs/ws/ws0236/12652-57513-1-PB.pdf class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
+                      <a href="https://cdn.aaai.org/ocs/ws/ws0236/12652-57513-1-PB.pdf" class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
                     
                   
                   <a  title class="icon-link"
@@ -14916,7 +14970,7 @@
                       <br>
                   
                     
-                      <a href=https://www.aclweb.org/anthology/W16-5907/ class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
+                      <a href="https://www.aclweb.org/anthology/W16-5907/" class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
                     
                   
                   <a  title class="icon-link"
@@ -14974,7 +15028,7 @@
                       <br>
                   
                     
-                      <a href=https://arxiv.org/abs/1609.09405 class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="https://arxiv.org/abs/1609.09405" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     
                   
                   <a  title class="icon-link"
@@ -15002,7 +15056,11 @@
         
           
              
-             <div class="row" style="margin-top:18px; margin-bottom:4px;">
+        </div> <!-- year-group -->
+             
+             
+        <div class="year-group" data-year="2015">
+             <div class="row year-header" style="margin-top:18px; margin-bottom:4px;">
                <div class="col-12">
                  <h5 style="color:#767676; font-weight:300; border-bottom:1px solid #ddd; padding-bottom:4px;">
                    2015
@@ -15041,7 +15099,7 @@
                       <br>
                   
                     
-                      <a href=https://www.aclweb.org/anthology/P15-1135/ class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
+                      <a href="https://www.aclweb.org/anthology/P15-1135/" class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
                     
                   
                   <a  title class="icon-link"
@@ -15099,7 +15157,7 @@
                       <br>
                   
                     
-                      <a href=http://talkingtorobots.com/papers/2015-ACLShort-Fixed.pdf class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
+                      <a href="http://talkingtorobots.com/papers/2015-ACLShort-Fixed.pdf" class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
                     
                   
                   <a  title class="icon-link"
@@ -15127,7 +15185,11 @@
         
           
              
-             <div class="row" style="margin-top:18px; margin-bottom:4px;">
+        </div> <!-- year-group -->
+             
+             
+        <div class="year-group" data-year="2013">
+             <div class="row year-header" style="margin-top:18px; margin-bottom:4px;">
                <div class="col-12">
                  <h5 style="color:#767676; font-weight:300; border-bottom:1px solid #ddd; padding-bottom:4px;">
                    2013
@@ -15166,7 +15228,7 @@
                       <br>
                   
                     
-                      <a href=https://www.aclweb.org/anthology/Q13-1007/ class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
+                      <a href="https://www.aclweb.org/anthology/Q13-1007/" class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
                     
                   
                   <a  title class="icon-link"
@@ -15194,7 +15256,11 @@
         
           
              
-             <div class="row" style="margin-top:18px; margin-bottom:4px;">
+        </div> <!-- year-group -->
+             
+             
+        <div class="year-group" data-year="2012">
+             <div class="row year-header" style="margin-top:18px; margin-bottom:4px;">
                <div class="col-12">
                  <h5 style="color:#767676; font-weight:300; border-bottom:1px solid #ddd; padding-bottom:4px;">
                    2012
@@ -15233,7 +15299,7 @@
                       <br>
                   
                     
-                      <a href=https://www.aaai.org/ocs/index.php/AAAI/AAAI12/paper/view/5130 class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
+                      <a href="https://www.aaai.org/ocs/index.php/AAAI/AAAI12/paper/view/5130" class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
                     
                   
                   <a  title class="icon-link"
@@ -15291,7 +15357,7 @@
                       <br>
                   
                     
-                      <a href=https://dl.acm.org/doi/10.1145/2396761.2396843 class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
+                      <a href="https://dl.acm.org/doi/10.1145/2396761.2396843" class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
                     
                   
                   <a  title class="icon-link"
@@ -15349,7 +15415,7 @@
                       <br>
                   
                     
-                      <a href=https://aclanthology.org/W12-1912/ class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
+                      <a href="https://aclanthology.org/W12-1912/" class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
                     
                   
                   <a  title class="icon-link"
@@ -15377,7 +15443,11 @@
         
           
              
-             <div class="row" style="margin-top:18px; margin-bottom:4px;">
+        </div> <!-- year-group -->
+             
+             
+        <div class="year-group" data-year="2010">
+             <div class="row year-header" style="margin-top:18px; margin-bottom:4px;">
                <div class="col-12">
                  <h5 style="color:#767676; font-weight:300; border-bottom:1px solid #ddd; padding-bottom:4px;">
                    2010
@@ -15416,7 +15486,7 @@
                       <br>
                   
                     
-                      <a href=https://www.aclweb.org/anthology/C10-1053/ class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
+                      <a href="https://www.aclweb.org/anthology/C10-1053/" class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
                     
                   
                   <a  title class="icon-link"
@@ -15441,6 +15511,9 @@
             </div>
           </div> <!-- body -->
         </div> <!-- card -->
+        
+        
+        </div> <!-- year-group -->
         
         
 

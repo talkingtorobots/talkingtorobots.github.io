@@ -84,6 +84,15 @@
                 card.hidden = true;
               }
             });
+
+            document.querySelectorAll(".year-group").forEach(function(group) {
+              var hasVisible = group.querySelector(".card:not([hidden])") !== null;
+              if (hasVisible) {
+                group.removeAttribute("hidden");
+              } else {
+                group.hidden = true;
+              }
+            });
           }
 
           function toggleArxiv(hide) {
@@ -315,8 +324,12 @@
         {% set ns = namespace(current_year=None) %}
         {% for entry in publications %}
           {% if entry['year'] != ns.current_year %}
+             {% if ns.current_year is not none %}
+        </div> <!-- year-group -->
+             {% endif %}
              {% set ns.current_year = entry['year'] %}
-             <div class="row" style="margin-top:18px; margin-bottom:4px;">
+        <div class="year-group" data-year="{{ entry['year'] }}">
+             <div class="row year-header" style="margin-top:18px; margin-bottom:4px;">
                <div class="col-12">
                  <h5 style="color:#767676; font-weight:300; border-bottom:1px solid #ddd; padding-bottom:4px;">
                    {{ entry['year'] }}
@@ -370,9 +383,9 @@
                       <br>
                   {% if 'url' in entry and entry['url']|length > 0 %}
                     {% if 'arxiv' in entry['url'] %}
-                      <a href={{- entry['url']}} class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
+                      <a href="{{- entry['url'] -}}" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
                     {% else %}
-                      <a href={{- entry['url']}} class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
+                      <a href="{{- entry['url'] -}}" class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
                     {% endif %}
                   {% endif %}
                   <a  title class="icon-link"
@@ -395,8 +408,8 @@
     author    = { {{- entry['authors']|join(' and ') -}} },
     title     = { {{- entry['title'] -}} },
     {{ types[entry['type']][1] }} = { {{- entry['venue'] -}} },
-    year      = { {{- entry['year'] -}} },
-    url       = { {{- entry['url'] -}} },
+    year      = { {{- entry['year'] -}} },{% if entry.get('url') %}
+    url       = { {{- entry['url'] -}} },{% endif %}
 }</pre>
                     </div>
                 </div> <!-- text -->
@@ -412,6 +425,9 @@
           </div> <!-- body -->
         </div> <!-- card -->
         {% endfor %}
+        {% if publications %}
+        </div> <!-- year-group -->
+        {% endif %}
         {% raw %}
 
         <script>

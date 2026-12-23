@@ -271,7 +271,7 @@
   TITLE: "Reward-rational (implicit) choice: A unifying formalism for reward learning"
   NOTE: Pragmatics 
 - URL: https://www.ri.cmu.edu/pub_files/2013/3/legiilitypredictabilityIEEE.pdf
-  TITLE: Legibility and Predictability of Robot Motion</a></li>
+  TITLE: Legibility and Predictability of Robot Motion
   NOTE: Pragmatics 
 - URL: https://arxiv.org/abs/1606.02447
   TITLE: Learning Language Games through Interaction
@@ -297,11 +297,8 @@
   TITLE: Learning Multi-Modal Grounded Linguistic Semantics by Playing “I Spy”
   VENUE: IJCAI 
   YEAR: 2016
-- URL: https://instructionaugmentation.github.io/
-  TITLE: Robotic Skill Acquisition via Instruction Augmentation with Vision-Language Models
-  NOTE: Concept Learning
 - URL: https://arxiv.org/abs/2204.05186
-  TITLE: Correcting Robot Plans with Natural Language Feedback</a></li>
+  TITLE: Correcting Robot Plans with Natural Language Feedback
   NOTE: Feedback
 - URL: https://arxiv.org/abs/2210.12511
   TITLE: "DOROTHIE: Spoken Dialogue for Handling Unexpected Situations in Interactive Autonomous Driving Agents"
@@ -376,13 +373,13 @@
   YEAR: 2022
   NOTE: Feedback
 - TITLE: LLM Powered Autonomous Agents (blog)
-  URL: https://lilianweng.github.io/posts/2023-06-23-agent/)
+  URL: https://lilianweng.github.io/posts/2023-06-23-agent/
   NOTE: Planning
 - TITLE: "LaMPP: Language Models as Probabilistic Priors for Perception and Action"
-  URL: https://arxiv.org/abs/2302.02801)
+  URL: https://arxiv.org/abs/2302.02801
   NOTE: Planning
 - TITLE: "LLM+P: Empowering Large Language Models with Optimal Planning Proficiency"
-  URL: https://arxiv.org/abs/2304.11477)
+  URL: https://arxiv.org/abs/2304.11477
   NOTE: Planning
 - TITLE: "Do Embodied Agents Dream of Pixelated Sheep?: Embodied Decision Making using Language Guided World Modelling"
   URL: https://arxiv.org/abs/2301.12050
@@ -475,10 +472,10 @@
   URL: https://saytap.github.io/
   NOTE: Language to Motion
 - TITLE: Natural Language Can Help Bridge the Sim2Real Gap
-  URL: https://arxiv.org/abs/2405.10020)
+  URL: https://arxiv.org/abs/2405.10020
   NOTE: Sim2Real
 - TITLE: "ChatGPT for Robotics: Design Principles and Model Abilities"
-  URL: https://arxiv.org/abs/2306.17582)
+  URL: https://arxiv.org/abs/2306.17582
 - TITLE: "SEAGULL: An Embodied Agent for Instruction Following through Situated Dialog"
   URL: https://sled.eecs.umich.edu/publication/zhang-2023-simbot/
   NOTE: Dialogue, QA, 
@@ -496,12 +493,10 @@
   NOTE: Dialogue, QA, 
 - TITLE: Large Language Models as General Pattern Machines
   URL: https://general-pattern-machines.github.io/
-- TITLE: Language to Rewards for Robotic Skill Synthesis
-  URL: https://language-to-reward.github.io/
 - TITLE: Where are we in the search for an Artificial Visual Cortex for Embodied Intelligence?
   URL: https://eai-vc.github.io/
 - TITLE: MotionGPT
-  URL: https://motion-gpt.github.io/)
+  URL: https://motion-gpt.github.io/
 - TITLE: Modeling Dynamic Environments with Scene Graph Memory
   URL: https://arxiv.org/abs/2305.17537
 - TITLE: Affordances from Human Videos as a Versatile Representation for Robotics
@@ -521,7 +516,7 @@
 - TITLE: "Affordance Diffusion: Synthesizing Hand-Object Interactions"
   URL: https://judyye.github.io/affordiffusion-www/
 - TITLE: "Robot Learning on the Job: Human-in-the-Loop Autonomy and Learning During Deployment"
-  URL: ut-austin-rpl.github.io/sirius
+  URL: https://ut-austin-rpl.github.io/sirius
 - TITLE: "R3M: A Universal Visual Representation for Robot Manipulation"
   URL: https://sites.google.com/view/robot-r3m/
 - TITLE: Keypoint Action Tokens Enable In-Context Imitation Learning in Robotics
