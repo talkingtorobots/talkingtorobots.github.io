@@ -2,27 +2,32 @@ import os
 import re
 import sys
 import json
+import shutil
+import subprocess
 import yaml
 import openpyxl
 import argparse
-from copy import copy
 from datetime import date
+from pathlib import Path
 from jinja2 import Environment, FileSystemLoader
 from openpyxl.styles import Border, Side
 from openpyxl.utils import range_boundaries, get_column_letter
-from openpyxl.worksheet.table import Table
+from openpyxl.worksheet.cell_range import CellRange, MultiCellRange
 from pydantic import ValidationError
 
 from schemas import (Publication, PersonRecord, Affiliation, Position, Degree,
                      ReviewVenue, OrgRole, Talk, Capstone, ServiceItem)
-from authors import render_authors
+from authors import render_authors, normalize
+
+BASE_DIR = Path(__file__).resolve().parent
+ROOT_DIR = BASE_DIR.parent
 
 parser = argparse.ArgumentParser(description='Generate Website, CV, COA')
 parser.add_argument('--onepager', action='store_true',
                     help='One-pager vs full')
 args = parser.parse_args()
 
-jinja_env = Environment(loader=FileSystemLoader("templates"))
+jinja_env = Environment(loader=FileSystemLoader(BASE_DIR / "templates"))
 
 # LaTeX's own syntax is full of { and }, which collide with Jinja's default
 # delimiters and force every template to wrap literal LaTeX in {% raw %}/{% endraw %}.
@@ -39,7 +44,7 @@ latex_env = Environment(
     # output; without this it leaves a blank line, which is a \par inside the
     # longtable a moderncv \section opens, and the entry macros then fail.
     trim_blocks=True,
-    loader=FileSystemLoader("templates"),
+    loader=FileSystemLoader(BASE_DIR / "templates"),
 )
 
 # The yaml is plain text shared by the website and the CV, so a literal "&" (or "%",
@@ -78,7 +83,8 @@ def tex_url(url):
 latex_env.filters["url"] = tex_url
 
 def load_yaml(path):
-    return yaml.load(open(path), Loader=yaml.CLoader)
+    with open(path, encoding="utf-8") as f:
+        return yaml.load(f, Loader=yaml.CLoader)
 
 # Load Publications
 def load_validated(path, model):
@@ -108,17 +114,17 @@ def load_validated_groups(path, model):
         out[group] = validated
     return out
 
-pubs = load_validated("yaml/publications.yaml", Publication)
+pubs = load_validated(BASE_DIR / "yaml/publications.yaml", Publication)
 if args.onepager:
     pubs = [p for p in pubs if p.get("onepager")]
 
 # Load Author urls
-webs = load_yaml("yaml/websites.yaml")
+webs = load_yaml(BASE_DIR / "yaml/websites.yaml")
 
 # Students: one record per person, each with a list of stints (postdoc/phd/other x
 # current/alumni). A person with both a current and an alumni stint (e.g. someone who
 # did a Masters in the lab and is now a PhD student) shows up in both derived lists below.
-people = load_validated("yaml/people.yaml", PersonRecord)
+people = load_validated(BASE_DIR / "yaml/people.yaml", PersonRecord)
 
 def stints_for_person(p):
     return [{**{k: v for k, v in p.items() if k != "stints"}, **stint} for stint in p["stints"]]
@@ -142,7 +148,8 @@ alumni = stints_for("other", "alumni")
 # student here appears in both `alumni` and `student_yaml`. The website's alumni
 # table would be redundant for them (they're already shown as a PhD card), so it
 # gets the subset that excludes anyone who is a PhD student here, on leave included.
-alumni_website = [a for a in alumni if a["name"] not in student_names]
+phd_names = student_names | {a["name"] for a in alumni_phd}
+alumni_website = [a for a in alumni if a["name"] not in phd_names]
 # The website's "Alumni & Ventures" cards: PhD graduates, plus PhD students on leave
 # (e.g. to found a company), in people.yaml order.
 alumni_cards = [s for p in people for s in stints_for_person(p)
@@ -157,20 +164,20 @@ for entry in pubs:
     entry["authors_display"] = [pubnames.get(a, a) for a in entry["authors"]]
 
 # Theses
-theses_yaml = load_yaml("yaml/theses.yaml")
-teach_yaml = load_yaml("yaml/teaching.yaml")
-areachair_yaml = load_yaml("yaml/area_chair.yaml")
+theses_yaml = load_yaml(BASE_DIR / "yaml/theses.yaml")
+teach_yaml = load_yaml(BASE_DIR / "yaml/teaching.yaml")
+areachair_yaml = load_yaml(BASE_DIR / "yaml/area_chair.yaml")
 
 # CV-only sections. These were literal \cventry calls in CV_template.jinja2 until
 # the template became layout-only; `service` is loaded but not printed (its
 # section in the template is commented out).
-positions_yaml = load_validated_groups("yaml/positions.yaml", Position)
-education_yaml = load_validated("yaml/education.yaml", Degree)
-reviewing_yaml = load_validated_groups("yaml/reviewing.yaml", ReviewVenue)
-organization_yaml = load_validated_groups("yaml/organization.yaml", OrgRole)
-talks_yaml = load_validated_groups("yaml/talks.yaml", Talk)
-capstones_yaml = load_validated("yaml/capstones.yaml", Capstone)
-service_yaml = load_validated_groups("yaml/service.yaml", ServiceItem)
+positions_yaml = load_validated_groups(BASE_DIR / "yaml/positions.yaml", Position)
+education_yaml = load_validated(BASE_DIR / "yaml/education.yaml", Degree)
+reviewing_yaml = load_validated_groups(BASE_DIR / "yaml/reviewing.yaml", ReviewVenue)
+organization_yaml = load_validated_groups(BASE_DIR / "yaml/organization.yaml", OrgRole)
+talks_yaml = load_validated_groups(BASE_DIR / "yaml/talks.yaml", Talk)
+capstones_yaml = load_validated(BASE_DIR / "yaml/capstones.yaml", Capstone)
+service_yaml = load_validated_groups(BASE_DIR / "yaml/service.yaml", ServiceItem)
 
 # Everything the CV templates need that is not publications or people. Shared by
 # the full CV and the one-pager so the two cannot drift apart -- the one-pager
@@ -217,7 +224,7 @@ def build_pubs_jsonld(entries, list_name):
         article = {
             "@type": "ScholarlyArticle",
             "name": entry["title"],
-            "author": [{"@type": "Person", "name": a} for a in entry["authors_display"]],
+            "author": [{"@type": "Person", "name": normalize(a)} for a in entry["authors_display"]],
             "datePublished": entry["year"],
             "isPartOf": {"@type": "Periodical", "name": entry["venue"]},
         }
@@ -241,7 +248,7 @@ def generate_publications_website():
       update_pub_entry(entry)
 
     ## Generate Plot ##
-    data = {"WS1":0, "WS2":0, "WS3":0, "WS4":0, "WS5":0, "O":0}
+    data = {"WS1":0, "WS2":0, "WS3":0, "WS4":0, "WS5":0, "O":0, "A":0}
     for entry in pubs:
         u = 1.0
         data[entry["field"]] += u
@@ -252,7 +259,7 @@ def generate_publications_website():
     rendered = pub_template.render(publications=pubs, data=data, colors=colors, types=types,
                                    recent_pubs_jsonld=recent_pubs_jsonld,
                                    all_pubs_jsonld=all_pubs_jsonld)
-    with open("../publications.html", 'wt') as output_file:
+    with open(ROOT_DIR / "publications.html", 'wt', encoding="utf-8") as output_file:
         output_file.write(rendered)
 
 def number_pub(vals, pub_count=1):  
@@ -305,32 +312,40 @@ def generate_CV():
                                            areachair=areachair_yaml,
                                            theses=theses_yaml,
                                            **cv_sections())
-    with open("CV.tex", 'wt') as output_file:
+    cv_tex = BASE_DIR / "CV.tex"
+    cv_pdf = BASE_DIR / "CV.pdf"
+    with open(cv_tex, 'wt', encoding="utf-8") as output_file:
         output_file.write(latex_render)
     # Twice: moderncv builds every section as a longtable, and longtable needs a
     # second run to settle its column widths from the .aux it just wrote. One pass
     # happens to be enough for the full CV but leaves the one-pager's first row
     # misaligned against the rest.
     for _ in range(2):
-        if os.system("pdflatex -interaction=nonstopmode CV.tex") != 0 or not os.path.exists("CV.pdf"):
+        result = subprocess.run(
+            ["pdflatex", "-interaction=nonstopmode", "CV.tex"],
+            cwd=BASE_DIR,
+            check=False,
+        )
+        if result.returncode != 0 or not cv_pdf.exists():
             sys.exit("pdflatex failed to produce CV.pdf; see CV.log. Leaving the previous CV.pdf untouched.")
-    os.system("rm CV.tex CV.log CV.aux CV.out")
-    os.system("mv CV.pdf ../")
+    for suffix in (".tex", ".log", ".aux", ".out"):
+        (BASE_DIR / f"CV{suffix}").unlink(missing_ok=True)
+    shutil.move(str(cv_pdf), str(ROOT_DIR / "CV.pdf"))
 
 def generate_group_page():
     ## Generate group page
     group_template = jinja_env.get_template("group_template.jinja2")
-    for stud in student_website:
-        stud["research"] = []
-        for pub in pubs:
-            if stud["name"] in pub["authors"] and pub["type"] != "Workshop":
-                stud["research"].append(pub)
+    for member in postdoc_yaml + student_website:
+        member["research"] = [
+            pub for pub in pubs
+            if member["name"] in pub["authors"] and pub["type"] != "Workshop"
+        ]
     group_render = group_template.render(students=student_website,
                                          postdocs=postdoc_yaml,
                                          alumni=alumni_website,
                                          alumni_phd=alumni_cards,
                                          masters=masters)
-    with open("../CLAW/index.html", 'wt') as output_file:
+    with open(ROOT_DIR / "CLAW/index.html", 'wt', encoding="utf-8") as output_file:
         output_file.write(group_render)
 
 def generate_llms_txt():
@@ -359,13 +374,19 @@ def generate_llms_txt():
         lines.append(f"- [{entry['title']}]({link}): {entry['venue']} ({entry['year']})")
     lines.append("")
 
-    with open("../llms.txt", 'wt') as output_file:
+    with open(ROOT_DIR / "llms.txt", 'wt', encoding="utf-8") as output_file:
         output_file.write("\n".join(lines))
+
+_NAME_SUFFIXES = {"Jr.", "Jr", "Sr.", "Sr", "II", "III", "IV", "V"}
 
 def last_first(name):
     """"Yonatan Bisk" -> "Bisk, Yonatan", the order every COA table wants."""
-    first, last = name.rsplit(' ', 1)
-    return last + ", " + first
+    parts = name.split()
+    if len(parts) < 2:
+        return name
+    if parts[-1] in _NAME_SUFFIXES and len(parts) >= 3:
+        return f"{parts[-2]} {parts[-1]}, {' '.join(parts[:-2])}"
+    return f"{parts[-1]}, {' '.join(parts[:-1])}"
 
 
 # A black border, so a row inserted into one of the COA tables looks like the
@@ -394,16 +415,36 @@ def coa_insert_rows(sheet, start_row, amount):
             sheet.merged_cells.remove(merge)
             sheet.merged_cells.add(f"{get_column_letter(min_col)}{min_row + amount}:"
                                    f"{get_column_letter(max_col)}{max_row + amount}")
+    grown_tables = []
     for tbl in sheet.tables.values():
         min_col, min_row, max_col, max_row = range_boundaries(tbl.ref)
         if min_row >= start_row:        # whole table is below: move it
             min_row, max_row = min_row + amount, max_row + amount
         elif max_row >= start_row:      # rows land inside it: grow it
+            grown_tables.append((min_col, min_row, max_col, max_row))
             max_row += amount
         else:
             continue
         tbl.ref = (f"{get_column_letter(min_col)}{min_row}:"
                    f"{get_column_letter(max_col)}{max_row}")
+    for dv in sheet.data_validations.dataValidation:
+        new_ranges = []
+        changed = False
+        for cr in dv.sqref.ranges:
+            min_col, min_row, max_col, max_row = cr.min_col, cr.min_row, cr.max_col, cr.max_row
+            in_grown = any(t_mc <= min_col and max_col <= t_xc and t_mr < min_row and max_row <= t_xr
+                           for t_mc, t_mr, t_xc, t_xr in grown_tables)
+            if in_grown or (min_row < start_row <= max_row):
+                max_row += amount
+                changed = True
+            elif min_row >= start_row:
+                min_row += amount
+                max_row += amount
+                changed = True
+            new_ranges.append(CellRange(min_col=min_col, min_row=min_row,
+                                        max_col=max_col, max_row=max_row))
+        if changed:
+            dv.sqref = MultiCellRange(new_ranges)
     # Walk downward so a height never lands on a row that hasn't moved yet.
     for idx in sorted((i for i in sheet.row_dimensions if i >= start_row), reverse=True):
         dim = sheet.row_dimensions.pop(idx)
@@ -435,11 +476,11 @@ def generate_COA():
             for a in pub["authors"]:
               # Keyed by the name as publications.yaml spells it ("First Last"), the
               # form affiliations.yaml and people.yaml also use; the table itself
-              # prints last-name-first.
-              if a != "Yonatan Bisk" and a not in student_names:
+              # prints last-name-first. Exclude anyone already in Table 3 (phd_names).
+              if a != "Yonatan Bisk" and a not in phd_names:
                 collaborators[a] = max(int(pub["year"]), collaborators.get(a, 0))
 
-    aff_yaml = load_validated("yaml/affiliations.yaml", Affiliation)
+    aff_yaml = load_validated(BASE_DIR / "yaml/affiliations.yaml", Affiliation)
     affiliations = {}
     for entry in aff_yaml:
         affiliations[entry["name"]] = entry["affiliation"]
@@ -454,7 +495,7 @@ def generate_COA():
 
     # Load the COA excel spreadsheet
     # Heavily ChatGPT based code here
-    workbook = openpyxl.load_workbook('templates/COA.xlsx')
+    workbook = openpyxl.load_workbook(BASE_DIR / 'templates/COA.xlsx')
     sheet = workbook.active
 
     # Table 3 ("T:") wants every PhD thesis advisee ever, so it is built from
@@ -480,17 +521,22 @@ def generate_COA():
     _, _, _, last_row = range_boundaries(sheet.tables['TableC'].ref)
     coa_write_rows(sheet, first_row, last_row, advisee_rows)
 
-    # Table 4: the co-authors collected above, one row each.
+    # Table 4: the co-authors collected above, sorted alphabetically, one row each.
+    sorted_collaborators = sorted(collaborators.items(), key=lambda item: last_first(item[0]))
+    missing_aff = [author for author, _ in sorted_collaborators if not affiliations.get(author)]
+    if missing_aff:
+        print(f"COA warning: {len(missing_aff)} Table 4 collaborator(s) missing affiliation: "
+              + ", ".join(missing_aff), file=sys.stderr)
     _, header_row, _, last_row = range_boundaries(sheet.tables['TableD'].ref)
     first_row = header_row + 1
-    coa_insert_rows(sheet, first_row, len(collaborators) - (last_row - first_row + 1))
+    coa_insert_rows(sheet, first_row, len(sorted_collaborators) - (last_row - first_row + 1))
     _, _, _, last_row = range_boundaries(sheet.tables['TableD'].ref)
     coa_write_rows(sheet, first_row, last_row,
                    [['A:', last_first(author), affiliations.get(author) or '', '',
                      '1/1/' + str(year)]
-                    for author, year in collaborators.items()])
+                    for author, year in sorted_collaborators])
 
-    workbook.save('current_COA.xlsx')
+    workbook.save(BASE_DIR / 'current_COA.xlsx')
 
 def main():
     if not args.onepager:

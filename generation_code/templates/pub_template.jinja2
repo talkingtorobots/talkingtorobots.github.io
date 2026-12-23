@@ -38,14 +38,65 @@
         </script>
 
         <script>
-          function toggleArxiv(hide) {
-            var cards = document.querySelectorAll('.card');
+          var activeFields = null;
+
+          function applyFilters() {
+            var input = document.getElementById("myInput");
+            var filter = input ? input.value.trim().toUpperCase() : "";
+            var hidePreprintsEl = document.getElementById("hideArxiv");
+            var hidePreprints = hidePreprintsEl ? hidePreprintsEl.checked : false;
+            var cards = document.querySelectorAll(".card");
+
             cards.forEach(function(card) {
-              var badge = card.querySelector('button.ybtn');
-              if (badge && badge.textContent.trim() === 'ArXiv') {
-                card.style.display = hide ? 'none' : '';
+              var visible = true;
+
+              if (activeFields && activeFields.length > 0) {
+                var matchesField = activeFields.some(function(cls) {
+                  return card.classList.contains(cls);
+                });
+                if (!matchesField) visible = false;
+              }
+
+              if (visible && hidePreprints) {
+                var isPreprint = card.getAttribute("data-type") === "Preprint";
+                var badge = card.querySelector("button.ybtn");
+                if (isPreprint || (badge && badge.textContent.trim() === "ArXiv")) {
+                  visible = false;
+                }
+              }
+
+              if (visible && filter.length > 0) {
+                var titleEl = card.querySelector(".pub-title");
+                var textEl = card.querySelector(".card-text");
+                var badgeEl = card.querySelector("button.ybtn");
+                var combined = "";
+                if (titleEl) combined += (titleEl.textContent || titleEl.innerText) + " ";
+                if (textEl) combined += (textEl.textContent || textEl.innerText) + " ";
+                if (badgeEl) combined += badgeEl.textContent || badgeEl.innerText;
+                if (combined.toUpperCase().indexOf(filter) === -1) {
+                  visible = false;
+                }
+              }
+
+              if (visible) {
+                card.removeAttribute("hidden");
+              } else {
+                card.hidden = true;
               }
             });
+          }
+
+          function toggleArxiv(hide) {
+            applyFilters();
+          }
+
+          function resetFilters() {
+            activeFields = null;
+            var input = document.getElementById("myInput");
+            if (input) input.value = "";
+            var hidePreprintsEl = document.getElementById("hideArxiv");
+            if (hidePreprintsEl) hidePreprintsEl.checked = false;
+            applyFilters();
           }
         </script>
 
@@ -70,7 +121,6 @@
           var options = {
               title: '',
               chartArea: {width: '100%', height:'30%'},
-              legend: { position: "none" },
               bar: {groupWidth: '100%', groupHeight: '50%'},
               height: 100,
               legend: { position: 'top', maxLines: 1 },
@@ -104,36 +154,8 @@
         </script>
 
         <script>
-        <!-- https://www.w3schools.com/howto/howto_js_filter_table.asp -->
         function mySearch() {
-          // Declare variables
-          var filter, tr, td, i, txtValue;
-          filter = document.getElementById("myInput").value.toUpperCase();
-          tr = document.getElementsByClassName("card");
-
-          if (filter.length == 0) {
-            for (i = 0; i < tr.length; i++) {
-              tr[i].removeAttribute("hidden");
-            }
-          } else {
-            // Loop through all table rows, and hide those who don't match the search query
-            for (i = 0; i < tr.length; i++) {
-              // search card-text AND the venue badge button
-              var textEl  = tr[i].getElementsByClassName("card-text")[0];
-              var badgeEl = tr[i].querySelector("button.ybtn");
-              var combined = "";
-              if (textEl)  combined += textEl.textContent || textEl.innerText;
-              if (badgeEl) combined += " " + (badgeEl.textContent || badgeEl.innerText);
-              if (combined) {
-                txtValue = combined;
-                if (txtValue.toUpperCase().indexOf(filter) > -1) {
-                  tr[i].removeAttribute("hidden");
-                } else {
-                  tr[i].hidden = true;
-                }
-              }
-            }
-          }
+          applyFilters();
         }
         </script>
 
@@ -147,26 +169,9 @@
         </script>
 
         <script>
-          function area(ON, OFF){
-              var ON = ON.split(',')
-              var OFF = OFF.split(',')
-              var turn_on = [];
-              var turn_off = [];
-              for (var idx = 0; idx < ON.length; idx++) {
-                turn_on = turn_on.concat(Array.from(document.getElementsByClassName(ON[idx])))
-              }
-              for (var idx = 0; idx < OFF.length; idx++) {
-                turn_off = turn_off.concat(Array.from(document.getElementsByClassName(OFF[idx])))
-              }
-
-              for (var i = 0; i < turn_on.length; i++){
-                    turn_on[i].removeAttribute("hidden");
-              }
-              for (var i = 0; i < turn_off.length; i++){
-                  if (!turn_on.includes(turn_off[i])) {
-                    turn_off[i].hidden = true;
-                  }
-              }
+          function area(ON, OFF) {
+            activeFields = ON ? ON.split(',').filter(Boolean) : null;
+            applyFilters();
           }
         </script>
 
@@ -254,7 +259,7 @@
       <br>
       <center>Just a big 'ol list. You can use the buttons to filter or text box to search.
       &nbsp;<button class="btn btn-sm btn-outline-secondary"
-                    onclick="area('WS1,WS2,WS3,WS4,WS5,O',''); document.getElementById('myInput').value='';"
+                    onclick="resetFilters();"
                     style="font-size:10pt;">
         ✕ Show all
       </button><br><br>
@@ -319,14 +324,14 @@
                </div>
              </div>
           {% endif %}
-        <div class="card {{ entry['field'] }}">
+        <div class="card {{ entry['field'] }}" data-type="{{ entry['type'] }}">
           <div class="card-body">
             <div class="row">
               <div class="col-md-1" style="text-align: center;">
-                {% if entry['venue'] == 'ArXiv' %}
+                {% if entry['type'] == 'Preprint' %}
                 <button type="button" disabled title="Preprint — not peer reviewed"
                   class="btn ybtn btn-outline-secondary pub-badge"
-                  style="opacity:0.65;">ArXiv</button>
+                  style="opacity:0.65;">{{ entry['venue_acr'] }}</button>
                 {% else %}
                 <button type="button" disabled
                   class="btn ybtn btn-outline-{{ colors[entry['field']] }} pub-badge">{{ entry['venue_acr'] }}</button>
@@ -377,7 +382,7 @@
                     </a>
                     {% if 'extras' in entry %}
                       {% for key in entry['extras'] %}
-                        {% if 'github' in key %}
+                        {% if 'github' in key|lower %}
                           <font class="extra-link-font"><a href="{{- entry['extras'][key] -}}" class="icon-link"><img src="images/github.svg" class="icon-img filter-blue" height=18pt alt="GitHub code"></a></font>
                         {% else %}
                           <font class="extra-link-font"><a href="{{- entry['extras'][key] -}}" style="padding-right:20px;">{{- key -}}</a></font>

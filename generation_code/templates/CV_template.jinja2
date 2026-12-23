@@ -108,10 +108,10 @@
 \section{Teaching}
 \BLOCK{for year, semesters in teaching.items()}
 \BLOCK{for semester, entries in semesters.items()}
-\BLOCK{set year_loop = loop}
+\BLOCK{set semester_loop = loop}
 \BLOCK{for entry in entries}
 \cvteaching{%
-  when={\VAR{year if year_loop.first and loop.first else '--'}},
+  when={\VAR{year if semester_loop.first and loop.first else '--'}},
   course={\VAR{entry['class']}},
   co={\VAR{entry.get('CO') or entry.get('co') or ''}},
   size={\VAR{entry.get('size') or ''}},
@@ -123,11 +123,11 @@
 \section{(Senior) Area Chair / Action Editor}
 \BLOCK{for year, areas in areachair.items()}
 \BLOCK{for area, roles in areas.items()}
-\BLOCK{set year_loop = loop}
-\BLOCK{for role, conferences in roles.items()}
 \BLOCK{set area_loop = loop}
+\BLOCK{for role, conferences in roles.items()}
+\BLOCK{set role_loop = loop}
 \BLOCK{for conference in conferences}
-\VAR{e.areachair_row(year if year_loop.first and area_loop.first and loop.first else '--', role, conference, area)}
+\VAR{e.areachair_row(year if area_loop.first and role_loop.first and loop.first else '--', role, conference, area)}
 \BLOCK{endfor}
 \BLOCK{endfor}
 \BLOCK{endfor}

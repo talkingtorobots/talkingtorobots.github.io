@@ -7,7 +7,7 @@ WSField  = Literal["WS1", "WS2", "WS3", "WS4", "WS5", "O", "A"]
 
 
 class Publication(BaseModel):
-    model_config = ConfigDict(extra="allow")  # tolerate ad-hoc keys
+    model_config = ConfigDict(extra="forbid")
     year: str
     title: str
     venue: str
@@ -28,7 +28,7 @@ class Publication(BaseModel):
 
 class Stint(BaseModel):
     """One appointment (postdoc/phd/masters/intern/undergrad) a person held in the lab."""
-    model_config = ConfigDict(extra="allow")
+    model_config = ConfigDict(extra="forbid")
     program: Literal["postdoc", "phd", "other"]
     # "leave": a student on leave of absence. Still enrolled (CV, COA) but not in the
     # lab, so the website shows them under "Alumni & Ventures" with `pos` as what
@@ -56,7 +56,7 @@ class Stint(BaseModel):
 
 class PersonRecord(BaseModel):
     """A person and every stint (appointment) they've held in the lab."""
-    model_config = ConfigDict(extra="allow")
+    model_config = ConfigDict(extra="forbid")
     name: str
     # Byline to show when this person's published name differs from `name` (e.g. a
     # Chinese name published surname-first). `name` stays the key everything else
