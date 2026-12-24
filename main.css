@@ -155,7 +155,7 @@ a {
 }
 
 a:visited {
-  color: #4D4D4D;
+  color: #5c5480;
   background-color: transparent;
   text-decoration: none;
 }
@@ -412,14 +412,221 @@ img {
   border: 0;
 }
 
-/* publications.html card icons/text */
-.icon-link {
-  display: inline-block;
-  width: 50px;
+/* publications.html card layout, links, BibTeX, and lightbox */
+.pub-title {
+  font-weight: 600;
+  font-size: 12pt;
+  line-height: 1.25;
+  margin: 0 0 6px;
+  cursor: pointer;
 }
 
-.icon-img {
+.pub-title:hover {
+  text-decoration: underline;
+  text-decoration-color: rgba(73, 66, 148, 0.35);
+}
+
+.pub-venue {
+  display: block;
+  font-style: italic;
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.pub-authors {
+  display: block;
+  line-height: 1.4;
+}
+
+.pub-authors.is-clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* .name is `display: inline-block` globally; inside a `-webkit-line-clamp` box,
+   inline-block elements can trigger a spurious ellipsis even when the text fits. */
+.pub-authors .name {
   display: inline;
+}
+
+.pub-authors.is-expanded {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+
+.pub-authors-toggle {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-top: 2px;
+  font-size: 0.78rem;
+  color: #494294;
+  cursor: pointer;
+}
+
+.pub-authors-toggle:hover {
+  text-decoration: underline;
+}
+
+.pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 6px;
+}
+
+.pub-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  padding: 2px 0;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: #494294;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pub-link:visited {
+  color: #5c5480;
+}
+
+.pub-link:hover {
+  text-decoration: underline;
+}
+
+.pub-link-icon {
+  height: 13px;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+}
+
+.bibtex-box {
+  margin-top: 8px;
+  padding: 8px 10px;
+  background-color: #f4f7fb;
+  border: 1px solid #d7e2ee;
+  border-radius: 5px;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.bibtex-box[hidden] {
+  display: none;
+}
+
+.bibtex-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 4px;
+}
+
+.bibtex-copy-btn {
+  background: #fff;
+  border: 1px solid #c5d1df;
+  border-radius: 4px;
+  padding: 1px 8px;
+  font-size: 0.72rem;
+  color: #333;
+  cursor: pointer;
+}
+
+.bibtex-copy-btn:hover {
+  background: #e9eff7;
+}
+
+.bibtex-copy-btn.is-copied {
+  color: #198754;
+  border-color: #198754;
+}
+
+.bibtex-box pre {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.pub-fig-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: zoom-in;
+  border-radius: 4px;
+}
+
+.pub-fig-btn:focus-visible {
+  outline: 2px solid #494294;
+  outline-offset: 2px;
+}
+
+.pub-fig-btn:hover .pub-fig {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+}
+
+.fig-lightbox {
+  max-width: min(92vw, 960px);
+  max-height: 92vh;
+  padding: 16px;
+  border: none;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.fig-lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.fig-lightbox-close {
+  position: sticky;
+  top: 0;
+  float: right;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  line-height: 1;
+  font-size: 1.15rem;
+  color: #333;
+  cursor: pointer;
+  margin-left: 8px;
+  margin-bottom: 6px;
+}
+
+.fig-lightbox-close:hover {
+  background: #eee;
+}
+
+.fig-lightbox-img {
+  display: block;
+  max-width: 100%;
+  max-height: 76vh;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 4px;
+  object-fit: contain;
+}
+
+.fig-lightbox-caption {
+  margin: 10px auto 0;
+  max-width: 72ch;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: #444;
+  text-align: center;
 }
 
 .pub-badge {
@@ -429,10 +636,6 @@ img {
 .pub-meta {
   font-weight: 300;
   font-size: 10pt;
-}
-
-.extra-link-font {
-  font-size: 11pt;
 }
 
 /* Neutralize default heading font sizing when a heading tag is used for
@@ -446,10 +649,10 @@ h4.accordion-header, h5.accordion-header, h6.accordion-header {
   line-height: inherit;
 }
 
-/* Publication title, promoted to <h6> for heading navigation; the inline
-   style on the element itself still sets the real size/weight. */
+/* Old override neutralized margins on h6.pub-title; keep title spacing from
+   .pub-title above by giving this rule the same bottom margin. */
 h6.pub-title {
-  margin: 0;
+  margin: 0 0 6px;
 }
 
 /* FAQ.html: visible page title (previously sr-only, so the page had no
@@ -556,4 +759,127 @@ h6.pub-title {
   object-fit: cover;
   object-position: left top;
   border-radius: 4px;
+}
+
+/* publications.html: pure HTML/CSS World Scope stacked category bar
+   (replaces Google Charts). */
+.ws-filter {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.ws-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 12px;
+  margin-bottom: 6px;
+}
+
+.ws-legend-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  color: #333;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.ws-legend-btn:hover,
+.ws-legend-btn:focus-visible {
+  background-color: rgba(0, 0, 0, 0.06);
+  outline: 2px solid transparent;
+}
+
+.ws-legend-btn:focus-visible,
+.ws-seg:focus-visible {
+  outline: 2px solid #222;
+  outline-offset: 2px;
+}
+
+.ws-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.ws-bar {
+  display: flex;
+  width: 100%;
+  height: 30px;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.ws-seg {
+  border: none;
+  padding: 0 2px;
+  margin: 0;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  transition: opacity 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ws-seg:hover {
+  filter: brightness(1.08);
+}
+
+.ws-seg-social {
+  color: #222;
+}
+
+.ws-filter.has-active .ws-seg:not(.is-active),
+.ws-filter.has-active .ws-legend-btn:not(.is-active) {
+  opacity: 0.32;
+}
+
+.ws-filter.has-active .ws-seg.is-active {
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.45);
+}
+
+.ws-filter.has-active .ws-legend-btn.is-active {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.ws-caption {
+  margin-top: 5px;
+  font-size: 0.76rem;
+  color: #555;
+  font-style: italic;
+}
+
+.pub-result-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pub-count {
+  font-size: 0.85rem;
+  color: #666;
+  font-weight: 300;
+}
+
+.pub-empty {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: #555;
 }

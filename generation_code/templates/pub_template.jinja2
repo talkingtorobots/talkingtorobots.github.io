@@ -18,27 +18,68 @@
         </script>
 
         <script>
-          function copyDivToClipboard(idx) {
-            var el = document.getElementById(idx);
-            if (!el) return;
-            var text = el.innerText || el.textContent;
+          function copyBibtex(idx, triggerBtn) {
+            var box = document.getElementById(idx);
+            if (!box) return;
+            var pre = box.querySelector('pre');
+            if (!pre) return;
+            var text = pre.innerText || pre.textContent;
+            if (!navigator.clipboard || !navigator.clipboard.writeText) return;
             navigator.clipboard.writeText(text).then(function() {
-              var btn = document.getElementById('button' + idx);
-              if (btn) {
-                var orig = btn.innerHTML;
-                btn.innerHTML = '<h6>copied</h6>';
-                btn.style.color = '#28a745';
+              var copyBtn = triggerBtn || box.querySelector('.bibtex-copy-btn');
+              if (copyBtn) {
+                var orig = copyBtn.textContent;
+                copyBtn.textContent = 'Copied!';
+                copyBtn.classList.add('is-copied');
                 setTimeout(function() {
-                  btn.innerHTML = orig;
-                  btn.style.color = '';
+                  copyBtn.textContent = orig;
+                  copyBtn.classList.remove('is-copied');
                 }, 1500);
               }
             });
+          }
+
+          function toggleBibtex(idx) {
+            var box = document.getElementById(idx);
+            if (!box) return;
+            var btn = document.getElementById('button' + idx);
+            var isOpening = box.hasAttribute('hidden');
+            if (isOpening) {
+              box.removeAttribute('hidden');
+              if (btn) btn.setAttribute('aria-expanded', 'true');
+              copyBibtex(idx);
+            } else {
+              box.hidden = true;
+              if (btn) btn.setAttribute('aria-expanded', 'false');
+            }
           }
         </script>
 
         <script>
           var activeFields = null;
+
+          function updateCategoryUI() {
+            var filterWrap = document.getElementById("ws-filter");
+            if (!filterWrap) return;
+            var activeKey = activeFields && activeFields.length > 0 ? activeFields.join(",") : null;
+            filterWrap.classList.toggle("has-active", activeKey !== null);
+            filterWrap.querySelectorAll("[data-fields]").forEach(function(btn) {
+              var isMatch = activeKey !== null && btn.getAttribute("data-fields") === activeKey;
+              btn.classList.toggle("is-active", isMatch);
+              btn.setAttribute("aria-pressed", isMatch ? "true" : "false");
+            });
+          }
+
+          function toggleCategory(fieldsStr) {
+            var currentKey = activeFields && activeFields.length > 0 ? activeFields.join(",") : null;
+            if (currentKey === fieldsStr) {
+              activeFields = null;
+            } else {
+              activeFields = fieldsStr ? fieldsStr.split(",").filter(Boolean) : null;
+            }
+            updateCategoryUI();
+            applyFilters();
+          }
 
           function applyFilters() {
             var input = document.getElementById("myInput");
@@ -46,6 +87,7 @@
             var hidePreprintsEl = document.getElementById("hideArxiv");
             var hidePreprints = hidePreprintsEl ? hidePreprintsEl.checked : false;
             var cards = document.querySelectorAll(".card");
+            var shown = 0;
 
             cards.forEach(function(card) {
               var visible = true;
@@ -80,6 +122,7 @@
 
               if (visible) {
                 card.removeAttribute("hidden");
+                shown++;
               } else {
                 card.hidden = true;
               }
@@ -93,7 +136,100 @@
                 group.hidden = true;
               }
             });
+
+            var countEl = document.getElementById("pub-count");
+            if (countEl) {
+              countEl.textContent = shown === cards.length
+                ? cards.length + " papers"
+                : "Showing " + shown + " of " + cards.length + " papers";
+            }
+
+            var emptyEl = document.getElementById("pub-empty");
+            if (emptyEl) {
+              if (shown === 0) {
+                emptyEl.removeAttribute("hidden");
+              } else {
+                emptyEl.hidden = true;
+              }
+            }
+
+            updateAuthorToggles();
           }
+
+          function updateAuthorToggles() {
+            document.querySelectorAll(".pub-authors").forEach(function(el) {
+              var card = el.closest(".card");
+              if (card && card.hidden) return;
+              var btn = el.nextElementSibling;
+              if (!btn || !btn.classList.contains("pub-authors-toggle")) return;
+              if (el.classList.contains("is-expanded")) {
+                el.classList.remove("is-clamped");
+                btn.removeAttribute("hidden");
+                btn.textContent = "less";
+                btn.setAttribute("aria-expanded", "true");
+              } else {
+                // Temporarily measure unclamped height so `…` never appears on
+                // lists that fit cleanly in 2 lines.
+                el.classList.remove("is-clamped");
+                var lineHeight = parseFloat(getComputedStyle(el).lineHeight) || 18;
+                var maxHeight = lineHeight * 2 + 2;
+                var overflows = el.scrollHeight > maxHeight;
+                el.classList.toggle("is-clamped", overflows);
+                if (overflows) {
+                  btn.removeAttribute("hidden");
+                  btn.textContent = "more";
+                  btn.setAttribute("aria-expanded", "false");
+                } else {
+                  btn.hidden = true;
+                }
+              }
+            });
+          }
+
+          function toggleAuthors(x) {
+            var el = document.getElementById("ellipsis-ex" + x);
+            if (!el) return;
+            var btn = el.nextElementSibling;
+            var isExpanded = el.classList.contains("is-expanded");
+            if (isExpanded) {
+              el.classList.remove("is-expanded");
+              var lineHeight = parseFloat(getComputedStyle(el).lineHeight) || 18;
+              var overflows = el.scrollHeight > lineHeight * 2 + 2;
+              el.classList.toggle("is-clamped", overflows);
+              isExpanded = false;
+            } else {
+              var lineHeight = parseFloat(getComputedStyle(el).lineHeight) || 18;
+              var overflows = el.scrollHeight > lineHeight * 2 + 2;
+              if (!overflows) return;
+              el.classList.add("is-expanded");
+              el.classList.remove("is-clamped");
+              isExpanded = true;
+            }
+            var trigger = document.getElementById("pub-title-" + x);
+            if (trigger) trigger.setAttribute("aria-expanded", isExpanded ? "true" : "false");
+            if (btn && btn.classList.contains("pub-authors-toggle")) {
+              btn.textContent = isExpanded ? "less" : "more";
+              btn.setAttribute("aria-expanded", isExpanded ? "true" : "false");
+            }
+          }
+
+          function openLightbox(btn) {
+            var img = btn.querySelector("img");
+            var dialog = document.getElementById("fig-lightbox");
+            if (!img || !dialog || !dialog.showModal) return;
+            var fullImg = document.getElementById("fig-lightbox-img");
+            var caption = document.getElementById("fig-lightbox-caption");
+            fullImg.src = img.currentSrc || img.src;
+            fullImg.alt = img.alt || "";
+            caption.textContent = img.alt || "";
+            dialog.showModal();
+          }
+
+          var resizeTimer = null;
+          window.addEventListener("resize", function() {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(updateAuthorToggles, 120);
+          });
 
           function toggleArxiv(hide) {
             applyFilters();
@@ -105,83 +241,29 @@
             if (input) input.value = "";
             var hidePreprintsEl = document.getElementById("hideArxiv");
             if (hidePreprintsEl) hidePreprintsEl.checked = false;
+            updateCategoryUI();
             applyFilters();
           }
-        </script>
 
-        <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
-        <script>
-          google.charts.load('current', {packages: ['corechart']});
-          google.charts.setOnLoadCallback(drawChart);
-
-          function drawChart() {
-
-          var data = google.visualization.arrayToDataTable([
-              ['Category', 'Text', { role: 'annotation' }, 'Perception', { role: 'annotation' }, 'Action', { role: 'annotation' }, 'Social', { role: 'annotation' }, 'Other', { role: 'annotation' }],
-              {% endraw %}
-              ['',      {{ data['WS1'] + data['WS2'] }}, Math.round({{ data['WS1'] + data['WS2'] }}).toString(), 
-                         {{ data['WS3'] }},  Math.round({{ data['WS3'] }}).toString(), 
-                         {{ data['WS4'] }}, Math.round({{ data['WS4'] }}).toString(), 
-                         {{ data['WS5'] }}, Math.round({{ data['WS5'] }}).toString(), 
-                         {{ data['O'] }},  Math.round({{ data['O'] }}).toString()]
-              {% raw %}
-          ]);
-
-          var options = {
-              title: '',
-              chartArea: {width: '100%', height:'30%'},
-              bar: {groupWidth: '100%', groupHeight: '50%'},
-              height: 100,
-              legend: { position: 'top', maxLines: 1 },
-              colors: ['#007EF6', '#53A351', '#CB444A', '#f6c144', '#49A0B5'],
-              isStacked: 'percent',
-              hAxis: {
-                    minValue: 0,
-                    title: 'World Scope Paper Counts (made up by Yonatan)',
-                    textPosition: 'none' // This will hide the x-axis labels,
-              },
-            };
-
-            var chart = new google.visualization.BarChart(document.getElementById('chart_div'));
-
-            var dictionary = {
-                "Text": function() {area('WS1,WS2','WS3,WS4,WS5,O')},
-                "Perception": function() {area('WS3','WS1,WS2,WS4,WS5,O')},
-                "Action": function() {area('WS4','WS1,WS2,WS3,WS5,O')},
-                "Social": function() {area('WS5','WS1,WS2,WS3,WS4,O')},
-                "Other": function() {area('O','WS1,WS2,WS3,WS4,WS5')}
-            };
-            google.visualization.events.addListener(chart, 'select', function() {
-                var selectedItem = chart.getSelection()[0];
-                if (selectedItem) {
-                    var series = data.getColumnLabel(selectedItem.column);
-                    dictionary[series]();
-                }
-            });
-            chart.draw(data, options);
+          function mySearch() {
+            applyFilters();
           }
-        </script>
 
-        <script>
-        function mySearch() {
-          applyFilters();
-        }
-        </script>
-
-        <script language="javascript">
-            function show( elem ) {
-                var el = document.getElementById(elem);
-                var visible = getComputedStyle(el).display !== 'none';
-                el.style.display = visible ? 'none' : 'inline-block';
-                copyDivToClipboard(elem);
-            }
-        </script>
-
-        <script>
           function area(ON, OFF) {
             activeFields = ON ? ON.split(',').filter(Boolean) : null;
+            updateCategoryUI();
             applyFilters();
           }
+
+          document.addEventListener("DOMContentLoaded", function() {
+            applyFilters();
+            var dialog = document.getElementById("fig-lightbox");
+            if (dialog) {
+              dialog.addEventListener("click", function(e) {
+                if (e.target === dialog) dialog.close();
+              });
+            }
+          });
         </script>
 
         <meta charset="utf-8">
@@ -294,11 +376,42 @@
             </div>
           </div> <!-- row -->
       </div>
-      <div class="row">
-        <div class="col-md-3">
-          <br><br> Click a category 
+      <div class="row align-items-center">
+        <div class="col-md-2">
+          Click a category
         </div>
-        <div class="col-md-5" id="chart_div"></div>
+        <div class="col-md-6">
+          {% endraw %}
+          {% set ws_cats = [
+            ('Text', 'WS1,WS2', (data['WS1'] + data['WS2'])|round|int, '#007EF6', 'ws-seg-text'),
+            ('Perception', 'WS3', data['WS3']|round|int, '#53A351', 'ws-seg-perception'),
+            ('Action', 'WS4', data['WS4']|round|int, '#CB444A', 'ws-seg-action'),
+            ('Social', 'WS5', data['WS5']|round|int, '#f6c144', 'ws-seg-social'),
+            ('Other', 'O', data['O']|round|int, '#49A0B5', 'ws-seg-other'),
+          ] %}
+          <div class="ws-filter" id="ws-filter" role="group" aria-label="Filter publications by World Scope category">
+            <div class="ws-legend">
+              {% for label, fields, count, color, cls in ws_cats %}
+              <button type="button" class="ws-legend-btn" data-fields="{{ fields }}" aria-pressed="false"
+                      onclick="toggleCategory('{{ fields }}')">
+                <span class="ws-swatch" style="background-color: {{ color }};" aria-hidden="true"></span>
+                <span>{{ label }}</span>
+              </button>
+              {% endfor %}
+            </div>
+            <div class="ws-bar">
+              {% for label, fields, count, color, cls in ws_cats %}
+              <button type="button" class="ws-seg {{ cls }}" data-fields="{{ fields }}" aria-pressed="false"
+                      style="flex: {{ count }} 1 0%; background-color: {{ color }};"
+                      title="{{ label }}: {{ count }} papers (click to filter)"
+                      aria-label="{{ label }}: {{ count }} papers"
+                      onclick="toggleCategory('{{ fields }}')">{{ count }}</button>
+              {% endfor %}
+            </div>
+            <div class="ws-caption">World Scope Paper Counts (made up by Yonatan)</div>
+          </div>
+          {% raw %}
+        </div>
         <div class="col-md-4">
         <br>
           <label for="myInput" class="sr-only">
@@ -319,7 +432,16 @@
     <br>
 
     <main>
-      <h3>Publications</h3>
+      <div class="pub-result-bar">
+        <h3>Publications</h3>
+        <span id="pub-count" class="pub-count" aria-live="polite"></span>
+      </div>
+      <div id="pub-empty" class="pub-empty" hidden>
+        <p>No publications match the current filters.</p>
+        <button type="button" class="btn btn-sm btn-outline-secondary" onclick="resetFilters();">
+          ✕ Reset filters
+        </button>
+      </div>
         {% endraw %}
         {% set ns = namespace(current_year=None) %}
         {% for entry in publications %}
@@ -366,44 +488,48 @@
               {# No figure -> the text column absorbs the figure column's width instead of
                  leaving it empty, which was truncating author lists for no reason. #}
               <div class="col-md-{{ 7 if 'fig' in entry else 11 }}">
-                <h6 class="pub-title" id="pub-title-{{- loop.revindex -}}" style="font-weight: 600; font-size:12pt"
+                <h6 class="pub-title" id="pub-title-{{- loop.revindex -}}"
                     tabindex="0" role="button" aria-expanded="false" aria-controls="ellipsis-ex{{- loop.revindex -}}"
-                    onclick="toggleEllipsis({{- loop.revindex -}});"
-                    onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleEllipsis({{- loop.revindex -}});}">
+                    onclick="toggleAuthors({{- loop.revindex -}});"
+                    onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleAuthors({{- loop.revindex -}});}">
                     {{ entry['title'] }}
-                </h6><br>
+                </h6>
                 <div class="card-text">
-                  <i class="pub-meta" onclick="toggleEllipsis({{- loop.revindex -}});">
+                  <span class="pub-meta pub-venue" onclick="toggleAuthors({{- loop.revindex -}});">
                     {{ entry['venue'] }} ({{ entry['year'] }})
-                  </i>
-                  <br>
-                  <font id="ellipsis-ex{{- loop.revindex -}}" class="d-inline-block text-truncate pub-meta" style="max-width:100%;" onclick="toggleEllipsis({{- loop.revindex -}});">
+                  </span>
+                  <span id="ellipsis-ex{{- loop.revindex -}}" class="pub-meta pub-authors" onclick="toggleAuthors({{- loop.revindex -}});">
                     {{ entry['authors_pretty'] }}
-                  </font>
-                      <br>
-                  {% if 'url' in entry and entry['url']|length > 0 %}
-                    {% if 'arxiv' in entry['url'] %}
-                      <a href="{{- entry['url'] -}}" class="icon-link"><img src="images/arxiv.svg" class="icon-img" height=18pt alt="arXiv preprint"></a>
-                    {% else %}
-                      <a href="{{- entry['url'] -}}" class="icon-link"><img src="images/pdf.svg" class="icon-img filter-blue" height=16pt alt="PDF"><font class="extra-link-font">PDF</font> </a>
+                  </span>
+                  <button type="button" class="pub-authors-toggle" hidden aria-expanded="false" aria-controls="ellipsis-ex{{- loop.revindex -}}" onclick="toggleAuthors({{- loop.revindex -}});">more</button>
+                  <div class="pub-links">
+                    {% if 'url' in entry and entry['url']|length > 0 %}
+                      {% if 'arxiv' in entry['url'] %}
+                        <a href="{{- entry['url'] -}}" class="pub-link"><img src="images/arxiv.svg" class="pub-link-icon" alt="">arXiv</a>
+                      {% else %}
+                        <a href="{{- entry['url'] -}}" class="pub-link"><img src="images/pdf.svg" class="pub-link-icon filter-blue" alt="">PDF</a>
+                      {% endif %}
                     {% endif %}
-                  {% endif %}
-                  <a  title class="icon-link"
-                      data-original-title="Copy BibTex" id="buttonidx{{- loop.revindex -}}"
-                      href="javascript:void(0)" onclick="show('idx{{- loop.revindex -}}')">
-                      <img src="images/tex.svg" width=30pt class="icon-img filter-blue" alt="Copy BibTeX">
-                    </a>
+                    <button type="button" class="pub-link" id="buttonidx{{- loop.revindex -}}"
+                        aria-expanded="false" aria-controls="idx{{- loop.revindex -}}"
+                        onclick="toggleBibtex('idx{{- loop.revindex -}}')">
+                        <img src="images/tex.svg" class="pub-link-icon filter-blue" alt="">BibTeX
+                    </button>
                     {% if 'extras' in entry %}
                       {% for key in entry['extras'] %}
                         {% if 'github' in key|lower %}
-                          <font class="extra-link-font"><a href="{{- entry['extras'][key] -}}" class="icon-link"><img src="images/github.svg" class="icon-img filter-blue" height=18pt alt="GitHub code"></a></font>
+                          <a href="{{- entry['extras'][key] -}}" class="pub-link"><img src="images/github.svg" class="pub-link-icon filter-blue" alt="">Code</a>
                         {% else %}
-                          <font class="extra-link-font"><a href="{{- entry['extras'][key] -}}" style="padding-right:20px;">{{- key -}}</a></font>
+                          <a href="{{- entry['extras'][key] -}}" class="pub-link">{{- key -}}</a>
                         {% endif %}
                       {% endfor %}
                     {% endif %}
-                    <div id="idx{{- loop.revindex -}}" class="dynamic_link">
-                      <pre>
+                  </div>
+                  <div id="idx{{- loop.revindex -}}" class="bibtex-box" hidden>
+                    <div class="bibtex-header">
+                      <button type="button" class="bibtex-copy-btn" onclick="copyBibtex('idx{{- loop.revindex -}}', this)">Copy</button>
+                    </div>
+                    <pre>
 @{{types[entry['type']][0] }}{ {{- entry["venue_acr"]|replace(' ','-') -}}:{{- entry["authors"][0].split()[-1] -}} {{ entry["year"] }},
     author    = { {{- entry['authors']|join(' and ') -}} },
     title     = { {{- entry['title'] -}} },
@@ -411,14 +537,16 @@
     year      = { {{- entry['year'] -}} },{% if entry.get('url') %}
     url       = { {{- entry['url'] -}} },{% endif %}
 }</pre>
-                    </div>
+                  </div>
                 </div> <!-- text -->
               </div>
               {% if 'fig' in entry %}
               <div class="col-md-4">
+                <button type="button" class="pub-fig-btn" aria-label="Enlarge figure: {{ entry['title']|e }}" onclick="openLightbox(this)">
                   <img src="figures/{{- entry['fig'] -}}"
                     alt="{{- entry['caption']|e -}}"
                     class="pub-fig" loading="lazy">
+                </button>
               </div>
               {% endif %}
             </div>
@@ -430,16 +558,11 @@
         {% endif %}
         {% raw %}
 
-        <script>
-        function toggleEllipsis(x) {
-          var element = document.querySelector("#ellipsis-ex"+x);
-          element.classList.toggle("text-truncate");
-          var trigger = document.querySelector("#pub-title-"+x);
-          if (trigger) {
-            trigger.setAttribute("aria-expanded", !element.classList.contains("text-truncate"));
-          }
-        }
-        </script>
+        <dialog id="fig-lightbox" class="fig-lightbox" aria-label="Enlarged figure">
+          <button type="button" class="fig-lightbox-close" aria-label="Close figure" onclick="document.getElementById('fig-lightbox').close()">&times;</button>
+          <img id="fig-lightbox-img" class="fig-lightbox-img" alt="">
+          <p id="fig-lightbox-caption" class="fig-lightbox-caption"></p>
+        </dialog>
 
     </main>
 

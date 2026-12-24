@@ -231,7 +231,7 @@
   fig: elastic.jpg
   caption: "Diagram of the ELASTIC denoising process, showing parallel candidate trajectories scored by a Q-function and the real robot execution of the selected \"put purple mug in basket\" action."
 - year: "2026"
-  field: O
+  field: WS4
   type: Conference
   title: "IndoorR2X: Indoor Robot-to-Everything Coordination with LLM-Driven Planning"
   venue: "IEEE/RSJ International Conference on Intelligent Robots and Systems"
