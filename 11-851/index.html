@@ -2,12 +2,11 @@
 <html lang="en">
 
     <head>
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
 
-
-        <meta name=viewport content="width=device-width, initial-scale=1">
-
+        <!-- Global site tag (gtag.js) - Google Analytics -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-CBC1D21RJT"></script>
         <script>
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
@@ -18,132 +17,144 @@
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="author" content="Yonatan Bisk">
-        <link rel="canonical" href="https://talkingtorobots.com/11-851">
-        <title>11-851 Talking to Robots Course</title>
-        <meta name="title" content="11-851 T2R @ CMU">
-        <meta name="description" content="Talking to Robots Course 11-851 - at CMU">
+        <link rel="canonical" href="https://talkingtorobots.com/11-851/">
+        <title>11-851 Talking to Robots — Spring 2027</title>
+        <meta name="title" content="11-851 Talking to Robots @ CMU">
+        <meta name="description" content="Talking to Robots (11-851) at Carnegie Mellon University — Spring 2027">
 
         <!-- Open Graph -->
         <meta property="og:type" content="website">
-        <meta property="og:url" content="https://talkingtorobots.com/11-851">
-        <meta property="og:title" content="11-851 T2R @ CMU">
+        <meta property="og:url" content="https://talkingtorobots.com/11-851/">
+        <meta property="og:title" content="11-851 Talking to Robots @ CMU">
         <meta property="og:image" content="https://talkingtorobots.com/CLAW/images/WSs/WS5_small.webp">
-        <meta property="og:description" content="Talking to Robots Course 11-851 - at CMU">
+        <meta property="og:description" content="Talking to Robots (11-851) at Carnegie Mellon University — Spring 2027">
 
         <!-- Twitter -->
         <meta property="twitter:card" content="summary_large_image">
-        <meta property="twitter:url" content="https://talkingtorobots.com/teaching">
-        <meta property="twitter:title" content="11-851 T2R @ CMU">
+        <meta property="twitter:url" content="https://talkingtorobots.com/11-851/">
+        <meta property="twitter:title" content="11-851 Talking to Robots @ CMU">
         <meta property="twitter:image" content="https://talkingtorobots.com/CLAW/images/WSs/WS5_small.webp">
-        <meta property="twitter:description" content="Talking to Robots Course 11-851 - at CMU">
+        <meta property="twitter:description" content="Talking to Robots (11-851) at Carnegie Mellon University — Spring 2027">
 
         <link rel="stylesheet" href="main.css">
-        <link rel="icon" type="image/png" href="https://yonatanbisk.com/images/cmu-icon.png">
+        <link rel="icon" type="image/png" href="https://talkingtorobots.com/images/cmu-icon.png">
     </head>
     <body>
-      <!--
-      <div id="doNotPushOverlay">
-        <h1>DO NOT PUSH</h1>
-      </div>
-       <div id="tempMessage">
-        <h2>"Free will is cool...can we give it to a robot?"</h2>
+      <nav class="course-nav" aria-label="Course navigation">
+        <a href="../teaching.html">&larr; CLAW Teaching</a>
+        <div class="course-nav-links">
+          <a href="#overview">Overview</a>
+          <a href="#schedule">Schedule</a>
+          <a href="#grading">Grading</a>
+          <a href="#faq">FAQ</a>
+          <a href="#related">Related</a>
+          <a href="#policies">Policies</a>
+          <a href="#papers">Papers</a>
         </div>
-      -->
+      </nav>
 
-        <div class="jumbotron">
-          <div class="container">
-              <center><h1>11-851: <b>Talking to Robots</b></h1></center>
-              <center><h1>Spring 2027</h1></center>
+      <header class="course-hero">
+        <h1>11-851: <strong>Talking to Robots</strong></h1>
+        <p class="course-meta">Spring 2027 &middot; Tu/Th 11:30am &ndash; 12:20pm &middot; <a href="https://yonatanbisk.com">Yonatan Bisk</a></p>
+      </header>
+
+      <main>
+        <div class="update-notice" role="status">
+          <strong>Updates pending!</strong>
+          I've been working on human intelligence over paternity leave. My daughter is cooler than your robot, sorry not sorry. I'll change this page soon...
+        </div>
+
+        <section id="overview">
+          <div class="row g-4 align-items-center mb-4">
+            <div class="col-md-7">
+              <h3>Where is my robot butler?</h3>
+              <ul>
+                <li>Why is everyone using language models?</li>
+                <li>Why use learning based methods when control works?</li>
+                <li>Will GPT-<s>4, 5, 6</s> 7? be a robot? 😱</li>
+              </ul>
+              <p>Household robots need to move beyond simple programmed tasks like those a Roomba performs and become full-fledged digital assistants.</p>
+              <p class="mb-0"><strong>Bring your own robot</strong>, let's add language to your research.</p>
+            </div>
+            <div class="col-md-5">
+              <img src="images/talking-to-robots.jpg" class="hero-img" alt="Illustration representing talking to robots">
+            </div>
           </div>
-        </div>
 
-      <main role="main">
-
-    </div>
-  
-          <h3><b><font color=red>Updates pending! <br>I've been working on human intelligence over paternity leave. My daughter is cooler than your robot, sorry not sorry. <br> I'll change this page soon...</font></b></h3>
-    <div class="container">
-      <div class="row">
-        <div class="col-sm-7">
-            <h3><b>Where is my robot butler?</b></h3>
-        <ul>
-            <li>Why is everyone using language models?</li>
-            <li>Why use learning based methods when control works?</li>
-            <li>Will GPT-<s>4, 5, 6</s> 7? be a robot? 😱 </li>
-        </ul>
-            
-            Household robots need to move beyond simple programmed tasks like those a Roomba performs and become full-fledged digital assistants.  
-          <br><br>
-      <b>Bring your own robot</b>, let's add language to your research
-          <br><br>
-
-        </div>
-        <div class="col-sm-5">
-            <img src="images/talking-to-robots.jpg">
-        </div>
-      </div>
-      <b>Who is this class for?</b><br>
-      This class is a leap of faith, because my goal is to teach you taste.<br>
-      Want to learn about a specific model architecture? There's a paper you can read.<br>
-      My frustration with the current educational paradigm is that too many people are interested in a "solution." Long before we had language models to help you cheat, we had students asking for a recipe.  They would ask us to teach them how to use models to solve a problem the way the people read tech guides to fix MS Word. There is a time and a place for such surface level thinking, but I am not interested in it. You can follow every fashion trend, eat at the best rated restaurants, etc but that doesn't mean you have taste. It means you know how to conform. 
-      <br><br>
-      <b>Do I have to participate?</b><br>
-      You don't have to do anything, you won't be the first or the last to waste their tuition. 
-
-      <br>
-      <br>
-      <b>A technical sounding introduction:</b><br>
-      A robotic agent that exists (physically) in the world, gains access to rich and personalized knowledge of its environment. For example, they might be able to answer questions like: How much do things weigh? What's fragile? Or where you store the extra chocolates that you don't want anyone to find?
-            Building an agent that can accomplish tasks requires the integration of a diverse set of technologies and engineering.  Language models, SLAM, semantic mapping, task planning, understanding object affordances, and end effector control.  This course will cover both foundational works in grounding language to action and analyze (or reimplement) state-of-the-art Large Language Model based task planners.  This area is fascinating and difficult because it is so cross-cutting.  Readings and topics are pulled from Robotics (CoRL, ICRA, RSS, HRI, IROS), Computer Vision (CVPR, I/ECCV), Natural Language Processing (ACL, EMNLP), and Machine Learning (ICLR, ICML, NeurIPS).
-      <br><br>
-      <b> Projects will be scoped by prior hardware/simulator experience -- but knowledge of Deep Learning + one specialty (NLP/CV/Robotics) is basically required. Send Qs to Yonatan (ybisk@cs).</b>
-      <br>
-      <br>
-      <div class="table">
-        <div class="row">
-          <div class="col-sm-5">
-            <b>Topics</b><br>
-            <ul>
-              <li>LLMs & Foundation Models </li>
-              <li>Instruction following & Dialogue    </li>
-              <li>Task and Motion Planning            </li>
-              <li>End-Effector & real-valued control  </li>
-              <li>Semantic Mapping (2D and 3D)        </li>
-              <li>World Models                        </li>
-            </ul>
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <div class="info-card">
+                <h3>Logistics</h3>
+                <ul>
+                  <li><strong>Time &amp; Place:</strong> Tu/Th 11:30am &ndash; 12:20pm</li>
+                  <li><strong>Instructor:</strong> <a href="https://yonatanbisk.com">Yonatan Bisk</a> (<code>ybisk@cs</code>)</li>
+                  <li><strong>Credits:</strong> 6 (seminar) or 12 (project)</li>
+                  <li><strong>Zoom?</strong> Nope</li>
+                  <li><strong>Readings?</strong> The library is your friend</li>
+                  <li><strong>Slides?</strong> No ma'am</li>
+                </ul>
+                <p class="mt-2 mb-0 text-muted small">You get out what you put in.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="info-card">
+                <h3>Prerequisites &amp; Format</h3>
+                <p class="mb-2">Projects will be scoped by prior hardware/simulator experience &mdash; knowledge of <strong>Deep Learning + one specialty (NLP/CV/Robotics)</strong> is basically required.</p>
+                <p class="mb-0">Send questions to Yonatan (<code>ybisk@cs</code>).</p>
+              </div>
+            </div>
           </div>
-          <div class="col-sm-7">
-            <b>Questions</b><br>
-            <ul>
-              <li>How do you define or evaluate Dialogue?</li>
-              <li>Limitations of offline and unimodal pretraining </li>
-              <li>How does embodiment shape meaning? </li>
-              <li>Discrete vs continuous spaces and representations. </li>
-              <li>When is Sim2Real possible? What's about manipulation? </li>
-              <li>I only have one brain, do I need more than one model?</li>
-            </ul>
+
+          <div class="mb-4">
+            <h3>Who is this class for?</h3>
+            <p>This class is a leap of faith, because my goal is to teach you taste. Want to learn about a specific model architecture? There's a paper you can read.</p>
+            <p>My frustration with the current educational paradigm is that too many people are interested in a "solution." Long before we had language models to help you cheat, we had students asking for a recipe. They would ask us to teach them how to use models to solve a problem the way people read tech guides to fix MS Word. There is a time and a place for such surface-level thinking, but I am not interested in it. You can follow every fashion trend, eat at the best rated restaurants, etc., but that doesn't mean you have taste. It means you know how to conform.</p>
+
+            <h3>Do I have to participate?</h3>
+            <p>You don't have to do anything, you won't be the first or the last to waste their tuition.</p>
+
+            <h3>A technical sounding introduction</h3>
+            <p>A robotic agent that exists (physically) in the world gains access to rich and personalized knowledge of its environment. For example, they might be able to answer questions like: How much do things weigh? What's fragile? Or where you store the extra chocolates that you don't want anyone to find? Building an agent that can accomplish tasks requires the integration of a diverse set of technologies and engineering: language models, SLAM, semantic mapping, task planning, understanding object affordances, and end-effector control. This course will cover both foundational works in grounding language to action and analyze (or reimplement) state-of-the-art Large Language Model based task planners. This area is fascinating and difficult because it is so cross-cutting. Readings and topics are pulled from Robotics (CoRL, ICRA, RSS, HRI, IROS), Computer Vision (CVPR, I/ECCV), Natural Language Processing (ACL, EMNLP), and Machine Learning (ICLR, ICML, NeurIPS).</p>
           </div>
-        </div>
-      </div>
 
-      <div class="table">
-        <div class="row">
-          <div class="col-sm-12">
-          <b>Logistics</b>
-          <ul>
-            <li>Time & Place: 11:30am - 12:20pm Tu/Th</li>
-            <li>Instructor: <a href="https://yonatanbisk.com">Yonatan Bisk</a></li>
-            <li>Zoom? Nope</li>
-            <li>Readings? The library is your friend</li>
-            <li>Slides? No ma'am</li>
-          You get out what you put in
-          </ul>
-        </div>
-      </div>
-      </div> <!-- container -->
+          <div class="row g-3">
+            <div class="col-md-5">
+              <div class="info-card">
+                <h3>Topics</h3>
+                <ul>
+                  <li>LLMs &amp; Foundation Models</li>
+                  <li>Instruction following &amp; Dialogue</li>
+                  <li>Task and Motion Planning</li>
+                  <li>End-effector &amp; real-valued control</li>
+                  <li>Semantic Mapping (2D and 3D)</li>
+                  <li>World Models</li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-md-7">
+              <div class="info-card">
+                <h3>Guiding Questions</h3>
+                <ul>
+                  <li>How do you define or evaluate Dialogue?</li>
+                  <li>Limitations of offline and unimodal pretraining</li>
+                  <li>How does embodiment shape meaning?</li>
+                  <li>Discrete vs. continuous spaces and representations</li>
+                  <li>When is Sim2Real possible? What about manipulation?</li>
+                  <li>I only have one brain, do I need more than one model?</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
 
-      <h2>Course Schedule</h2>
-        <table class="table table-striped table-condensed">
+        <section id="schedule">
+          <h2>Course Schedule</h2>
+          <div class="schedule-legend">
+            <span><span class="legend-swatch legend-milestone"></span>Pitches / Presentations</span>
+            <span><span class="legend-swatch legend-break"></span>Break / Project Hours</span>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-striped table-sm">
               <thead>
                 <tr>
                   <th scope="col">Tues</th>
@@ -154,157 +165,156 @@
               </thead>
               <tbody>
                 <tr>
-                <td>Jan 19</td><td>Dualism, Functionalism     </td>
-                <td>Jan 21</td><td>Symbol Grounding           </td>
+                  <td>Jan 19</td><td>Dualism, Functionalism</td>
+                  <td>Jan 21</td><td>Symbol Grounding</td>
                 </tr>
                 <tr>
-                <td>Jan 26</td><td>Bring inspiration          </td>
-                <td>Jan 28 </td><td>Defining intelligence      </td>
+                  <td>Jan 26</td><td>Bring inspiration</td>
+                  <td>Jan 28</td><td>Defining intelligence</td>
                 </tr>
                 <tr>
-                <td>Feb 2 </td><td>Building Worlds            </td>
-                <td>Feb 4</td><td>Linguistic Structure       </td>
-                </tr>
-                <tr  class="table-danger">
-                <td>Feb 9</td><td> Group Pitches              </td>
-                <td>Feb 11</td><td> Perspective & Red team     </td>
-                </tr>
-                <tr>
-                <td>Feb 16</td><td>Space and Time             </td>
-                <td>Feb 18</td><td>Continuous                 </td>
-                </tr>
-                <tr>
-                <td>Feb 23</td><td>Mapping & Planning         </td>
-                <td>Feb 25</td><td>Real valued + Sim2Real     </td>
-                </tr>
-                <tr>
-                <td>Mar 2</td><td>States & Tasks             </td>
-                <td>Mar 4</td><td class="table-danger">Mid-term presentations     </td>
-                </tr>
-                <tr class="table-info">
-                <td>Mar 9</td><td>Spring Break                 </td>
-                <td>Mar 11</td><td>Spring Break                 </td>
-                </tr>
-                <tr>
-                <td>Mar 16</td><td>Manipulation               </td>
-                <td>Mar 18</td><td>Imagination                </td>
-                </tr>
-                <tr>
-                <td>Mar 23</td><td>VLAs, WAMs?           </td>
-                <td>Mar 25</td><td>Concept Learning</td>
-                </tr>
-                <tr>
-                <td>Mar 30 </td><td>Theory of Mind              </td>
-                <td>Apr 1 </td><td>Pragmatics and Dialogue   </td>
-                </tr>
-                <tr class="table-info">
-                <td>Apr 6</td><td> Project Hours </td>
-                <td>Apr 8</td><td> Project Hours </td>
-                </tr>
-                <tr class="table-info">
-                <td>Apr 13</td><td> Project Hours  </td>
-                <td>Apr 15</td><td>Spring Carnival </td>
-                </tr>
-                <tr>
-                <td>Apr 20</td><td>Reactions to the news   </td>
-                <td>Apr 22</td><td>Reactions to the news     </td>
+                  <td>Feb 2</td><td>Building Worlds</td>
+                  <td>Feb 4</td><td>Linguistic Structure</td>
                 </tr>
                 <tr class="table-danger">
-                <td>Apr 27 </td><td> Project Presentations      </td>
-                <td>Apr 29 </td><td> Philosophy Presentations   </td>
+                  <td>Feb 9</td><td>Group Pitches</td>
+                  <td>Feb 11</td><td>Perspective &amp; Red team</td>
                 </tr>
-              </table>
+                <tr>
+                  <td>Feb 16</td><td>Space and Time</td>
+                  <td>Feb 18</td><td>Continuous</td>
+                </tr>
+                <tr>
+                  <td>Feb 23</td><td>Mapping &amp; Planning</td>
+                  <td>Feb 25</td><td>Real valued + Sim2Real</td>
+                </tr>
+                <tr>
+                  <td>Mar 2</td><td>States &amp; Tasks</td>
+                  <td class="table-danger">Mar 4</td><td class="table-danger">Mid-term presentations</td>
+                </tr>
+                <tr class="table-info">
+                  <td>Mar 9</td><td>Spring Break</td>
+                  <td>Mar 11</td><td>Spring Break</td>
+                </tr>
+                <tr>
+                  <td>Mar 16</td><td>Manipulation</td>
+                  <td>Mar 18</td><td>Imagination</td>
+                </tr>
+                <tr>
+                  <td>Mar 23</td><td>VLAs, WAMs?</td>
+                  <td>Mar 25</td><td>Concept Learning</td>
+                </tr>
+                <tr>
+                  <td>Mar 30</td><td>Theory of Mind</td>
+                  <td>Apr 1</td><td>Pragmatics and Dialogue</td>
+                </tr>
+                <tr class="table-info">
+                  <td>Apr 6</td><td>Project Hours</td>
+                  <td>Apr 8</td><td>Project Hours</td>
+                </tr>
+                <tr class="table-info">
+                  <td>Apr 13</td><td>Project Hours</td>
+                  <td>Apr 15</td><td>Spring Carnival</td>
+                </tr>
+                <tr>
+                  <td>Apr 20</td><td>Reactions to the news</td>
+                  <td>Apr 22</td><td>Reactions to the news</td>
+                </tr>
+                <tr class="table-danger">
+                  <td>Apr 27</td><td>Project Presentations</td>
+                  <td>Apr 29</td><td>Philosophy Presentations</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-            <br>
-            <h2>Course Structure and Grading</h2>
-                This course is available as both a seminar (6 credits) and project based (12 credits) course.
-                <table class="table table-condensed">
-                  <thead>
-                    <tr class="d-flex">
-                      <th class="col-md-3"></th>
-                      <th class="col-md-3">Assignment</th>
-                      <th class="col-md-3">Grades</th>
-                      <th class="col-md-3">Schedule</th>
-                    </tr>
-                  </thead>
-                  <tr class="d-flex">
-                    <td class="col-md-3"><b>Definitions</b> </td>
-                    <td class="col-md-3"> </td>  
-                    <td class="col-md-3">3*10 (indiv)</td>  
-                    <td class="col-md-3">Most weeks</td>
-                  </tr>
-                  <tr class="d-flex">
-                    <td class="col-md-3"><b>Start</b> </td>
-                    <td class="col-md-3">Pitches</td>  
-                    <td class="col-md-3">5 (group)</td>  
-                    <td class="col-md-3">9/18</td>
-                  </tr>
-                  <tr class="d-flex">
-                    <td class="col-md-3"><b>     </b> </td>
-                    <td class="col-md-3">Perspective + Red team</td>  
-                    <td class="col-md-3">5 (individual)</td>  
-                    <td class="col-md-3">    </td>
-                  </tr>
-                  <tr class="d-flex">
-                    <td class="col-md-3"><b>Mid-semester</b> </td>
-                    <td class="col-md-3">Presentation</td>  
-                    <td class="col-md-3">5 (group)</td>  
-                    <td class="col-md-3">10/9</td>
-                  </tr>
-                  <tr class="d-flex">
-                    <td class="col-md-3"><b>            </b> </td>
-                    <td class="col-md-3">Report</td>  
-                    <td class="col-md-3">10 (individual)</td>  
-                    <td class="col-md-3"></td>
-                  </tr>
-                  <tr class="d-flex">
-                    <td class="col-md-3"><b>            </b> </td>
-                    <td class="col-md-3">Feedback</td>  
-                    <td class="col-md-3">5 (individual)</td>  
-                    <td class="col-md-3"></td>
-                  </tr>
-                  <tr class="d-flex">
-                    <td class="col-md-3"><b>Project Hours</b> </td>
-                    <td class="col-md-3">Key Experiments</td>  
-                    <td class="col-md-3">5 (group)</td>  
-                    <td class="col-md-3">11/20</td>
-                  </tr>
-                  <tr class="d-flex">
-                    <td class="col-md-3"><b>End of Semester</b> </td>
-                    <td class="col-md-3">Presentation (Philosophy)</td>  
-                    <td class="col-md-3">5 (individual)</td>  
-                    <td class="col-md-3">12/4</td>
-                  </tr>
-                  <tr class="d-flex">
-                    <td class="col-md-3"><b>               </b> </td>
-                    <td class="col-md-3">Presentation (Project)</td>  
-                    <td class="col-md-3">10 (group)</td>  
-                    <td class="col-md-3">12/2</td>
-                  </tr>
-                  <tr class="d-flex">
-                    <td class="col-md-3"><b>               </b> </td>
-                    <td class="col-md-3">Report</td>  
-                    <td class="col-md-3">20 (group)</td>  
-                    <td class="col-md-3">12/5</td>
-                  </tr>
-                </table>
+        <section id="grading">
+          <h2>Course Structure and Grading</h2>
+          <p>This course is available as both a seminar (6 credits) and project-based (12 credits) course.</p>
+          <div class="table-responsive">
+            <table class="table table-sm">
+              <thead>
+                <tr>
+                  <th scope="col">Phase</th>
+                  <th scope="col">Assignment</th>
+                  <th scope="col">Grades</th>
+                  <th scope="col">Schedule</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Definitions</strong></td>
+                  <td>Weekly definitions</td>
+                  <td>3 &times; 10 (indiv)</td>
+                  <td>Most weeks</td>
+                </tr>
+                <tr>
+                  <td><strong>Start</strong></td>
+                  <td>Pitches</td>
+                  <td>5 (group)</td>
+                  <td>Feb 9</td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td>Perspective + Red team</td>
+                  <td>5 (indiv)</td>
+                  <td>Feb 11</td>
+                </tr>
+                <tr>
+                  <td><strong>Mid-semester</strong></td>
+                  <td>Presentation</td>
+                  <td>5 (group)</td>
+                  <td>Mar 4</td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td>Report</td>
+                  <td>10 (indiv)</td>
+                  <td>TBD</td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td>Feedback</td>
+                  <td>5 (indiv)</td>
+                  <td>TBD</td>
+                </tr>
+                <tr>
+                  <td><strong>Project Hours</strong></td>
+                  <td>Key Experiments</td>
+                  <td>5 (group)</td>
+                  <td>Apr 6&ndash;13</td>
+                </tr>
+                <tr>
+                  <td><strong>End of Semester</strong></td>
+                  <td>Presentation (Project)</td>
+                  <td>10 (group)</td>
+                  <td>Apr 27</td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td>Presentation (Philosophy)</td>
+                  <td>5 (indiv)</td>
+                  <td>Apr 29</td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td>Report</td>
+                  <td>20 (group)</td>
+                  <td>TBD</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
-                <b>Proposal:</b> Both seminar and project based students will write a proposal.
-                While project students will go on to work on implementation, the seminar students
-                should also go through the mental exercise of planning out what a system needs, 
-                what dependencies components have, where gradients might flow, etc.  They will then 
-                get to revise their understanding in their final report.
-                <br>
-                <br>
-                <b>Groups:</b> Both seminar and project based assignments will be done in groups.  
-                Groups will likely be capped at five people.
-                <br>
-                <br>
-                <b>Equal Participation:</b> All reports must include a breakdown of each teammate's contributions.
-                <br>
-                <br>
+          <p><strong>Proposal:</strong> Both seminar and project-based students will write a proposal. While project students will go on to work on implementation, seminar students should also go through the mental exercise of planning out what a system needs, what dependencies components have, where gradients might flow, etc. They will then get to revise their understanding in their final report.</p>
+          <p><strong>Groups:</strong> Both seminar and project-based assignments will be done in groups. Groups will likely be capped at five people.</p>
+          <p><strong>Equal Participation:</strong> All reports must include a breakdown of each teammate's contributions.</p>
 
-                <h6><b>Project Pitch (5pts)</b></h6>
+          <div class="row g-3 mt-1">
+            <div class="col-md-6">
+              <div class="rubric-card">
+                <h3>Project Pitch (5 pts)</h3>
                 <ul>
                   <li>Task, Environment, and Skills Definitions</li>
                   <li>Minimal language covered and stretch goals</li>
@@ -312,116 +322,90 @@
                   <li>What will your project enable in the future?</li>
                   <li>Paint me a picture of how/where/who will use this</li>
                 </ul>
-                <h6><b>Midsemester Presentation (5pts)</b></h6>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="rubric-card">
+                <h3>Midsemester Presentation (5 pts)</h3>
                 <ul>
                   <li>Interactive demo of basic skills</li>
                   <li>Example of successful composition</li>
                   <li>Demonstration and analysis of failures</li>
                   <li>Proposal of changes for final demo (including rescoping)</li>
                 </ul>
-                <h6><b>Final Presentation (10pts)</b></h6>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="rubric-card">
+                <h3>Final Presentation (10 pts)</h3>
                 <ul>
                   <li>Remind everyone of what you're doing with demo of compositional and interactive instructions</li>
                   <li>Updated technical hypothesis if you were to start over</li>
-                  <li>Evidence (e.g. from demonstration or analysis) for your new hypothesis </li>
+                  <li>Evidence (e.g., from demonstration or analysis) for your new hypothesis</li>
                 </ul>
-                <h6><b>Final Report (20pts)</b></h6>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="rubric-card">
+                <h3>Final Report (20 pts)</h3>
                 <ul>
-                  <li>12 Credit: Technical write-up and specification of system </li>
-                  <li>12 Credit: Technical write-up of model design </li>
+                  <li>12 Credit: Technical write-up and specification of system</li>
+                  <li>12 Credit: Technical write-up of model design</li>
                   <li>All: Updated design elements for the intermediate reports</li>
-                  <li>All: Literature Review of state of the field</li>
+                  <li>All: Literature review of state of the field</li>
                   <li>All: Discussion of key limitations to progress in this space</li>
                   <li>All: Teach me something or try and change my mind about something from class</li>
                 </ul>
-              </div> <!-- body -->
-         
-              <h2>Relevant Related Courses </h2>
-                <ul>
-                  While no other course addresses the role of language, but they do teach about relevant techniques and tools that will also come up in this course.
-                    <li> <b>MLD</b> <a href="https://cmudeeprl.github.io/403website_s22/">Deep RL</a>
-                      <br>Off policy RL is relevant, language is only discussed in CLIP</li>
-                    <li> <b>RI</b>  <a href="http://www.cs.cmu.edu/~jeanoh/16-785/">Film Making using AI and Robotics</a>
-                      <br>Closest! Multimodality, text-to-image/video, manipulation</li>
-                    <li> <b>RI</b>  <a href="https://16-884.github.io/">Deep Learning for Robotics</a>
-                      <br>Human preferences (not language)</li>
-                    <li> <b>RI</b>  <a href="http://hennyadmoni.com/teaching/#16-867-human-robot-interaction-graduate">Human-Robot Interaction</a>
-                      <br>Non-verbal communication and coordination</li>
-                    <li> <b>RI</b>  <a href="https://learning3d.github.io/">Learning for 3D Vision</a>
-                      <br>Some discussion of language to 3D objects</li>
-                    <li> <b>RI</b>  <a href="https://sites.google.com/view/16-831-cmu/home?authuser=0">Intro to Robot Learning</a>
-                      <br>RL and Sim2Real</li>
-                    <li> <b>LTI</b> <a href="https://cmu-mmml.github.io/">Multimodal Machine Learning</a>
-                      <br>General techniques and models for multimodality</li>
-                    <li> <b>LTI</b> <a href="https://cmu-multicomp-lab.github.io/adv-mmml-course/spring2022/">Advanced Multimodal Machine Learning</a>
-                      <br>Papers from this course are relevant to Adv MMML</li>
-                    <li> <b>LTI</b> <a href="https://cmu-multicomp-lab.github.io/asi-course/spring2023/">Artificial Social Intelligence</a>
-                      <br>"Robot" typically refers to avatars, lots of relevant material, but not articulated/embodied.</li>
+              </div>
+            </div>
+          </div>
+        </section>
 
-                </ul>
+        <section id="faq">
+          <h2>FAQ</h2>
+          <ol>
+            <li><strong>Can we use our own platforms?</strong> Yes! What robots do you have? Also check out the <a href="https://www.cs.cmu.edu/initiatives/ai-maker-space/">AI Maker Space</a>.</li>
+            <li><strong>What about custom sensors and hardware?</strong> Same answer :)</li>
+            <li><strong>What about other simulators?</strong> Same answer :)</li>
+            <li><strong>What about Web Agents?</strong> If multimodal and multi-turn.</li>
+            <li><strong>LTI Curriculum Categories?</strong> The 12-unit version can be counted for a Task and a Lab.</li>
+            <li><strong>Do I <em>need</em> simulator experience?</strong> No, but plan to spend some time getting the engineering set up.</li>
+            <li><strong>Can I attend discussion without registering?</strong> It's best to register (6 hrs) even if you've finished your classes, since I need to prioritize time, energy, and space on registered students. I'll try and update this once I have a room confirmed with the registrar and see how much space we have in the class.</li>
+          </ol>
+        </section>
 
+        <section id="related">
+          <h2>Relevant Related Courses</h2>
+          <p class="mb-2">While no other course addresses the same role of language, these courses teach relevant techniques and tools that will come up in this class:</p>
+          <ul class="related-list">
+            <li><span class="dept-tag">MLD</span><a href="https://cmudeeprl.github.io/403website_s22/">Deep RL</a> &mdash; Off-policy RL is relevant; language is only discussed in CLIP.</li>
+            <li><span class="dept-tag">RI</span><a href="http://www.cs.cmu.edu/~jeanoh/16-785/">Film Making using AI and Robotics</a> &mdash; Closest! Multimodality, text-to-image/video, manipulation.</li>
+            <li><span class="dept-tag">RI</span><a href="https://16-884.github.io/">Deep Learning for Robotics</a> &mdash; Human preferences (not language).</li>
+            <li><span class="dept-tag">RI</span><a href="http://hennyadmoni.com/teaching/#16-867-human-robot-interaction-graduate">Human-Robot Interaction</a> &mdash; Non-verbal communication and coordination.</li>
+            <li><span class="dept-tag">RI</span><a href="https://learning3d.github.io/">Learning for 3D Vision</a> &mdash; Some discussion of language to 3D objects.</li>
+            <li><span class="dept-tag">RI</span><a href="https://sites.google.com/view/16-831-cmu/home?authuser=0">Intro to Robot Learning</a> &mdash; RL and Sim2Real.</li>
+            <li><span class="dept-tag">LTI</span><a href="https://cmu-mmml.github.io/">Multimodal Machine Learning</a> &mdash; General techniques and models for multimodality.</li>
+            <li><span class="dept-tag">LTI</span><a href="https://cmu-multicomp-lab.github.io/adv-mmml-course/spring2022/">Advanced Multimodal Machine Learning</a> &mdash; Papers from this course are relevant to Adv MMML.</li>
+            <li><span class="dept-tag">LTI</span><a href="https://cmu-multicomp-lab.github.io/asi-course/spring2023/">Artificial Social Intelligence</a> &mdash; "Robot" typically refers to avatars; lots of relevant material, though not articulated/embodied.</li>
+          </ul>
+        </section>
 
-                <h2>Course Policies</h2>
-                <h5>Late Assignments</h5>
-                <ul>
-                  <li>All teams have 5 late days, these are only applicable to reports (not demos).</li>
-                </ul>
-                <br>
-              <h5>COVID Details:</h5>
-              <p>In the event a student tests positive for COVID-19, they will be invited to attend discussion virtually and will be expected to participate as usual. This includes participation points for raising their hands with questions/answers and submission of lab-notebooks. Note, that students who attend class while exhibiting symptoms will be told to leave and join virtually for the protection of all others present.</p>
+        <section id="policies">
+          <h2>Course Policies</h2>
+          <h3>Late Assignments</h3>
+          <p>All teams have 5 late days. These are only applicable to reports (not demos).</p>
 
-                <h5>Accommodations for Students with Disabilities:</h5>
-                <p>If you have a disability and have an accommodations letter from the Disability Resources office, we encourage you to discuss your accommodations and needs with the instructors as early in the semester as possible. We will work with you to ensure that accommodations are provided as appropriate. If you suspect that you may have a disability and would benefit from accommodations but are not yet registered with the Office of Disability Resources, we encourage you to contact them at access@andrew.cmu.edu. </p>
+          <h3>Accommodations for Students with Disabilities</h3>
+          <p>If you have a disability and have an accommodations letter from the Disability Resources office, we encourage you to discuss your accommodations and needs with the instructors as early in the semester as possible. We will work with you to ensure that accommodations are provided as appropriate. If you suspect that you may have a disability and would benefit from accommodations but are not yet registered with the Office of Disability Resources, we encourage you to contact them at <a href="mailto:access@andrew.cmu.edu">access@andrew.cmu.edu</a>.</p>
+        </section>
 
-                <h2>FAQ</h2>
-                <ol>
-                  <li><b>Can we use our own platforms?</b> Yes! What robots do you have? Also checkout <a href="https://www.cs.cmu.edu/initiatives/ai-maker-space/">AI Maker Space</a></li>
-                  <li><b>What about custom sensors and hardware?</b> Same answer :)</li>
-                  <li><b>What about other simulators?</b> Same answer :)</li>
-                  <li><b>What about Web Agents?</b> If multimodal and multi-turn</li>
-                  <li><b>LTI Curriculum Categories?</b> 12 Hour version can be counted for a Task and a Lab</li>
-                  <li><b>Do I /need/ simulator experience?</b> No, but plan to spend some time getting the engineering setup</li>
-                  <li><b>Can I attend discussion without registering?</b> It's best to register (6hrs) even if you've finished your classes, since I need to prioritize time, energy, and space on registered students.  I'll try and update this once I have a room confirmed with the registrar and see how much space we have in the class.</li>
-                </ol>
-
-                <h2>Some papers</h2>
-              <iframe src="papers.html" title="Some papers" width=100% height=800></iframe>
-
-
-     </main>
-    <script>
-        // All Gemini generated 
-        // JavaScript to handle the button click and message display
-        document.addEventListener('DOMContentLoaded', function() {
-            const overlay = document.getElementById('doNotPushOverlay');
-            const tempMessage = document.getElementById('tempMessage');
-
-            // Add a click event listener to the overlay
-            overlay.addEventListener('click', function() {
-                // 1. Start fading out the main overlay
-                overlay.style.opacity = '0';
-
-                // 2. Wait for the main overlay to mostly fade out (e.g., 250ms into its 500ms transition)
-                setTimeout(function() {
-                    // Make the message visible and fade it in
-                    tempMessage.style.visibility = 'visible';
-                    tempMessage.style.opacity = '1';
-                    overlay.style.display = 'none'; // Hide the original overlay after it's mostly gone
-                }, 250); // This delay is half of the overlay's fade-out duration
-
-                // 3. Keep the temporary message visible for a short period (e.g., 2 seconds), then fade it out
-                setTimeout(function() {
-                    tempMessage.style.opacity = '0';
-                }, 250 + 2000); // 250ms (for overlay fade) + 2000ms (message display duration)
-
-                // 4. Finally, hide the temporary message element after its fade-out transition
-                setTimeout(function() {
-                    tempMessage.style.visibility = 'hidden';
-                }, 250 + 2000 + 500); // Add message fade-out duration (500ms)
-            });
-        });
-    </script>
-
-  </body>
+        <section id="papers">
+          <div class="d-flex align-items-baseline justify-content-between gap-2">
+            <h2>Some Papers</h2>
+            <a href="papers.html" class="small">Open full page &rarr;</a>
+          </div>
+          <iframe src="papers.html" title="11-851 Reading List" class="papers-frame"></iframe>
+        </section>
+      </main>
+    </body>
 </html>
-

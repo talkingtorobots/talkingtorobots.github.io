@@ -3,9 +3,8 @@
 <html lang="en">
 
     <head>
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-        <meta name=viewport content="width=device-width, initial-scale=1">
-        
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
 
         <!-- Global site tag (gtag.js) - Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-GZ7BV93KNM"></script>
@@ -20,60 +19,166 @@
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="author" content="Yonatan Bisk">
         <link rel="canonical" href="https://talkingtorobots.com/11-851/papers.html">
-        <title>T2R Papers</title>
-        <meta name="title" content="T2R Papers">
-        <meta name="description" content="Research papers from CLAW Lab at CMU -- RoboNLP, NLProc, Grounded Language, Unsupervised Methods, and more">
+        <title>11-851 Reading List — Talking to Robots</title>
+        <meta name="title" content="11-851 Reading List">
+        <meta name="description" content="Curated reading list for CMU 11-851 Talking to Robots — language grounding, robotics, simulation, planning, manipulation, and embodied AI">
 
         <!-- Open Graph -->
         <meta property="og:type" content="website">
         <meta property="og:url" content="https://talkingtorobots.com/11-851/papers.html">
-        <meta property="og:title" content="T2R Papers">
-        <meta property="og:image" content="https://yonatanbisk.com/images/CLAW-stacked-full.png">
-        <meta property="og:description" content="Research papers from CLAW Lab at CMU -- RoboNLP, NLProc, Grounded Language, Unsupervised Methods, and more">
+        <meta property="og:title" content="11-851 Reading List">
+        <meta property="og:image" content="https://talkingtorobots.com/CLAW/images/WSs/WS5_small.webp">
+        <meta property="og:description" content="Curated reading list for CMU 11-851 Talking to Robots">
 
         <!-- Twitter -->
         <meta property="twitter:card" content="summary_large_image">
         <meta property="twitter:url" content="https://talkingtorobots.com/11-851/papers.html">
-        <meta property="twitter:title" content="T2R Papers">
-        <meta property="twitter:image" content="https://yonatanbisk.com/images/CLAW-stacked-full.png">
-        <meta property="twitter:description" content="Research papers from Talking to Robots">
+        <meta property="twitter:title" content="11-851 Reading List">
+        <meta property="twitter:image" content="https://talkingtorobots.com/CLAW/images/WSs/WS5_small.webp">
+        <meta property="twitter:description" content="Curated reading list for CMU 11-851 Talking to Robots">
 
         <link rel="stylesheet" href="main.css">
         <link rel="icon" type="image/png" href="https://talkingtorobots.com/images/cmu-icon.png">
     </head>
-    <body>
+    <body class="papers-body">
+      <main>
+        <div class="papers-header">
+          <div>
+            <h1 class="papers-title">Reading List</h1>
+            <p class="papers-subtitle">Just a big 'ol list. Suggestions welcome.</p>
+          </div>
+          <span id="papers-count" class="papers-count" aria-live="polite"></span>
+        </div>
 
-    <div class="wrapper" >
-      <div class="content">
-      <center>Just a big 'ol list.  Suggestions welcome<br><br>
+        <div class="papers-controls">
+          <div class="papers-search-row">
+            <label for="papers-search" class="visually-hidden">Search papers</label>
+            <input type="search" id="papers-search" class="form-control form-control-sm"
+                   placeholder="Search titles, venues, years, or topics..."
+                   oninput="applyPaperFilters()">
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="resetPaperFilters()">
+              ✕ Reset
+            </button>
+          </div>
+          <div class="papers-pills" id="papers-pills" role="group" aria-label="Filter papers by topic">
+            <button type="button" class="topic-pill is-active" data-topic="" aria-pressed="true"
+                    onclick="selectTopic(this)">All</button>
+            {% endraw %}
+            {% for cat in categories %}
+            <button type="button" class="topic-pill" data-topic="{{ cat|e }}" aria-pressed="false"
+                    onclick="selectTopic(this)">{{ cat }}</button>
+            {% endfor %}
+            {% raw %}
+          </div>
+        </div>
 
-      <h3>Papers</h3>
-        <table class="table table-striped table-condensed">
-              <thead>
-                <tr> 
-                  <th scope="col">Title</th>
-                  <th scope="col">Venue</th>
-                  <th scope="col">Year</th>
-                  <th scope="col">Note</th>
-                </tr>
-              </thead>
-              <tbody>
-        {% endraw %}
-        {% for entry in papers %}
-                <tr>
-                  <td><a href="{{ entry['URL'] }}">{{ entry['TITLE'] }}</a></td>
-                  <td>{{ entry['VENUE'] }}</td>
-                  <td>{{ entry['YEAR'] }}</td>
-                  <td>{{ entry['NOTE'] }}</td>
-                </tr>
-        {% endfor %}
-        {% raw %}
+        <div class="table-responsive">
+          <table class="table table-hover table-sm papers-table">
+            <thead>
+              <tr>
+                <th scope="col">Title</th>
+                <th scope="col">Venue</th>
+                <th scope="col">Year</th>
+                <th scope="col">Topic</th>
+              </tr>
+            </thead>
+            <tbody id="papers-tbody">
+            {% endraw %}
+            {% for entry in papers %}
+              {% set note = (entry.get('NOTE') or '')|string|trim %}
+              <tr data-topic="{{ note|e }}">
+                <td><a href="{{ entry['URL'] }}" target="_blank" rel="noopener">{{ entry['TITLE'] }}</a></td>
+                <td class="text-nowrap">{{ (entry.get('VENUE') or '')|string|trim }}</td>
+                <td class="text-nowrap">{{ (entry.get('YEAR') or '')|string|trim }}</td>
+                <td>{% if note %}<span class="topic-tag">{{ note }}</span>{% endif %}</td>
+              </tr>
+            {% endfor %}
+            {% raw %}
+            </tbody>
+          </table>
+        </div>
 
-              </tbody>
-        </table>
-      </center>
-      </div>
-    </div>
-  </body>
+        <div id="papers-empty" class="papers-empty" hidden>
+          <p class="mb-2">No papers match the current filters.</p>
+          <button type="button" class="btn btn-sm btn-outline-secondary" onclick="resetPaperFilters()">
+            ✕ Reset filters
+          </button>
+        </div>
+      </main>
+
+      <script>
+        var activeTopic = "";
+
+        function selectTopic(btn) {
+          var clicked = btn.getAttribute("data-topic") || "";
+          activeTopic = (clicked !== "" && clicked === activeTopic) ? "" : clicked;
+          document.querySelectorAll("#papers-pills .topic-pill").forEach(function(pill) {
+            var isMatch = (pill.getAttribute("data-topic") || "") === activeTopic;
+            pill.classList.toggle("is-active", isMatch);
+            pill.setAttribute("aria-pressed", isMatch ? "true" : "false");
+          });
+          applyPaperFilters();
+        }
+
+        function applyPaperFilters() {
+          var input = document.getElementById("papers-search");
+          var query = input ? input.value.trim().toUpperCase() : "";
+          var rows = document.querySelectorAll("#papers-tbody tr");
+          var shown = 0;
+
+          rows.forEach(function(row) {
+            var topic = row.getAttribute("data-topic") || "";
+            var visible = true;
+
+            if (activeTopic && topic !== activeTopic) {
+              visible = false;
+            }
+            if (visible && query.length > 0) {
+              var text = (row.textContent || row.innerText || "").toUpperCase();
+              if (text.indexOf(query) === -1) {
+                visible = false;
+              }
+            }
+
+            if (visible) {
+              row.removeAttribute("hidden");
+              shown++;
+            } else {
+              row.hidden = true;
+            }
+          });
+
+          var countEl = document.getElementById("papers-count");
+          if (countEl) {
+            countEl.textContent = shown === rows.length
+              ? rows.length + " papers"
+              : "Showing " + shown + " of " + rows.length + " papers";
+          }
+
+          var emptyEl = document.getElementById("papers-empty");
+          if (emptyEl) {
+            if (shown === 0) {
+              emptyEl.removeAttribute("hidden");
+            } else {
+              emptyEl.hidden = true;
+            }
+          }
+        }
+
+        function resetPaperFilters() {
+          activeTopic = "";
+          var input = document.getElementById("papers-search");
+          if (input) input.value = "";
+          document.querySelectorAll("#papers-pills .topic-pill").forEach(function(pill) {
+            var isAll = (pill.getAttribute("data-topic") || "") === "";
+            pill.classList.toggle("is-active", isAll);
+            pill.setAttribute("aria-pressed", isAll ? "true" : "false");
+          });
+          applyPaperFilters();
+        }
+
+        document.addEventListener("DOMContentLoaded", applyPaperFilters);
+      </script>
+    </body>
 </html>
 {% endraw %}

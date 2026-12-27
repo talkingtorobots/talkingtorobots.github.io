@@ -3,9 +3,8 @@
 <html lang="en">
 
     <head>
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-        <meta name=viewport content="width=device-width, initial-scale=1">
-        
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
 
         <!-- Global site tag (gtag.js) - Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-GZ7BV93KNM"></script>
@@ -20,1060 +19,1816 @@
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="author" content="Yonatan Bisk">
         <link rel="canonical" href="https://talkingtorobots.com/11-851/papers.html">
-        <title>T2R Papers</title>
-        <meta name="title" content="T2R Papers">
-        <meta name="description" content="Research papers from CLAW Lab at CMU -- RoboNLP, NLProc, Grounded Language, Unsupervised Methods, and more">
+        <title>11-851 Reading List — Talking to Robots</title>
+        <meta name="title" content="11-851 Reading List">
+        <meta name="description" content="Curated reading list for CMU 11-851 Talking to Robots — language grounding, robotics, simulation, planning, manipulation, and embodied AI">
 
         <!-- Open Graph -->
         <meta property="og:type" content="website">
         <meta property="og:url" content="https://talkingtorobots.com/11-851/papers.html">
-        <meta property="og:title" content="T2R Papers">
-        <meta property="og:image" content="https://yonatanbisk.com/images/CLAW-stacked-full.png">
-        <meta property="og:description" content="Research papers from CLAW Lab at CMU -- RoboNLP, NLProc, Grounded Language, Unsupervised Methods, and more">
+        <meta property="og:title" content="11-851 Reading List">
+        <meta property="og:image" content="https://talkingtorobots.com/CLAW/images/WSs/WS5_small.webp">
+        <meta property="og:description" content="Curated reading list for CMU 11-851 Talking to Robots">
 
         <!-- Twitter -->
         <meta property="twitter:card" content="summary_large_image">
         <meta property="twitter:url" content="https://talkingtorobots.com/11-851/papers.html">
-        <meta property="twitter:title" content="T2R Papers">
-        <meta property="twitter:image" content="https://yonatanbisk.com/images/CLAW-stacked-full.png">
-        <meta property="twitter:description" content="Research papers from Talking to Robots">
+        <meta property="twitter:title" content="11-851 Reading List">
+        <meta property="twitter:image" content="https://talkingtorobots.com/CLAW/images/WSs/WS5_small.webp">
+        <meta property="twitter:description" content="Curated reading list for CMU 11-851 Talking to Robots">
 
         <link rel="stylesheet" href="main.css">
         <link rel="icon" type="image/png" href="https://talkingtorobots.com/images/cmu-icon.png">
     </head>
-    <body>
+    <body class="papers-body">
+      <main>
+        <div class="papers-header">
+          <div>
+            <h1 class="papers-title">Reading List</h1>
+            <p class="papers-subtitle">Just a big 'ol list. Suggestions welcome.</p>
+          </div>
+          <span id="papers-count" class="papers-count" aria-live="polite"></span>
+        </div>
 
-    <div class="wrapper" >
-      <div class="content">
-      <center>Just a big 'ol list.  Suggestions welcome<br><br>
+        <div class="papers-controls">
+          <div class="papers-search-row">
+            <label for="papers-search" class="visually-hidden">Search papers</label>
+            <input type="search" id="papers-search" class="form-control form-control-sm"
+                   placeholder="Search titles, venues, years, or topics..."
+                   oninput="applyPaperFilters()">
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="resetPaperFilters()">
+              ✕ Reset
+            </button>
+          </div>
+          <div class="papers-pills" id="papers-pills" role="group" aria-label="Filter papers by topic">
+            <button type="button" class="topic-pill is-active" data-topic="" aria-pressed="true"
+                    onclick="selectTopic(this)">All</button>
+            
+            
+            <button type="button" class="topic-pill" data-topic="Benchmarks" aria-pressed="false"
+                    onclick="selectTopic(this)">Benchmarks</button>
+            
+            <button type="button" class="topic-pill" data-topic="Concept Learning" aria-pressed="false"
+                    onclick="selectTopic(this)">Concept Learning</button>
+            
+            <button type="button" class="topic-pill" data-topic="Continuous" aria-pressed="false"
+                    onclick="selectTopic(this)">Continuous</button>
+            
+            <button type="button" class="topic-pill" data-topic="Dialogue &amp; QA" aria-pressed="false"
+                    onclick="selectTopic(this)">Dialogue & QA</button>
+            
+            <button type="button" class="topic-pill" data-topic="Discrete" aria-pressed="false"
+                    onclick="selectTopic(this)">Discrete</button>
+            
+            <button type="button" class="topic-pill" data-topic="Feedback" aria-pressed="false"
+                    onclick="selectTopic(this)">Feedback</button>
+            
+            <button type="button" class="topic-pill" data-topic="Imagination" aria-pressed="false"
+                    onclick="selectTopic(this)">Imagination</button>
+            
+            <button type="button" class="topic-pill" data-topic="LM Planners" aria-pressed="false"
+                    onclick="selectTopic(this)">LM Planners</button>
+            
+            <button type="button" class="topic-pill" data-topic="Language to Motion" aria-pressed="false"
+                    onclick="selectTopic(this)">Language to Motion</button>
+            
+            <button type="button" class="topic-pill" data-topic="Large _____ Models" aria-pressed="false"
+                    onclick="selectTopic(this)">Large _____ Models</button>
+            
+            <button type="button" class="topic-pill" data-topic="Manipulation" aria-pressed="false"
+                    onclick="selectTopic(this)">Manipulation</button>
+            
+            <button type="button" class="topic-pill" data-topic="Manipulators &amp; Representing Space" aria-pressed="false"
+                    onclick="selectTopic(this)">Manipulators & Representing Space</button>
+            
+            <button type="button" class="topic-pill" data-topic="Mapping" aria-pressed="false"
+                    onclick="selectTopic(this)">Mapping</button>
+            
+            <button type="button" class="topic-pill" data-topic="Mobile Manipulation" aria-pressed="false"
+                    onclick="selectTopic(this)">Mobile Manipulation</button>
+            
+            <button type="button" class="topic-pill" data-topic="Navigation" aria-pressed="false"
+                    onclick="selectTopic(this)">Navigation</button>
+            
+            <button type="button" class="topic-pill" data-topic="Origins" aria-pressed="false"
+                    onclick="selectTopic(this)">Origins</button>
+            
+            <button type="button" class="topic-pill" data-topic="Philosophy" aria-pressed="false"
+                    onclick="selectTopic(this)">Philosophy</button>
+            
+            <button type="button" class="topic-pill" data-topic="Planning" aria-pressed="false"
+                    onclick="selectTopic(this)">Planning</button>
+            
+            <button type="button" class="topic-pill" data-topic="Pragmatics" aria-pressed="false"
+                    onclick="selectTopic(this)">Pragmatics</button>
+            
+            <button type="button" class="topic-pill" data-topic="Real values" aria-pressed="false"
+                    onclick="selectTopic(this)">Real values</button>
+            
+            <button type="button" class="topic-pill" data-topic="Replanning" aria-pressed="false"
+                    onclick="selectTopic(this)">Replanning</button>
+            
+            <button type="button" class="topic-pill" data-topic="Sim2Real" aria-pressed="false"
+                    onclick="selectTopic(this)">Sim2Real</button>
+            
+            <button type="button" class="topic-pill" data-topic="Simulation" aria-pressed="false"
+                    onclick="selectTopic(this)">Simulation</button>
+            
+            <button type="button" class="topic-pill" data-topic="State Tracking and Task Planning" aria-pressed="false"
+                    onclick="selectTopic(this)">State Tracking and Task Planning</button>
+            
+            <button type="button" class="topic-pill" data-topic="VLA" aria-pressed="false"
+                    onclick="selectTopic(this)">VLA</button>
+            
+            <button type="button" class="topic-pill" data-topic="World / Action Models" aria-pressed="false"
+                    onclick="selectTopic(this)">World / Action Models</button>
+            
+            
+          </div>
+        </div>
 
-      <h3>Papers</h3>
-        <table class="table table-striped table-condensed">
-              <thead>
-                <tr> 
-                  <th scope="col">Title</th>
-                  <th scope="col">Venue</th>
-                  <th scope="col">Year</th>
-                  <th scope="col">Note</th>
-                </tr>
-              </thead>
-              <tbody>
-        
-        
-                <tr>
-                  <td><a href="https://home.csulb.edu/~cwallis/382/readings/482/searle.minds.brains.programs.bbs.1980.pdf">Minds, brains, and programs</a></td>
-                  <td></td>
-                  <td>1980</td>
-                  <td>Philosophy</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://www.sciencedirect.com/science/article/pii/0167278990900876">The symbol grounding problem</a></td>
-                  <td></td>
-                  <td>1990</td>
-                  <td>Philosophy</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://www.taylorfrancis.com/books/mono/10.4324/9780203781036/scripts-plans-goals-understanding-roger-schank-robert-abelson">Scripts, Plans, Goals, and Understanding</a></td>
-                  <td></td>
-                  <td>1977</td>
-                  <td>Origins</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://aclanthology.org/2020.acl-main.463/">Climbing towards NLU: On Meaning, Form, and Understanding in the Age of Data</a></td>
-                  <td></td>
-                  <td>2020</td>
-                  <td>Philosophy</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2004.10151">Experience Grounds Language</a></td>
-                  <td></td>
-                  <td>2020</td>
-                  <td>Philosophy</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://www.annualreviews.org/doi/abs/10.1146/annurev-control-101119-071628">Robots That Use Language</a></td>
-                  <td></td>
-                  <td>2020</td>
-                  <td>Philosophy</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://www.sciencedirect.com/science/article/pii/S0885230821000620">Spoken language interaction with robots: Recommendations for future research</a></td>
-                  <td></td>
-                  <td>2022</td>
-                  <td>Philosophy</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://dspace.mit.edu/handle/1721.1/7095">SHRDLU</a></td>
-                  <td>MIT Report</td>
-                  <td>1971</td>
-                  <td>Origins</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://dl.acm.org/doi/10.5555/1597348.1597423">Walk the talk: connecting language, knowledge, and action in route instructions</a></td>
-                  <td>AAAI</td>
-                  <td>2006</td>
-                  <td>Origins</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://direct.mit.edu/tacl/article/doi/10.1162/tacl_a_00209/43198/Weakly-Supervised-Learning-of-Semantic-Parsers-for">Weakly Supervised Learning of Semantic Parsers for Mapping Instructions to Actions</a></td>
-                  <td>TACL</td>
-                  <td>2013</td>
-                  <td>Origins</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://sites.google.com/view/rlbench">RLBench</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Simulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://ai2thor.allenai.org/">AI2Thor</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Simulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://ai2thor.allenai.org/manipulathor/">ManipulaThor</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Simulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://pybullet.org/wordpress/">PyBullet</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Simulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://developer.nvidia.com/isaac-gym">ISAAC Gym</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Simulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://www.nvidia.com/en-us/omniverse/">Omniverse</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Simulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://robocasa.ai/">RoboCasa</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Simulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://www.microsoft.com/en-us/research/project/textworld/">TextWorld</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Simulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="http://virtual-home.org/">VirtualHome</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Simulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://procthor.allenai.org/">ProcThor</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Simulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://ai2thor.allenai.org/robothor/">RoboThor</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Simulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://www.microsoft.com/en-us/ai/autonomous-systems-project-airsim">AirSim</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Simulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://svl.stanford.edu/igibson/">iGibson</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Simulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2106.14405">Habitat</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Simulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://www.threedworld.org/">ThreeDWorld</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Simulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://openreview.net/forum?id=_8DoIe8G3t">Behavior-1K</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Simulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://ojs.aaai.org/index.php/AAAI/article/view/7974">Learning to Interpret Natural Language Navigation Instructions from Observations</a></td>
-                  <td>AAAI</td>
-                  <td>2011</td>
-                  <td>Discrete</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/1711.07280">Vision-and-Language Navigation: Interpreting visually-grounded navigation instructions in real environments</a></td>
-                  <td>CVPR</td>
-                  <td>2018</td>
-                  <td>Discrete</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2010.07954">Room-Across-Room: Multilingual Vision-and-Language Navigation with Dense Spatiotemporal Grounding</a></td>
-                  <td>EMNLP</td>
-                  <td>2020</td>
-                  <td>Discrete</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://aclanthology.org/P10-1083/">Learning to Follow Navigational Directions</a></td>
-                  <td>ACL</td>
-                  <td>2010</td>
-                  <td>Continuous</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://jacobkrantz.github.io/vlnce/">Vision and Language Navigation in Continuous Environments</a></td>
-                  <td>ECCV</td>
-                  <td>2020</td>
-                  <td>Continuous</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/1811.04179">Mapping Navigation Instructions to Continuous Control Actions with Position-Visitation Prediction</a></td>
-                  <td>CoRL</td>
-                  <td>2018</td>
-                  <td>Continuous</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://mahis.life/clip-fields/">CLIP-Fields: Weakly Supervised Semantic Fields for Robotic Memory</a></td>
-                  <td>RSS</td>
-                  <td></td>
-                  <td>Continuous</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://dspace.mit.edu/handle/1721.1/87051">Learning Semantic Maps from Natural Language Descriptions</a></td>
-                  <td>RSS</td>
-                  <td>2013</td>
-                  <td>Mapping</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://openreview.net/forum?id=r1GAsjC5Fm">Self-Monitoring Navigation Agent via Auxiliary Progress Estimation</a></td>
-                  <td>ICLR</td>
-                  <td>2019</td>
-                  <td>Replanning</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/1903.02547">Tactical Rewind: Self-Correction via Backtracking in Vision-and-Language Navigation</a></td>
-                  <td>CVPR</td>
-                  <td>2019</td>
-                  <td>Replanning</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://wijmans.xyz/publication/eom/">Emergence of Maps in the Memories of Blind Navigation Agents</a></td>
-                  <td>ICLR</td>
-                  <td>2023</td>
-                  <td>Mapping</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://jacobkrantz.github.io/ivln">Iterative Vision-and-Language Navigation</a></td>
-                  <td>CVPR</td>
-                  <td>2023</td>
-                  <td>Replanning</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2011.03807">Sim-to-Real Transfer for Vision-and-Language Navigation</a></td>
-                  <td>CoRL</td>
-                  <td>2020</td>
-                  <td>Sim2Real</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2104.10674">Hierarchical Cross-Modal Agent for Robotics Vision-and-Language Navigation</a></td>
-                  <td>ICRA</td>
-                  <td>2021</td>
-                  <td>Sim2Real</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/1910.09664">Learning to Map Natural Language Instructions to Physical Quadcopter Control using Simulated Flight</a></td>
-                  <td>CoRL</td>
-                  <td>2019</td>
-                  <td>Continuous</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://aclanthology.org/N16-1089/">Natural Language Communication with Robots</a></td>
-                  <td>NAACL</td>
-                  <td>2016</td>
-                  <td>Real values</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://askforalfred.com/">ALFRED: A Benchmark for Interpreting Grounded Instructions for Everyday Tasks</a></td>
-                  <td>CVPR</td>
-                  <td>2020</td>
-                  <td>State Tracking and Task Planning</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2107.05612">A Persistent Spatial Semantic Representation for High-level Natural Language Instruction Execution</a></td>
-                  <td>CoRL</td>
-                  <td>2021</td>
-                  <td>State Tracking and Task Planning</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://soyeonm.github.io/FILM_webpage/">FILM: Following Instructions in Language with Modular Methods</a></td>
-                  <td>ICLR</td>
-                  <td>2022</td>
-                  <td>State Tracking and Task Planning</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://wenlong.page/language-planner/">Language Models as Zero-Shot Planners: Extracting Actionable Knowledge for Embodied Agents</a></td>
-                  <td></td>
-                  <td>2022</td>
-                  <td>LM Planners</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://progprompt.github.io/">ProgPrompt: Generating Situated Robot Task Plans using Large Language Models</a></td>
-                  <td></td>
-                  <td>2023</td>
-                  <td>LM Planners</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2211.03267">Prompter: Utilizing Large Language Model Prompting for a Data Efficient Embodied Instruction Following</a></td>
-                  <td></td>
-                  <td>2023</td>
-                  <td>LM Planners</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://code-as-policies.github.io/">Code as Policies: Language Model Programs for Embodied Control</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>LM Planners</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://say-can.github.io/">Do As I Can, Not As I Say: Grounding Language in Robotic Affordances</a></td>
-                  <td></td>
-                  <td>2022</td>
-                  <td>LM Planners</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://vlmaps.github.io/">Visual Language Maps for Robot Navigation</a></td>
-                  <td></td>
-                  <td>2023</td>
-                  <td>Large _____  Models</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="http://hulc2.cs.uni-freiburg.de/">Grounding Language with Visual Affordances over Unstructured Data</a></td>
-                  <td></td>
-                  <td>2023</td>
-                  <td>Large _____  Models</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://cliport.github.io/">CLIPort: What and Where Pathways for Robotic Manipulation</a></td>
-                  <td></td>
-                  <td>2021</td>
-                  <td>Large _____  Models</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://peract.github.io/">Perceiver-Actor: A Multi-Task Transformer for Robotic Manipulation</a></td>
-                  <td></td>
-                  <td>2022</td>
-                  <td>Large _____  Models</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://transporternets.github.io/">Transporter Networks: Rearranging the Visual World for Robotic Manipulation</a></td>
-                  <td></td>
-                  <td>2020</td>
-                  <td>Manipulators & Representing Space</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="http://vimalabs.github.io/">VIMA: General Robot Manipulation with Multimodal Prompts</a></td>
-                  <td>NeurIPS FMDM Workshop</td>
-                  <td>2022</td>
-                  <td>Manipulators & Representing Space</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://language-play.github.io/">Language Conditioned Imitation Learning over Unstructured Data</a></td>
-                  <td></td>
-                  <td>2021</td>
-                  <td>Manipulators & Representing Space</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://sites.google.com/ucsc.edu/vlmbench/home">VLMbench: A Compositional Benchmark for Vision-and-Language Manipulation</a></td>
-                  <td>NeurIPS Datasets and Benchmarks</td>
-                  <td>2022</td>
-                  <td>Manipulators & Representing Space</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/1907.02022">Chasing Ghosts: Instruction Following as Bayesian State Tracking</a></td>
-                  <td>NeurIPS</td>
-                  <td>2019</td>
-                  <td>Imagination</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/1903.08309">Prospection: Interpretable Plans From Language By Predicting the Future</a></td>
-                  <td>ICRA</td>
-                  <td>2019</td>
-                  <td>Imagination</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://universal-policy.github.io/unipi/">Learning Universal Policies via Text-Guided Video Generation</a></td>
-                  <td></td>
-                  <td>2023</td>
-                  <td>Imagination</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2301.06015">Diffusion-based Generation, Optimization, and Planning in 3D Scenes</a></td>
-                  <td></td>
-                  <td>2023</td>
-                  <td>Imagination</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2301.04104">Mastering Diverse Domains through World Models</a></td>
-                  <td></td>
-                  <td>2023</td>
-                  <td>Imagination</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://www.robot-learning.uk/dall-e-bot">DALL-E-Bot: Introducing Web-Scale Diffusion Models to Robotics</a></td>
-                  <td></td>
-                  <td>2023</td>
-                  <td>Imagination</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://diffusion-rosie.github.io/">Scaling Robot Learning with Semantically Imagined Experience</a></td>
-                  <td></td>
-                  <td>2023</td>
-                  <td>Imagination</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2002.04833">Reward-rational (implicit) choice: A unifying formalism for reward learning</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Pragmatics</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://www.ri.cmu.edu/pub_files/2013/3/legiilitypredictabilityIEEE.pdf">Legibility and Predictability of Robot Motion</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Pragmatics</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/1606.02447">Learning Language Games through Interaction</a></td>
-                  <td>ACL</td>
-                  <td>2016</td>
-                  <td>Concept Learning</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/1704.06956">Naturalizing a Programming Language via Interactive Learning</a></td>
-                  <td>ACL</td>
-                  <td>2017</td>
-                  <td>Concept Learning</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2011.07384">Few-shot Object Grounding and Mapping for Natural Language Robot Instruction Following</a></td>
-                  <td>CoRL</td>
-                  <td>2020</td>
-                  <td>Concept Learning</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://iral.cs.umbc.edu/Pubs/MatuszekAAAI2014LangPlusGesture.pdf">Learning from Unscripted Deictic Gesture and Language for Human-Robot Interactions</a></td>
-                  <td>AAAI</td>
-                  <td>2014</td>
-                  <td>Concept Learning</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://www.ijcai.org/Proceedings/16/Papers/491.pdf">Learning Multi-Modal Grounded Linguistic Semantics by Playing “I Spy”</a></td>
-                  <td>IJCAI</td>
-                  <td>2016</td>
-                  <td></td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2204.05186">Correcting Robot Plans with Natural Language Feedback</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Feedback</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2210.12511">DOROTHIE: Spoken Dialogue for Handling Unexpected Situations in Interactive Autonomous Driving Agents</a></td>
-                  <td></td>
-                  <td>2022</td>
-                  <td>Feedback</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2301.02555">\"No, to the Right\" -- Online Language Corrections for Robotic Manipulation via Shared Autonomy</a></td>
-                  <td></td>
-                  <td>2023</td>
-                  <td>Feedback</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2210.06407">Interactive Language: Talking to Robots in Real Time</a></td>
-                  <td></td>
-                  <td>2022</td>
-                  <td>Feedback</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/1903.00122">Improving Grounded Natural Language Understanding through Human-Robot Dialog</a></td>
-                  <td>ICRA</td>
-                  <td>2019</td>
-                  <td>Feedback</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://cs.brown.edu/people/stellex/publications/tellex14.pdf">Asking for Help Using Inverse Semantics</a></td>
-                  <td>RSS</td>
-                  <td>2014</td>
-                  <td>Feedback</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/1909.01871">Help, Anna! Visual Navigation with Natural Multimodal Assistance via Retrospective Curiosity-Encouraging Imitation Learning</a></td>
-                  <td>EMNLP</td>
-                  <td>2019</td>
-                  <td>Feedback</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://dl.acm.org/doi/abs/10.1145/3237189">Miscommunication Detection and Recovery in Situated Human–Robot Dialogue</a></td>
-                  <td>ACM Transactions on Interactive Intelligent Systems</td>
-                  <td>2019</td>
-                  <td>Feedback</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://ronghanghu.com/speaker_follower/">Speaker-Follower Models for Vision-and-Language Navigation</a></td>
-                  <td>NeurIPS</td>
-                  <td>2018</td>
-                  <td>Feedback</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://cvdn.dev/">Cooperative Vision-and-Dialog Navigation</a></td>
-                  <td>CoRL</td>
-                  <td>2019</td>
-                  <td>Feedback</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://aclanthology.org/W14-4313/">Back to the Blocks World: Learning New Actions through Situated Human-Robot Dialogue</a></td>
-                  <td>SigDial</td>
-                  <td>2014</td>
-                  <td>Feedback</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://teachingalfred.github.io/">TEACh: Task-driven Embodied Agents that Chat</a></td>
-                  <td>AAAI</td>
-                  <td>2022</td>
-                  <td>Feedback</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://aclanthology.org/P19-1537/">Collaborative Dialogue in Minecraft</a></td>
-                  <td>ACL</td>
-                  <td>2019</td>
-                  <td>Feedback</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://aclanthology.org/2021.emnlp-main.85/">MindCraft: Theory of Mind Modeling for Situated Dialogue in Collaborative Tasks</a></td>
-                  <td>EMNLP</td>
-                  <td>2021</td>
-                  <td>Feedback</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2210.12485">DANLI: Deliberative Agent for Following Natural Language Instructions</a></td>
-                  <td>EMNLP</td>
-                  <td>2022</td>
-                  <td>Feedback</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2210.04443">Don't Copy the Teacher: Data and Model Challenges in Embodied Dialogue</a></td>
-                  <td>EMNLP</td>
-                  <td>2022</td>
-                  <td>Feedback</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://lilianweng.github.io/posts/2023-06-23-agent/">LLM Powered Autonomous Agents (blog)</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Planning</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2302.02801">LaMPP: Language Models as Probabilistic Priors for Perception and Action</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Planning</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2304.11477">LLM+P: Empowering Large Language Models with Optimal Planning Proficiency</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Planning</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2301.12050">Do Embodied Agents Dream of Pixelated Sheep?: Embodied Decision Making using Language Guided World Modelling</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Planning</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2304.08587">Grounding Classical Task Planners via Vision-Language Models</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Planning</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://www.robot-learning.uk/language-models-trajectory-generators">Language Models as Zero-Shot Trajectory Generators</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Planning</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://visualnav-transformer.github.io/">ViNT: A Foundation Model for Visual Navigation</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Navigation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://sites.google.com/view/sacson-review/home">SACSoN: Scalable Autonomous Data Collection for Social Navigation</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Navigation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2303.03178">A System for Generalized 3D Multi-Object Search</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Navigation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2203.10421">CoWs on Pasture: Baselines and Benchmarks for Language-Driven Zero-Shot Object Navigation</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Navigation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2306.16740">Principles and Guidelines for Evaluating Social Robot Navigation Algorithms</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Navigation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://robotic-view-transformer.github.io/">RVT: Robotic View Transformer for 3D Object Manipulation</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Manipulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://sites.google.com/view/physically-grounded-vlms">Physically Grounded Vision-Language Models for Robotic Manipulation</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Manipulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2208.02918">LATTE: LAnguage Trajectory TransformEr</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Manipulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://penn-pal-lab.github.io/LIV/">LIV: Language-Image Representations and Rewards for Robotic Control</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Manipulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://sites.google.com/view/giraf23/home">Gesture-Informed Robot Assistance via Foundation Models</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Manipulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://clvrai.github.io/sprint/">SPRINT: Semantic Policy Pre-training via Language Instruction Relabeling</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Manipulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2302.12766">Language-Driven Representation Learning for Robotics</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Manipulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://embodiedgpt.github.io/">EmbodiedGPT: Vision-Language Pre-Training via Embodied Chain of Thought</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Manipulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://voxposer.github.io/">VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Manipulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2210.03094">VIMA: General Robot Manipulation with Multimodal Prompts</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Manipulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://deltaco-robot.github.io/">Using Both Demonstrations and Language Instructions to Efficiently Learn Robotic Tasks</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Manipulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://grounded-decoding.github.io/">Grounded Decoding: Guiding Text Generation with Grounded Models for Robot Control</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Mobile Manipulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://robot-moo.github.io/">Open-World Object Manipulation using Pre-Trained Vision-Language Models</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Mobile Manipulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://instructionaugmentation.github.io/">Robotic Skill Acquisition via Instruction Augmentation with Vision-Language Models</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Mobile Manipulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2306.11565">HomeRobot: Open-Vocabulary Mobile Manipulation</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Mobile Manipulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://languageguidedskillcoordination.github.io/">LSC: Language-guided Skill Coordination for Open-Vocabulary Mobile Pick-and-Place</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Mobile Manipulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://robotslap.github.io/">Spatial-Language Attention Policies</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Mobile Manipulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://tidybot.cs.princeton.edu/">TidyBot: Personalized Robot Assistance with Large Language Models</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Mobile Manipulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://sayplan.github.io/">SayPlan: Grounding Large Language Models using 3D Scene Graphs for Scalable Task Planning</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Mobile Manipulation</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://language-to-reward.github.io/">Language to Reward for Robot Skill Synthesis</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Language to Motion</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://sites.google.com/stanford.edu/text2motion">Text2Motion: From Natural Language Instructions to Feasible Plans</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Language to Motion</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://saytap.github.io/">SayTap: Language to Quadrupedal Locomotion</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Language to Motion</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2405.10020">Natural Language Can Help Bridge the Sim2Real Gap</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Sim2Real</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2306.17582">ChatGPT for Robotics: Design Principles and Model Abilities</a></td>
-                  <td></td>
-                  <td></td>
-                  <td></td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://sled.eecs.umich.edu/publication/zhang-2023-simbot/">SEAGULL: An Embodied Agent for Instruction Following through Situated Dialog</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Dialogue, QA,</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://sqa3d.github.io/">SQA3D: Situated Question Answering in 3D Scenes</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Dialogue, QA,</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://robot-help.github.io/">Robots That Ask For Help: Uncertainty Alignment for Large Language Model Planners </a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Dialogue, QA,</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2402.17930">Pragmatic Instruction Following and Goal Assistance via Cooperative Language-Guided Inverse Planning</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Dialogue, QA,</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://sites.google.com/stanford.edu/droc">DROC: Distilling and Retrieving Generalizable Knowledge for Robot Manipulation via Language Corrections</a></td>
-                  <td></td>
-                  <td></td>
-                  <td>Dialogue, QA,</td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://general-pattern-machines.github.io/">Large Language Models as General Pattern Machines</a></td>
-                  <td></td>
-                  <td></td>
-                  <td></td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://eai-vc.github.io/">Where are we in the search for an Artificial Visual Cortex for Embodied Intelligence?</a></td>
-                  <td></td>
-                  <td></td>
-                  <td></td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://motion-gpt.github.io/">MotionGPT</a></td>
-                  <td></td>
-                  <td></td>
-                  <td></td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2305.17537">Modeling Dynamic Environments with Scene Graph Memory</a></td>
-                  <td></td>
-                  <td></td>
-                  <td></td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://robo-affordances.github.io/">Affordances from Human Videos as a Versatile Representation for Robotics</a></td>
-                  <td></td>
-                  <td></td>
-                  <td></td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://www.deepmind.com/blog/robocat-a-self-improving-robotic-agent">RoboCat: A self-improving robotic agent</a></td>
-                  <td></td>
-                  <td></td>
-                  <td></td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://zoom.taesiri.ai/">ImageNet-Hard: The Hardest Images Remaining from a Study of the Power of Zoom and Spatial Biases in Image Classification</a></td>
-                  <td></td>
-                  <td></td>
-                  <td></td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2302.14045">Language Is Not All You Need: Aligning Perception with Language Models</a></td>
-                  <td></td>
-                  <td></td>
-                  <td></td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2306.14824">Kosmos-2: Grounding Multimodal Large Language Models to the World</a></td>
-                  <td></td>
-                  <td></td>
-                  <td></td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://mahis.life/bet/">Behavior Transformers: Cloning k modes with one stone</a></td>
-                  <td></td>
-                  <td></td>
-                  <td></td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://play-to-policy.github.io/">From Play to Policy: Conditional Behavior Generation from Uncurated Robot Data</a></td>
-                  <td></td>
-                  <td></td>
-                  <td></td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://judyye.github.io/affordiffusion-www/">Affordance Diffusion: Synthesizing Hand-Object Interactions</a></td>
-                  <td></td>
-                  <td></td>
-                  <td></td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://ut-austin-rpl.github.io/sirius">Robot Learning on the Job: Human-in-the-Loop Autonomy and Learning During Deployment</a></td>
-                  <td></td>
-                  <td></td>
-                  <td></td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://sites.google.com/view/robot-r3m/">R3M: A Universal Visual Representation for Robot Manipulation</a></td>
-                  <td></td>
-                  <td></td>
-                  <td></td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://www.robot-learning.uk/keypoint-action-tokens">Keypoint Action Tokens Enable In-Context Imitation Learning in Robotics</a></td>
-                  <td></td>
-                  <td></td>
-                  <td></td>
-                </tr>
-        
-                <tr>
-                  <td><a href="https://arxiv.org/abs/2312.16084">LangSplat: 3D Language Gaussian Splatting</a></td>
-                  <td></td>
-                  <td></td>
-                  <td></td>
-                </tr>
-        
-        
+        <div class="table-responsive">
+          <table class="table table-hover table-sm papers-table">
+            <thead>
+              <tr>
+                <th scope="col">Title</th>
+                <th scope="col">Venue</th>
+                <th scope="col">Year</th>
+                <th scope="col">Topic</th>
+              </tr>
+            </thead>
+            <tbody id="papers-tbody">
+            
+            
+              
+              <tr data-topic="Philosophy">
+                <td><a href="https://home.csulb.edu/~cwallis/382/readings/482/searle.minds.brains.programs.bbs.1980.pdf" target="_blank" rel="noopener">Minds, brains, and programs</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">1980</td>
+                <td><span class="topic-tag">Philosophy</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Philosophy">
+                <td><a href="https://www.sciencedirect.com/science/article/pii/0167278990900876" target="_blank" rel="noopener">The symbol grounding problem</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">1990</td>
+                <td><span class="topic-tag">Philosophy</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Origins">
+                <td><a href="https://www.taylorfrancis.com/books/mono/10.4324/9780203781036/scripts-plans-goals-understanding-roger-schank-robert-abelson" target="_blank" rel="noopener">Scripts, Plans, Goals, and Understanding</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">1977</td>
+                <td><span class="topic-tag">Origins</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Philosophy">
+                <td><a href="https://aclanthology.org/2020.acl-main.463/" target="_blank" rel="noopener">Climbing towards NLU: On Meaning, Form, and Understanding in the Age of Data</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2020</td>
+                <td><span class="topic-tag">Philosophy</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Philosophy">
+                <td><a href="https://aclanthology.org/2020.emnlp-main.703/" target="_blank" rel="noopener">Experience Grounds Language</a></td>
+                <td class="text-nowrap">EMNLP</td>
+                <td class="text-nowrap">2020</td>
+                <td><span class="topic-tag">Philosophy</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Philosophy">
+                <td><a href="https://www.annualreviews.org/doi/abs/10.1146/annurev-control-101119-071628" target="_blank" rel="noopener">Robots That Use Language</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2020</td>
+                <td><span class="topic-tag">Philosophy</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Philosophy">
+                <td><a href="https://www.sciencedirect.com/science/article/pii/S0885230821000620" target="_blank" rel="noopener">Spoken language interaction with robots: Recommendations for future research</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2022</td>
+                <td><span class="topic-tag">Philosophy</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Philosophy">
+                <td><a href="https://dl.acm.org/doi/10.1145/360018.360022" target="_blank" rel="noopener">Computer Science as Empirical Inquiry: Symbols and Search</a></td>
+                <td class="text-nowrap">CACM</td>
+                <td class="text-nowrap">1976</td>
+                <td><span class="topic-tag">Philosophy</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Philosophy">
+                <td><a href="https://dspace.mit.edu/handle/1721.1/6462" target="_blank" rel="noopener">Elephants Don't Play Chess</a></td>
+                <td class="text-nowrap">Robotics and Autonomous Systems</td>
+                <td class="text-nowrap">1990</td>
+                <td><span class="topic-tag">Philosophy</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Philosophy">
+                <td><a href="https://dspace.mit.edu/handle/1721.1/6458" target="_blank" rel="noopener">Intelligence without Representation</a></td>
+                <td class="text-nowrap">Artificial Intelligence</td>
+                <td class="text-nowrap">1991</td>
+                <td><span class="topic-tag">Philosophy</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Philosophy">
+                <td><a href="https://doi.org/10.1093/acprof:oso/9780198245537.001.0001" target="_blank" rel="noopener">How to Do Things with Words</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">1962</td>
+                <td><span class="topic-tag">Philosophy</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Philosophy">
+                <td><a href="https://doi.org/10.1017/CBO9781139173438" target="_blank" rel="noopener">Speech Acts: An Essay in the Philosophy of Language</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">1969</td>
+                <td><span class="topic-tag">Philosophy</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Philosophy">
+                <td><a href="https://doi.org/10.7551/mitpress/9636.001.0001" target="_blank" rel="noopener">Word and Object</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">1960</td>
+                <td><span class="topic-tag">Philosophy</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Philosophy">
+                <td><a href="https://press.uchicago.edu/ucp/books/book/chicago/M/bo3637992.html" target="_blank" rel="noopener">Metaphors We Live By</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">1980</td>
+                <td><span class="topic-tag">Philosophy</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Philosophy">
+                <td><a href="https://doi.org/10.1016/0010-0277(88)90031-5" target="_blank" rel="noopener">Connectionism and cognitive architecture: A critical analysis</a></td>
+                <td class="text-nowrap">Cognition</td>
+                <td class="text-nowrap">1988</td>
+                <td><span class="topic-tag">Philosophy</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Philosophy">
+                <td><a href="https://doi.org/10.1017/S0140525X99002149" target="_blank" rel="noopener">Perceptual symbol systems</a></td>
+                <td class="text-nowrap">Behavioral and Brain Sciences</td>
+                <td class="text-nowrap">1999</td>
+                <td><span class="topic-tag">Philosophy</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Philosophy">
+                <td><a href="https://doi.org/10.1016/S0019-9958(67)91165-5" target="_blank" rel="noopener">Language identification in the limit</a></td>
+                <td class="text-nowrap">Information and Control</td>
+                <td class="text-nowrap">1967</td>
+                <td><span class="topic-tag">Philosophy</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Philosophy">
+                <td><a href="https://www.hup.harvard.edu/books/9780674576186" target="_blank" rel="noopener">Mind Children: The Future of Robot and Human Intelligence (Moravec's Paradox)</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">1988</td>
+                <td><span class="topic-tag">Philosophy</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Philosophy">
+                <td><a href="https://doi.org/10.1093/analys/58.1.7" target="_blank" rel="noopener">The Extended Mind</a></td>
+                <td class="text-nowrap">Analysis</td>
+                <td class="text-nowrap">1998</td>
+                <td><span class="topic-tag">Philosophy</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Philosophy">
+                <td><a href="https://www.hup.harvard.edu/books/9780674017641" target="_blank" rel="noopener">Constructing a Language: A Usage-Based Theory of Language Acquisition</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2003</td>
+                <td><span class="topic-tag">Philosophy</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Pragmatics">
+                <td><a href="https://doi.org/10.1017/CBO9780511620539" target="_blank" rel="noopener">Using Language</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">1996</td>
+                <td><span class="topic-tag">Pragmatics</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Philosophy">
+                <td><a href="https://doi.org/10.1017/CBO9780511613609" target="_blank" rel="noopener">Space in Language and Cognition: Explorations in Cognitive Diversity</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2003</td>
+                <td><span class="topic-tag">Philosophy</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Pragmatics">
+                <td><a href="https://www.wiley.com/en-us/Relevance%3A+Communication+and+Cognition%2C+2nd+Edition-p-9780631198789" target="_blank" rel="noopener">Relevance: Communication and Cognition</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">1995</td>
+                <td><span class="topic-tag">Pragmatics</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Philosophy">
+                <td><a href="https://www.routledge.com/The-Ecological-Approach-to-Visual-Perception-Classic-Edition/Gibson/p/book/9781848725782" target="_blank" rel="noopener">The Ecological Approach to Visual Perception (Affordances)</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">1979</td>
+                <td><span class="topic-tag">Philosophy</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Philosophy">
+                <td><a href="https://plato.stanford.edu/entries/wittgenstein/" target="_blank" rel="noopener">Philosophical Investigations (Language-Games)</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">1953</td>
+                <td><span class="topic-tag">Philosophy</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Philosophy">
+                <td><a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html" target="_blank" rel="noopener">The Bitter Lesson</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2019</td>
+                <td><span class="topic-tag">Philosophy</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Pragmatics">
+                <td><a href="https://doi.org/10.1163/9789004368811_003" target="_blank" rel="noopener">Logic and Conversation</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">1975</td>
+                <td><span class="topic-tag">Pragmatics</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Pragmatics">
+                <td><a href="https://doi.org/10.1037/10096-006" target="_blank" rel="noopener">Grounding in Communication</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">1991</td>
+                <td><span class="topic-tag">Pragmatics</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Pragmatics">
+                <td><a href="https://aclanthology.org/2025.findings-acl.399/" target="_blank" rel="noopener">EgoNormia: Benchmarking Physical-Social Norm Understanding</a></td>
+                <td class="text-nowrap">ACL Findings</td>
+                <td class="text-nowrap">2025</td>
+                <td><span class="topic-tag">Pragmatics</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Pragmatics">
+                <td><a href="https://openreview.net/forum?id=246rHKUnnf" target="_blank" rel="noopener">Explore Theory-of-Mind: Program-Guided Adversarial Data Generation for Theory of Mind Reasoning</a></td>
+                <td class="text-nowrap">ICLR</td>
+                <td class="text-nowrap">2025</td>
+                <td><span class="topic-tag">Pragmatics</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Philosophy">
+                <td><a href="https://arxiv.org/abs/2403.16394" target="_blank" rel="noopener">Skews in the Phenomenon Space Hinder Generalization in Text-to-Image Generation</a></td>
+                <td class="text-nowrap">ECCV</td>
+                <td class="text-nowrap">2024</td>
+                <td><span class="topic-tag">Philosophy</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Benchmarks">
+                <td><a href="https://openaccess.thecvf.com/content/CVPR2024/html/Majumdar_OpenEQA_Embodied_Question_Answering_CVPR_2024_paper.html" target="_blank" rel="noopener">OpenEQA: Embodied Question Answering in the Era of Foundation Models</a></td>
+                <td class="text-nowrap">CVPR</td>
+                <td class="text-nowrap">2024</td>
+                <td><span class="topic-tag">Benchmarks</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Navigation">
+                <td><a href="https://arxiv.org/abs/2407.12061" target="_blank" rel="noopener">Situated Instruction Following</a></td>
+                <td class="text-nowrap">ECCV</td>
+                <td class="text-nowrap">2024</td>
+                <td><span class="topic-tag">Navigation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Philosophy">
+                <td><a href="https://aclanthology.org/N19-1153/" target="_blank" rel="noopener">Shifting the Baseline: Single Modality Performance on Visual Navigation & QA</a></td>
+                <td class="text-nowrap">NAACL</td>
+                <td class="text-nowrap">2019</td>
+                <td><span class="topic-tag">Philosophy</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Philosophy">
+                <td><a href="https://doi.org/10.1109/CVPR.2011.5995347" target="_blank" rel="noopener">Unbiased Look at Dataset Bias</a></td>
+                <td class="text-nowrap">CVPR</td>
+                <td class="text-nowrap">2011</td>
+                <td><span class="topic-tag">Philosophy</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Benchmarks">
+                <td><a href="https://arxiv.org/abs/2607.04434" target="_blank" rel="noopener">RoboDojo: A Unified Sim-and-Real Benchmark for Comprehensive Evaluation of Generalist Robot Manipulation Policies</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2026</td>
+                <td><span class="topic-tag">Benchmarks</span></td>
+              </tr>
+            
+              
+              <tr data-topic="VLA">
+                <td><a href="https://doi.org/10.1177/02783649241273668" target="_blank" rel="noopener">Diffusion Policy: Visuomotor Policy Learning via Action Diffusion</a></td>
+                <td class="text-nowrap">IJRR</td>
+                <td class="text-nowrap">2024</td>
+                <td><span class="topic-tag">VLA</span></td>
+              </tr>
+            
+              
+              <tr data-topic="VLA">
+                <td><a href="https://proceedings.mlr.press/v229/zitkovich23a.html" target="_blank" rel="noopener">RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control</a></td>
+                <td class="text-nowrap">CoRL</td>
+                <td class="text-nowrap">2023</td>
+                <td><span class="topic-tag">VLA</span></td>
+              </tr>
+            
+              
+              <tr data-topic="VLA">
+                <td><a href="https://proceedings.mlr.press/v270/kim25c.html" target="_blank" rel="noopener">OpenVLA: An Open-Source Vision-Language-Action Model</a></td>
+                <td class="text-nowrap">CoRL</td>
+                <td class="text-nowrap">2024</td>
+                <td><span class="topic-tag">VLA</span></td>
+              </tr>
+            
+              
+              <tr data-topic="VLA">
+                <td><a href="https://arxiv.org/abs/2407.08693" target="_blank" rel="noopener">Robotic Control via Embodied Chain-of-Thought Reasoning (ECoT)</a></td>
+                <td class="text-nowrap">CoRL</td>
+                <td class="text-nowrap">2024</td>
+                <td><span class="topic-tag">VLA</span></td>
+              </tr>
+            
+              
+              <tr data-topic="VLA">
+                <td><a href="https://arxiv.org/abs/2410.24164" target="_blank" rel="noopener">π0: A Vision-Language-Action Flow Model for General Robot Control</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2024</td>
+                <td><span class="topic-tag">VLA</span></td>
+              </tr>
+            
+              
+              <tr data-topic="VLA">
+                <td><a href="https://www.roboticsproceedings.org/rss21/p012.html" target="_blank" rel="noopener">FAST: Efficient Action Tokenization for Vision-Language-Action Models</a></td>
+                <td class="text-nowrap">RSS</td>
+                <td class="text-nowrap">2025</td>
+                <td><span class="topic-tag">VLA</span></td>
+              </tr>
+            
+              
+              <tr data-topic="VLA">
+                <td><a href="https://www.roboticsproceedings.org/rss21/p017.html" target="_blank" rel="noopener">OpenVLA-OFT: Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success</a></td>
+                <td class="text-nowrap">RSS</td>
+                <td class="text-nowrap">2025</td>
+                <td><span class="topic-tag">VLA</span></td>
+              </tr>
+            
+              
+              <tr data-topic="VLA">
+                <td><a href="https://www.figure.ai/news/helix" target="_blank" rel="noopener">Helix: A Vision-Language-Action Model for Generalist Humanoid Control</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2025</td>
+                <td><span class="topic-tag">VLA</span></td>
+              </tr>
+            
+              
+              <tr data-topic="VLA">
+                <td><a href="https://arxiv.org/abs/2503.14734" target="_blank" rel="noopener">GR00T N1: An Open Foundation Model for Generalist Humanoid Robots</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2025</td>
+                <td><span class="topic-tag">VLA</span></td>
+              </tr>
+            
+              
+              <tr data-topic="VLA">
+                <td><a href="https://arxiv.org/abs/2503.20020" target="_blank" rel="noopener">Gemini Robotics: Bringing AI into the Physical World</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2025</td>
+                <td><span class="topic-tag">VLA</span></td>
+              </tr>
+            
+              
+              <tr data-topic="VLA">
+                <td><a href="https://proceedings.mlr.press/v305/black25a.html" target="_blank" rel="noopener">π0.5: A Vision-Language-Action Model with Open-World Generalization</a></td>
+                <td class="text-nowrap">CoRL</td>
+                <td class="text-nowrap">2025</td>
+                <td><span class="topic-tag">VLA</span></td>
+              </tr>
+            
+              
+              <tr data-topic="VLA">
+                <td><a href="https://arxiv.org/abs/2506.01844" target="_blank" rel="noopener">SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2025</td>
+                <td><span class="topic-tag">VLA</span></td>
+              </tr>
+            
+              
+              <tr data-topic="VLA">
+                <td><a href="https://arxiv.org/abs/2510.03342" target="_blank" rel="noopener">Gemini Robotics 1.5: Pushing the Frontier of Generalist Robots with Advanced Embodied Reasoning, Thinking, and Motion Transfer</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2025</td>
+                <td><span class="topic-tag">VLA</span></td>
+              </tr>
+            
+              
+              <tr data-topic="VLA">
+                <td><a href="https://pi.website/pi1" target="_blank" rel="noopener">π1: Expanding the Horizon of Physical Autonomy</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2026</td>
+                <td><span class="topic-tag">VLA</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Manipulation">
+                <td><a href="https://doi.org/10.1109/LRA.2025.3527290" target="_blank" rel="noopener">MotIF: Motion Instruction Fine-Tuning</a></td>
+                <td class="text-nowrap">IEEE RA-L</td>
+                <td class="text-nowrap">2025</td>
+                <td><span class="topic-tag">Manipulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Feedback">
+                <td><a href="https://aclanthology.org/2024.emnlp-main.790/" target="_blank" rel="noopener">Tools Fail: Detecting Silent Errors in Faulty Tools</a></td>
+                <td class="text-nowrap">EMNLP</td>
+                <td class="text-nowrap">2024</td>
+                <td><span class="topic-tag">Feedback</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Concept Learning">
+                <td><a href="https://arxiv.org/abs/2505.15503" target="_blank" rel="noopener">Coloring between the lines: Personalization in the null space of planning constraints</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2025</td>
+                <td><span class="topic-tag">Concept Learning</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Manipulation">
+                <td><a href="https://arxiv.org/abs/2606.20999" target="_blank" rel="noopener">Inductive Generalization for Robotic Manipulation</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2026</td>
+                <td><span class="topic-tag">Manipulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="VLA">
+                <td><a href="https://arxiv.org/abs/2608.10484" target="_blank" rel="noopener">Lost in Reconstruction: Aligning Action Representations with Language in Vision-Language-Action Models</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2026</td>
+                <td><span class="topic-tag">VLA</span></td>
+              </tr>
+            
+              
+              <tr data-topic="World / Action Models">
+                <td><a href="https://arxiv.org/abs/2506.09985" target="_blank" rel="noopener">V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2025</td>
+                <td><span class="topic-tag">World / Action Models</span></td>
+              </tr>
+            
+              
+              <tr data-topic="World / Action Models">
+                <td><a href="https://arxiv.org/abs/2601.22230" target="_blank" rel="noopener">Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning</a></td>
+                <td class="text-nowrap">ICLR</td>
+                <td class="text-nowrap">2026</td>
+                <td><span class="topic-tag">World / Action Models</span></td>
+              </tr>
+            
+              
+              <tr data-topic="World / Action Models">
+                <td><a href="https://arxiv.org/abs/2602.15922" target="_blank" rel="noopener">DreamZero: World Action Models are Zero-shot Policies</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2026</td>
+                <td><span class="topic-tag">World / Action Models</span></td>
+              </tr>
+            
+              
+              <tr data-topic="World / Action Models">
+                <td><a href="https://arxiv.org/abs/2602.21345" target="_blank" rel="noopener">Fast-WAM: Do World Action Models Need Test-time Future Imagination?</a></td>
+                <td class="text-nowrap">NeurIPS</td>
+                <td class="text-nowrap">2026</td>
+                <td><span class="topic-tag">World / Action Models</span></td>
+              </tr>
+            
+              
+              <tr data-topic="World / Action Models">
+                <td><a href="https://arxiv.org/abs/2601.21998" target="_blank" rel="noopener">LingBot-VA: Causal World Modeling for Robot Control</a></td>
+                <td class="text-nowrap">RSS</td>
+                <td class="text-nowrap">2026</td>
+                <td><span class="topic-tag">World / Action Models</span></td>
+              </tr>
+            
+              
+              <tr data-topic="World / Action Models">
+                <td><a href="https://arxiv.org/abs/2603.17240" target="_blank" rel="noopener">GigaWorld-Policy: An Efficient Action-Centered World–Action Model</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2026</td>
+                <td><span class="topic-tag">World / Action Models</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Origins">
+                <td><a href="https://dspace.mit.edu/handle/1721.1/7095" target="_blank" rel="noopener">SHRDLU</a></td>
+                <td class="text-nowrap">MIT Report</td>
+                <td class="text-nowrap">1971</td>
+                <td><span class="topic-tag">Origins</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Origins">
+                <td><a href="https://dl.acm.org/doi/10.5555/1597348.1597423" target="_blank" rel="noopener">Walk the talk: connecting language, knowledge, and action in route instructions</a></td>
+                <td class="text-nowrap">AAAI</td>
+                <td class="text-nowrap">2006</td>
+                <td><span class="topic-tag">Origins</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Origins">
+                <td><a href="https://direct.mit.edu/tacl/article/doi/10.1162/tacl_a_00209/43198/Weakly-Supervised-Learning-of-Semantic-Parsers-for" target="_blank" rel="noopener">Weakly Supervised Learning of Semantic Parsers for Mapping Instructions to Actions</a></td>
+                <td class="text-nowrap">TACL</td>
+                <td class="text-nowrap">2013</td>
+                <td><span class="topic-tag">Origins</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Simulation">
+                <td><a href="https://sites.google.com/view/rlbench" target="_blank" rel="noopener">RLBench</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Simulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Simulation">
+                <td><a href="https://ai2thor.allenai.org/" target="_blank" rel="noopener">AI2Thor</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Simulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Simulation">
+                <td><a href="https://ai2thor.allenai.org/manipulathor/" target="_blank" rel="noopener">ManipulaThor</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Simulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Simulation">
+                <td><a href="https://pybullet.org/wordpress/" target="_blank" rel="noopener">PyBullet</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Simulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Simulation">
+                <td><a href="https://developer.nvidia.com/isaac-gym" target="_blank" rel="noopener">ISAAC Gym</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Simulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Simulation">
+                <td><a href="https://www.nvidia.com/en-us/omniverse/" target="_blank" rel="noopener">Omniverse</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Simulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Simulation">
+                <td><a href="https://robocasa.ai/" target="_blank" rel="noopener">RoboCasa</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Simulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Simulation">
+                <td><a href="https://www.microsoft.com/en-us/research/project/textworld/" target="_blank" rel="noopener">TextWorld</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Simulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Simulation">
+                <td><a href="http://virtual-home.org/" target="_blank" rel="noopener">VirtualHome</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Simulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Simulation">
+                <td><a href="https://procthor.allenai.org/" target="_blank" rel="noopener">ProcThor</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Simulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Simulation">
+                <td><a href="https://ai2thor.allenai.org/robothor/" target="_blank" rel="noopener">RoboThor</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Simulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Simulation">
+                <td><a href="https://www.microsoft.com/en-us/ai/autonomous-systems-project-airsim" target="_blank" rel="noopener">AirSim</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Simulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Simulation">
+                <td><a href="https://svl.stanford.edu/igibson/" target="_blank" rel="noopener">iGibson</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Simulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Simulation">
+                <td><a href="https://arxiv.org/abs/2106.14405" target="_blank" rel="noopener">Habitat</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Simulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Simulation">
+                <td><a href="https://www.threedworld.org/" target="_blank" rel="noopener">ThreeDWorld</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Simulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Simulation">
+                <td><a href="https://openreview.net/forum?id=_8DoIe8G3t" target="_blank" rel="noopener">Behavior-1K</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Simulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Discrete">
+                <td><a href="https://ojs.aaai.org/index.php/AAAI/article/view/7974" target="_blank" rel="noopener">Learning to Interpret Natural Language Navigation Instructions from Observations</a></td>
+                <td class="text-nowrap">AAAI</td>
+                <td class="text-nowrap">2011</td>
+                <td><span class="topic-tag">Discrete</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Discrete">
+                <td><a href="https://arxiv.org/abs/1711.07280" target="_blank" rel="noopener">Vision-and-Language Navigation: Interpreting visually-grounded navigation instructions in real environments</a></td>
+                <td class="text-nowrap">CVPR</td>
+                <td class="text-nowrap">2018</td>
+                <td><span class="topic-tag">Discrete</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Discrete">
+                <td><a href="https://arxiv.org/abs/2010.07954" target="_blank" rel="noopener">Room-Across-Room: Multilingual Vision-and-Language Navigation with Dense Spatiotemporal Grounding</a></td>
+                <td class="text-nowrap">EMNLP</td>
+                <td class="text-nowrap">2020</td>
+                <td><span class="topic-tag">Discrete</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Continuous">
+                <td><a href="https://aclanthology.org/P10-1083/" target="_blank" rel="noopener">Learning to Follow Navigational Directions</a></td>
+                <td class="text-nowrap">ACL</td>
+                <td class="text-nowrap">2010</td>
+                <td><span class="topic-tag">Continuous</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Continuous">
+                <td><a href="https://jacobkrantz.github.io/vlnce/" target="_blank" rel="noopener">Vision and Language Navigation in Continuous Environments</a></td>
+                <td class="text-nowrap">ECCV</td>
+                <td class="text-nowrap">2020</td>
+                <td><span class="topic-tag">Continuous</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Continuous">
+                <td><a href="https://arxiv.org/abs/1811.04179" target="_blank" rel="noopener">Mapping Navigation Instructions to Continuous Control Actions with Position-Visitation Prediction</a></td>
+                <td class="text-nowrap">CoRL</td>
+                <td class="text-nowrap">2018</td>
+                <td><span class="topic-tag">Continuous</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Continuous">
+                <td><a href="https://mahis.life/clip-fields/" target="_blank" rel="noopener">CLIP-Fields: Weakly Supervised Semantic Fields for Robotic Memory</a></td>
+                <td class="text-nowrap">RSS</td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Continuous</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Mapping">
+                <td><a href="https://dspace.mit.edu/handle/1721.1/87051" target="_blank" rel="noopener">Learning Semantic Maps from Natural Language Descriptions</a></td>
+                <td class="text-nowrap">RSS</td>
+                <td class="text-nowrap">2013</td>
+                <td><span class="topic-tag">Mapping</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Replanning">
+                <td><a href="https://openreview.net/forum?id=r1GAsjC5Fm" target="_blank" rel="noopener">Self-Monitoring Navigation Agent via Auxiliary Progress Estimation</a></td>
+                <td class="text-nowrap">ICLR</td>
+                <td class="text-nowrap">2019</td>
+                <td><span class="topic-tag">Replanning</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Replanning">
+                <td><a href="https://arxiv.org/abs/1903.02547" target="_blank" rel="noopener">Tactical Rewind: Self-Correction via Backtracking in Vision-and-Language Navigation</a></td>
+                <td class="text-nowrap">CVPR</td>
+                <td class="text-nowrap">2019</td>
+                <td><span class="topic-tag">Replanning</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Mapping">
+                <td><a href="https://wijmans.xyz/publication/eom/" target="_blank" rel="noopener">Emergence of Maps in the Memories of Blind Navigation Agents</a></td>
+                <td class="text-nowrap">ICLR</td>
+                <td class="text-nowrap">2023</td>
+                <td><span class="topic-tag">Mapping</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Replanning">
+                <td><a href="https://jacobkrantz.github.io/ivln" target="_blank" rel="noopener">Iterative Vision-and-Language Navigation</a></td>
+                <td class="text-nowrap">CVPR</td>
+                <td class="text-nowrap">2023</td>
+                <td><span class="topic-tag">Replanning</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Sim2Real">
+                <td><a href="https://arxiv.org/abs/2011.03807" target="_blank" rel="noopener">Sim-to-Real Transfer for Vision-and-Language Navigation</a></td>
+                <td class="text-nowrap">CoRL</td>
+                <td class="text-nowrap">2020</td>
+                <td><span class="topic-tag">Sim2Real</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Sim2Real">
+                <td><a href="https://arxiv.org/abs/2104.10674" target="_blank" rel="noopener">Hierarchical Cross-Modal Agent for Robotics Vision-and-Language Navigation</a></td>
+                <td class="text-nowrap">ICRA</td>
+                <td class="text-nowrap">2021</td>
+                <td><span class="topic-tag">Sim2Real</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Continuous">
+                <td><a href="https://arxiv.org/abs/1910.09664" target="_blank" rel="noopener">Learning to Map Natural Language Instructions to Physical Quadcopter Control using Simulated Flight</a></td>
+                <td class="text-nowrap">CoRL</td>
+                <td class="text-nowrap">2019</td>
+                <td><span class="topic-tag">Continuous</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Real values">
+                <td><a href="https://aclanthology.org/N16-1089/" target="_blank" rel="noopener">Natural Language Communication with Robots</a></td>
+                <td class="text-nowrap">NAACL</td>
+                <td class="text-nowrap">2016</td>
+                <td><span class="topic-tag">Real values</span></td>
+              </tr>
+            
+              
+              <tr data-topic="State Tracking and Task Planning">
+                <td><a href="https://askforalfred.com/" target="_blank" rel="noopener">ALFRED: A Benchmark for Interpreting Grounded Instructions for Everyday Tasks</a></td>
+                <td class="text-nowrap">CVPR</td>
+                <td class="text-nowrap">2020</td>
+                <td><span class="topic-tag">State Tracking and Task Planning</span></td>
+              </tr>
+            
+              
+              <tr data-topic="State Tracking and Task Planning">
+                <td><a href="https://arxiv.org/abs/2107.05612" target="_blank" rel="noopener">A Persistent Spatial Semantic Representation for High-level Natural Language Instruction Execution</a></td>
+                <td class="text-nowrap">CoRL</td>
+                <td class="text-nowrap">2021</td>
+                <td><span class="topic-tag">State Tracking and Task Planning</span></td>
+              </tr>
+            
+              
+              <tr data-topic="State Tracking and Task Planning">
+                <td><a href="https://soyeonm.github.io/FILM_webpage/" target="_blank" rel="noopener">FILM: Following Instructions in Language with Modular Methods</a></td>
+                <td class="text-nowrap">ICLR</td>
+                <td class="text-nowrap">2022</td>
+                <td><span class="topic-tag">State Tracking and Task Planning</span></td>
+              </tr>
+            
+              
+              <tr data-topic="LM Planners">
+                <td><a href="https://wenlong.page/language-planner/" target="_blank" rel="noopener">Language Models as Zero-Shot Planners: Extracting Actionable Knowledge for Embodied Agents</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2022</td>
+                <td><span class="topic-tag">LM Planners</span></td>
+              </tr>
+            
+              
+              <tr data-topic="LM Planners">
+                <td><a href="https://progprompt.github.io/" target="_blank" rel="noopener">ProgPrompt: Generating Situated Robot Task Plans using Large Language Models</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2023</td>
+                <td><span class="topic-tag">LM Planners</span></td>
+              </tr>
+            
+              
+              <tr data-topic="LM Planners">
+                <td><a href="https://arxiv.org/abs/2211.03267" target="_blank" rel="noopener">Prompter: Utilizing Large Language Model Prompting for a Data Efficient Embodied Instruction Following</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2023</td>
+                <td><span class="topic-tag">LM Planners</span></td>
+              </tr>
+            
+              
+              <tr data-topic="LM Planners">
+                <td><a href="https://code-as-policies.github.io/" target="_blank" rel="noopener">Code as Policies: Language Model Programs for Embodied Control</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">LM Planners</span></td>
+              </tr>
+            
+              
+              <tr data-topic="LM Planners">
+                <td><a href="https://say-can.github.io/" target="_blank" rel="noopener">Do As I Can, Not As I Say: Grounding Language in Robotic Affordances</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2022</td>
+                <td><span class="topic-tag">LM Planners</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Large _____ Models">
+                <td><a href="https://vlmaps.github.io/" target="_blank" rel="noopener">Visual Language Maps for Robot Navigation</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2023</td>
+                <td><span class="topic-tag">Large _____ Models</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Large _____ Models">
+                <td><a href="http://hulc2.cs.uni-freiburg.de/" target="_blank" rel="noopener">Grounding Language with Visual Affordances over Unstructured Data</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2023</td>
+                <td><span class="topic-tag">Large _____ Models</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Large _____ Models">
+                <td><a href="https://cliport.github.io/" target="_blank" rel="noopener">CLIPort: What and Where Pathways for Robotic Manipulation</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2021</td>
+                <td><span class="topic-tag">Large _____ Models</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Large _____ Models">
+                <td><a href="https://peract.github.io/" target="_blank" rel="noopener">Perceiver-Actor: A Multi-Task Transformer for Robotic Manipulation</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2022</td>
+                <td><span class="topic-tag">Large _____ Models</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Manipulators &amp; Representing Space">
+                <td><a href="https://transporternets.github.io/" target="_blank" rel="noopener">Transporter Networks: Rearranging the Visual World for Robotic Manipulation</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2020</td>
+                <td><span class="topic-tag">Manipulators & Representing Space</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Manipulators &amp; Representing Space">
+                <td><a href="http://vimalabs.github.io/" target="_blank" rel="noopener">VIMA: General Robot Manipulation with Multimodal Prompts</a></td>
+                <td class="text-nowrap">NeurIPS FMDM Workshop</td>
+                <td class="text-nowrap">2022</td>
+                <td><span class="topic-tag">Manipulators & Representing Space</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Manipulators &amp; Representing Space">
+                <td><a href="https://language-play.github.io/" target="_blank" rel="noopener">Language Conditioned Imitation Learning over Unstructured Data</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2021</td>
+                <td><span class="topic-tag">Manipulators & Representing Space</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Manipulators &amp; Representing Space">
+                <td><a href="https://sites.google.com/ucsc.edu/vlmbench/home" target="_blank" rel="noopener">VLMbench: A Compositional Benchmark for Vision-and-Language Manipulation</a></td>
+                <td class="text-nowrap">NeurIPS Datasets and Benchmarks</td>
+                <td class="text-nowrap">2022</td>
+                <td><span class="topic-tag">Manipulators & Representing Space</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Imagination">
+                <td><a href="https://arxiv.org/abs/1907.02022" target="_blank" rel="noopener">Chasing Ghosts: Instruction Following as Bayesian State Tracking</a></td>
+                <td class="text-nowrap">NeurIPS</td>
+                <td class="text-nowrap">2019</td>
+                <td><span class="topic-tag">Imagination</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Imagination">
+                <td><a href="https://arxiv.org/abs/1903.08309" target="_blank" rel="noopener">Prospection: Interpretable Plans From Language By Predicting the Future</a></td>
+                <td class="text-nowrap">ICRA</td>
+                <td class="text-nowrap">2019</td>
+                <td><span class="topic-tag">Imagination</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Imagination">
+                <td><a href="https://universal-policy.github.io/unipi/" target="_blank" rel="noopener">Learning Universal Policies via Text-Guided Video Generation</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2023</td>
+                <td><span class="topic-tag">Imagination</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Imagination">
+                <td><a href="https://arxiv.org/abs/2301.06015" target="_blank" rel="noopener">Diffusion-based Generation, Optimization, and Planning in 3D Scenes</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2023</td>
+                <td><span class="topic-tag">Imagination</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Imagination">
+                <td><a href="https://arxiv.org/abs/2301.04104" target="_blank" rel="noopener">Mastering Diverse Domains through World Models</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2023</td>
+                <td><span class="topic-tag">Imagination</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Imagination">
+                <td><a href="https://www.robot-learning.uk/dall-e-bot" target="_blank" rel="noopener">DALL-E-Bot: Introducing Web-Scale Diffusion Models to Robotics</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2023</td>
+                <td><span class="topic-tag">Imagination</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Imagination">
+                <td><a href="https://diffusion-rosie.github.io/" target="_blank" rel="noopener">Scaling Robot Learning with Semantically Imagined Experience</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2023</td>
+                <td><span class="topic-tag">Imagination</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Pragmatics">
+                <td><a href="https://arxiv.org/abs/2002.04833" target="_blank" rel="noopener">Reward-rational (implicit) choice: A unifying formalism for reward learning</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Pragmatics</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Pragmatics">
+                <td><a href="https://www.ri.cmu.edu/pub_files/2013/3/legiilitypredictabilityIEEE.pdf" target="_blank" rel="noopener">Legibility and Predictability of Robot Motion</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Pragmatics</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Concept Learning">
+                <td><a href="https://arxiv.org/abs/1606.02447" target="_blank" rel="noopener">Learning Language Games through Interaction</a></td>
+                <td class="text-nowrap">ACL</td>
+                <td class="text-nowrap">2016</td>
+                <td><span class="topic-tag">Concept Learning</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Concept Learning">
+                <td><a href="https://arxiv.org/abs/1704.06956" target="_blank" rel="noopener">Naturalizing a Programming Language via Interactive Learning</a></td>
+                <td class="text-nowrap">ACL</td>
+                <td class="text-nowrap">2017</td>
+                <td><span class="topic-tag">Concept Learning</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Concept Learning">
+                <td><a href="https://arxiv.org/abs/2011.07384" target="_blank" rel="noopener">Few-shot Object Grounding and Mapping for Natural Language Robot Instruction Following</a></td>
+                <td class="text-nowrap">CoRL</td>
+                <td class="text-nowrap">2020</td>
+                <td><span class="topic-tag">Concept Learning</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Concept Learning">
+                <td><a href="https://iral.cs.umbc.edu/Pubs/MatuszekAAAI2014LangPlusGesture.pdf" target="_blank" rel="noopener">Learning from Unscripted Deictic Gesture and Language for Human-Robot Interactions</a></td>
+                <td class="text-nowrap">AAAI</td>
+                <td class="text-nowrap">2014</td>
+                <td><span class="topic-tag">Concept Learning</span></td>
+              </tr>
+            
+              
+              <tr data-topic="">
+                <td><a href="https://www.ijcai.org/Proceedings/16/Papers/491.pdf" target="_blank" rel="noopener">Learning Multi-Modal Grounded Linguistic Semantics by Playing “I Spy”</a></td>
+                <td class="text-nowrap">IJCAI</td>
+                <td class="text-nowrap">2016</td>
+                <td></td>
+              </tr>
+            
+              
+              <tr data-topic="Feedback">
+                <td><a href="https://arxiv.org/abs/2204.05186" target="_blank" rel="noopener">Correcting Robot Plans with Natural Language Feedback</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Feedback</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Feedback">
+                <td><a href="https://arxiv.org/abs/2210.12511" target="_blank" rel="noopener">DOROTHIE: Spoken Dialogue for Handling Unexpected Situations in Interactive Autonomous Driving Agents</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2022</td>
+                <td><span class="topic-tag">Feedback</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Feedback">
+                <td><a href="https://arxiv.org/abs/2301.02555" target="_blank" rel="noopener">\"No, to the Right\" -- Online Language Corrections for Robotic Manipulation via Shared Autonomy</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2023</td>
+                <td><span class="topic-tag">Feedback</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Feedback">
+                <td><a href="https://arxiv.org/abs/2210.06407" target="_blank" rel="noopener">Interactive Language: Talking to Robots in Real Time</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap">2022</td>
+                <td><span class="topic-tag">Feedback</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Feedback">
+                <td><a href="https://arxiv.org/abs/1903.00122" target="_blank" rel="noopener">Improving Grounded Natural Language Understanding through Human-Robot Dialog</a></td>
+                <td class="text-nowrap">ICRA</td>
+                <td class="text-nowrap">2019</td>
+                <td><span class="topic-tag">Feedback</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Feedback">
+                <td><a href="https://cs.brown.edu/people/stellex/publications/tellex14.pdf" target="_blank" rel="noopener">Asking for Help Using Inverse Semantics</a></td>
+                <td class="text-nowrap">RSS</td>
+                <td class="text-nowrap">2014</td>
+                <td><span class="topic-tag">Feedback</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Feedback">
+                <td><a href="https://arxiv.org/abs/1909.01871" target="_blank" rel="noopener">Help, Anna! Visual Navigation with Natural Multimodal Assistance via Retrospective Curiosity-Encouraging Imitation Learning</a></td>
+                <td class="text-nowrap">EMNLP</td>
+                <td class="text-nowrap">2019</td>
+                <td><span class="topic-tag">Feedback</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Feedback">
+                <td><a href="https://dl.acm.org/doi/abs/10.1145/3237189" target="_blank" rel="noopener">Miscommunication Detection and Recovery in Situated Human–Robot Dialogue</a></td>
+                <td class="text-nowrap">ACM Transactions on Interactive Intelligent Systems</td>
+                <td class="text-nowrap">2019</td>
+                <td><span class="topic-tag">Feedback</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Feedback">
+                <td><a href="https://ronghanghu.com/speaker_follower/" target="_blank" rel="noopener">Speaker-Follower Models for Vision-and-Language Navigation</a></td>
+                <td class="text-nowrap">NeurIPS</td>
+                <td class="text-nowrap">2018</td>
+                <td><span class="topic-tag">Feedback</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Feedback">
+                <td><a href="https://cvdn.dev/" target="_blank" rel="noopener">Cooperative Vision-and-Dialog Navigation</a></td>
+                <td class="text-nowrap">CoRL</td>
+                <td class="text-nowrap">2019</td>
+                <td><span class="topic-tag">Feedback</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Feedback">
+                <td><a href="https://aclanthology.org/W14-4313/" target="_blank" rel="noopener">Back to the Blocks World: Learning New Actions through Situated Human-Robot Dialogue</a></td>
+                <td class="text-nowrap">SigDial</td>
+                <td class="text-nowrap">2014</td>
+                <td><span class="topic-tag">Feedback</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Feedback">
+                <td><a href="https://teachingalfred.github.io/" target="_blank" rel="noopener">TEACh: Task-driven Embodied Agents that Chat</a></td>
+                <td class="text-nowrap">AAAI</td>
+                <td class="text-nowrap">2022</td>
+                <td><span class="topic-tag">Feedback</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Feedback">
+                <td><a href="https://aclanthology.org/P19-1537/" target="_blank" rel="noopener">Collaborative Dialogue in Minecraft</a></td>
+                <td class="text-nowrap">ACL</td>
+                <td class="text-nowrap">2019</td>
+                <td><span class="topic-tag">Feedback</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Feedback">
+                <td><a href="https://aclanthology.org/2021.emnlp-main.85/" target="_blank" rel="noopener">MindCraft: Theory of Mind Modeling for Situated Dialogue in Collaborative Tasks</a></td>
+                <td class="text-nowrap">EMNLP</td>
+                <td class="text-nowrap">2021</td>
+                <td><span class="topic-tag">Feedback</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Feedback">
+                <td><a href="https://arxiv.org/abs/2210.12485" target="_blank" rel="noopener">DANLI: Deliberative Agent for Following Natural Language Instructions</a></td>
+                <td class="text-nowrap">EMNLP</td>
+                <td class="text-nowrap">2022</td>
+                <td><span class="topic-tag">Feedback</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Feedback">
+                <td><a href="https://arxiv.org/abs/2210.04443" target="_blank" rel="noopener">Don't Copy the Teacher: Data and Model Challenges in Embodied Dialogue</a></td>
+                <td class="text-nowrap">EMNLP</td>
+                <td class="text-nowrap">2022</td>
+                <td><span class="topic-tag">Feedback</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Planning">
+                <td><a href="https://lilianweng.github.io/posts/2023-06-23-agent/" target="_blank" rel="noopener">LLM Powered Autonomous Agents (blog)</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Planning</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Planning">
+                <td><a href="https://arxiv.org/abs/2302.02801" target="_blank" rel="noopener">LaMPP: Language Models as Probabilistic Priors for Perception and Action</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Planning</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Planning">
+                <td><a href="https://arxiv.org/abs/2304.11477" target="_blank" rel="noopener">LLM+P: Empowering Large Language Models with Optimal Planning Proficiency</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Planning</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Planning">
+                <td><a href="https://arxiv.org/abs/2301.12050" target="_blank" rel="noopener">Do Embodied Agents Dream of Pixelated Sheep?: Embodied Decision Making using Language Guided World Modelling</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Planning</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Planning">
+                <td><a href="https://arxiv.org/abs/2304.08587" target="_blank" rel="noopener">Grounding Classical Task Planners via Vision-Language Models</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Planning</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Planning">
+                <td><a href="https://www.robot-learning.uk/language-models-trajectory-generators" target="_blank" rel="noopener">Language Models as Zero-Shot Trajectory Generators</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Planning</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Navigation">
+                <td><a href="https://visualnav-transformer.github.io/" target="_blank" rel="noopener">ViNT: A Foundation Model for Visual Navigation</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Navigation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Navigation">
+                <td><a href="https://sites.google.com/view/sacson-review/home" target="_blank" rel="noopener">SACSoN: Scalable Autonomous Data Collection for Social Navigation</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Navigation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Navigation">
+                <td><a href="https://arxiv.org/abs/2303.03178" target="_blank" rel="noopener">A System for Generalized 3D Multi-Object Search</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Navigation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Navigation">
+                <td><a href="https://arxiv.org/abs/2203.10421" target="_blank" rel="noopener">CoWs on Pasture: Baselines and Benchmarks for Language-Driven Zero-Shot Object Navigation</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Navigation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Navigation">
+                <td><a href="https://arxiv.org/abs/2306.16740" target="_blank" rel="noopener">Principles and Guidelines for Evaluating Social Robot Navigation Algorithms</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Navigation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Manipulation">
+                <td><a href="https://robotic-view-transformer.github.io/" target="_blank" rel="noopener">RVT: Robotic View Transformer for 3D Object Manipulation</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Manipulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Manipulation">
+                <td><a href="https://sites.google.com/view/physically-grounded-vlms" target="_blank" rel="noopener">Physically Grounded Vision-Language Models for Robotic Manipulation</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Manipulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Manipulation">
+                <td><a href="https://arxiv.org/abs/2208.02918" target="_blank" rel="noopener">LATTE: LAnguage Trajectory TransformEr</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Manipulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Manipulation">
+                <td><a href="https://penn-pal-lab.github.io/LIV/" target="_blank" rel="noopener">LIV: Language-Image Representations and Rewards for Robotic Control</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Manipulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Manipulation">
+                <td><a href="https://sites.google.com/view/giraf23/home" target="_blank" rel="noopener">Gesture-Informed Robot Assistance via Foundation Models</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Manipulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Manipulation">
+                <td><a href="https://clvrai.github.io/sprint/" target="_blank" rel="noopener">SPRINT: Semantic Policy Pre-training via Language Instruction Relabeling</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Manipulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Manipulation">
+                <td><a href="https://arxiv.org/abs/2302.12766" target="_blank" rel="noopener">Language-Driven Representation Learning for Robotics</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Manipulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Manipulation">
+                <td><a href="https://embodiedgpt.github.io/" target="_blank" rel="noopener">EmbodiedGPT: Vision-Language Pre-Training via Embodied Chain of Thought</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Manipulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Manipulation">
+                <td><a href="https://voxposer.github.io/" target="_blank" rel="noopener">VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Manipulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Manipulation">
+                <td><a href="https://arxiv.org/abs/2210.03094" target="_blank" rel="noopener">VIMA: General Robot Manipulation with Multimodal Prompts</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Manipulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Manipulation">
+                <td><a href="https://deltaco-robot.github.io/" target="_blank" rel="noopener">Using Both Demonstrations and Language Instructions to Efficiently Learn Robotic Tasks</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Manipulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Mobile Manipulation">
+                <td><a href="https://grounded-decoding.github.io/" target="_blank" rel="noopener">Grounded Decoding: Guiding Text Generation with Grounded Models for Robot Control</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Mobile Manipulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Mobile Manipulation">
+                <td><a href="https://robot-moo.github.io/" target="_blank" rel="noopener">Open-World Object Manipulation using Pre-Trained Vision-Language Models</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Mobile Manipulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Mobile Manipulation">
+                <td><a href="https://instructionaugmentation.github.io/" target="_blank" rel="noopener">Robotic Skill Acquisition via Instruction Augmentation with Vision-Language Models</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Mobile Manipulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Mobile Manipulation">
+                <td><a href="https://arxiv.org/abs/2306.11565" target="_blank" rel="noopener">HomeRobot: Open-Vocabulary Mobile Manipulation</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Mobile Manipulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Mobile Manipulation">
+                <td><a href="https://languageguidedskillcoordination.github.io/" target="_blank" rel="noopener">LSC: Language-guided Skill Coordination for Open-Vocabulary Mobile Pick-and-Place</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Mobile Manipulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Mobile Manipulation">
+                <td><a href="https://robotslap.github.io/" target="_blank" rel="noopener">Spatial-Language Attention Policies</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Mobile Manipulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Mobile Manipulation">
+                <td><a href="https://tidybot.cs.princeton.edu/" target="_blank" rel="noopener">TidyBot: Personalized Robot Assistance with Large Language Models</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Mobile Manipulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Mobile Manipulation">
+                <td><a href="https://sayplan.github.io/" target="_blank" rel="noopener">SayPlan: Grounding Large Language Models using 3D Scene Graphs for Scalable Task Planning</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Mobile Manipulation</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Language to Motion">
+                <td><a href="https://language-to-reward.github.io/" target="_blank" rel="noopener">Language to Reward for Robot Skill Synthesis</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Language to Motion</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Language to Motion">
+                <td><a href="https://sites.google.com/stanford.edu/text2motion" target="_blank" rel="noopener">Text2Motion: From Natural Language Instructions to Feasible Plans</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Language to Motion</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Language to Motion">
+                <td><a href="https://saytap.github.io/" target="_blank" rel="noopener">SayTap: Language to Quadrupedal Locomotion</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Language to Motion</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Sim2Real">
+                <td><a href="https://arxiv.org/abs/2405.10020" target="_blank" rel="noopener">Natural Language Can Help Bridge the Sim2Real Gap</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Sim2Real</span></td>
+              </tr>
+            
+              
+              <tr data-topic="">
+                <td><a href="https://arxiv.org/abs/2306.17582" target="_blank" rel="noopener">ChatGPT for Robotics: Design Principles and Model Abilities</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td></td>
+              </tr>
+            
+              
+              <tr data-topic="Dialogue &amp; QA">
+                <td><a href="https://sled.eecs.umich.edu/publication/zhang-2023-simbot/" target="_blank" rel="noopener">SEAGULL: An Embodied Agent for Instruction Following through Situated Dialog</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Dialogue & QA</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Dialogue &amp; QA">
+                <td><a href="https://sqa3d.github.io/" target="_blank" rel="noopener">SQA3D: Situated Question Answering in 3D Scenes</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Dialogue & QA</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Dialogue &amp; QA">
+                <td><a href="https://robot-help.github.io/" target="_blank" rel="noopener">Robots That Ask For Help: Uncertainty Alignment for Large Language Model Planners </a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Dialogue & QA</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Dialogue &amp; QA">
+                <td><a href="https://arxiv.org/abs/2402.17930" target="_blank" rel="noopener">Pragmatic Instruction Following and Goal Assistance via Cooperative Language-Guided Inverse Planning</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Dialogue & QA</span></td>
+              </tr>
+            
+              
+              <tr data-topic="Dialogue &amp; QA">
+                <td><a href="https://sites.google.com/stanford.edu/droc" target="_blank" rel="noopener">DROC: Distilling and Retrieving Generalizable Knowledge for Robot Manipulation via Language Corrections</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td><span class="topic-tag">Dialogue & QA</span></td>
+              </tr>
+            
+              
+              <tr data-topic="">
+                <td><a href="https://general-pattern-machines.github.io/" target="_blank" rel="noopener">Large Language Models as General Pattern Machines</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td></td>
+              </tr>
+            
+              
+              <tr data-topic="">
+                <td><a href="https://eai-vc.github.io/" target="_blank" rel="noopener">Where are we in the search for an Artificial Visual Cortex for Embodied Intelligence?</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td></td>
+              </tr>
+            
+              
+              <tr data-topic="">
+                <td><a href="https://motion-gpt.github.io/" target="_blank" rel="noopener">MotionGPT</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td></td>
+              </tr>
+            
+              
+              <tr data-topic="">
+                <td><a href="https://arxiv.org/abs/2305.17537" target="_blank" rel="noopener">Modeling Dynamic Environments with Scene Graph Memory</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td></td>
+              </tr>
+            
+              
+              <tr data-topic="">
+                <td><a href="https://robo-affordances.github.io/" target="_blank" rel="noopener">Affordances from Human Videos as a Versatile Representation for Robotics</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td></td>
+              </tr>
+            
+              
+              <tr data-topic="">
+                <td><a href="https://www.deepmind.com/blog/robocat-a-self-improving-robotic-agent" target="_blank" rel="noopener">RoboCat: A self-improving robotic agent</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td></td>
+              </tr>
+            
+              
+              <tr data-topic="">
+                <td><a href="https://zoom.taesiri.ai/" target="_blank" rel="noopener">ImageNet-Hard: The Hardest Images Remaining from a Study of the Power of Zoom and Spatial Biases in Image Classification</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td></td>
+              </tr>
+            
+              
+              <tr data-topic="">
+                <td><a href="https://arxiv.org/abs/2302.14045" target="_blank" rel="noopener">Language Is Not All You Need: Aligning Perception with Language Models</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td></td>
+              </tr>
+            
+              
+              <tr data-topic="">
+                <td><a href="https://arxiv.org/abs/2306.14824" target="_blank" rel="noopener">Kosmos-2: Grounding Multimodal Large Language Models to the World</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td></td>
+              </tr>
+            
+              
+              <tr data-topic="">
+                <td><a href="https://mahis.life/bet/" target="_blank" rel="noopener">Behavior Transformers: Cloning k modes with one stone</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td></td>
+              </tr>
+            
+              
+              <tr data-topic="">
+                <td><a href="https://play-to-policy.github.io/" target="_blank" rel="noopener">From Play to Policy: Conditional Behavior Generation from Uncurated Robot Data</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td></td>
+              </tr>
+            
+              
+              <tr data-topic="">
+                <td><a href="https://judyye.github.io/affordiffusion-www/" target="_blank" rel="noopener">Affordance Diffusion: Synthesizing Hand-Object Interactions</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td></td>
+              </tr>
+            
+              
+              <tr data-topic="">
+                <td><a href="https://ut-austin-rpl.github.io/sirius" target="_blank" rel="noopener">Robot Learning on the Job: Human-in-the-Loop Autonomy and Learning During Deployment</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td></td>
+              </tr>
+            
+              
+              <tr data-topic="">
+                <td><a href="https://sites.google.com/view/robot-r3m/" target="_blank" rel="noopener">R3M: A Universal Visual Representation for Robot Manipulation</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td></td>
+              </tr>
+            
+              
+              <tr data-topic="">
+                <td><a href="https://www.robot-learning.uk/keypoint-action-tokens" target="_blank" rel="noopener">Keypoint Action Tokens Enable In-Context Imitation Learning in Robotics</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td></td>
+              </tr>
+            
+              
+              <tr data-topic="">
+                <td><a href="https://arxiv.org/abs/2312.16084" target="_blank" rel="noopener">LangSplat: 3D Language Gaussian Splatting</a></td>
+                <td class="text-nowrap"></td>
+                <td class="text-nowrap"></td>
+                <td></td>
+              </tr>
+            
+            
+            </tbody>
+          </table>
+        </div>
 
-              </tbody>
-        </table>
-      </center>
-      </div>
-    </div>
-  </body>
+        <div id="papers-empty" class="papers-empty" hidden>
+          <p class="mb-2">No papers match the current filters.</p>
+          <button type="button" class="btn btn-sm btn-outline-secondary" onclick="resetPaperFilters()">
+            ✕ Reset filters
+          </button>
+        </div>
+      </main>
+
+      <script>
+        var activeTopic = "";
+
+        function selectTopic(btn) {
+          var clicked = btn.getAttribute("data-topic") || "";
+          activeTopic = (clicked !== "" && clicked === activeTopic) ? "" : clicked;
+          document.querySelectorAll("#papers-pills .topic-pill").forEach(function(pill) {
+            var isMatch = (pill.getAttribute("data-topic") || "") === activeTopic;
+            pill.classList.toggle("is-active", isMatch);
+            pill.setAttribute("aria-pressed", isMatch ? "true" : "false");
+          });
+          applyPaperFilters();
+        }
+
+        function applyPaperFilters() {
+          var input = document.getElementById("papers-search");
+          var query = input ? input.value.trim().toUpperCase() : "";
+          var rows = document.querySelectorAll("#papers-tbody tr");
+          var shown = 0;
+
+          rows.forEach(function(row) {
+            var topic = row.getAttribute("data-topic") || "";
+            var visible = true;
+
+            if (activeTopic && topic !== activeTopic) {
+              visible = false;
+            }
+            if (visible && query.length > 0) {
+              var text = (row.textContent || row.innerText || "").toUpperCase();
+              if (text.indexOf(query) === -1) {
+                visible = false;
+              }
+            }
+
+            if (visible) {
+              row.removeAttribute("hidden");
+              shown++;
+            } else {
+              row.hidden = true;
+            }
+          });
+
+          var countEl = document.getElementById("papers-count");
+          if (countEl) {
+            countEl.textContent = shown === rows.length
+              ? rows.length + " papers"
+              : "Showing " + shown + " of " + rows.length + " papers";
+          }
+
+          var emptyEl = document.getElementById("papers-empty");
+          if (emptyEl) {
+            if (shown === 0) {
+              emptyEl.removeAttribute("hidden");
+            } else {
+              emptyEl.hidden = true;
+            }
+          }
+        }
+
+        function resetPaperFilters() {
+          activeTopic = "";
+          var input = document.getElementById("papers-search");
+          if (input) input.value = "";
+          document.querySelectorAll("#papers-pills .topic-pill").forEach(function(pill) {
+            var isAll = (pill.getAttribute("data-topic") || "") === "";
+            pill.classList.toggle("is-active", isAll);
+            pill.setAttribute("aria-pressed", isAll ? "true" : "false");
+          });
+          applyPaperFilters();
+        }
+
+        document.addEventListener("DOMContentLoaded", applyPaperFilters);
+      </script>
+    </body>
 </html>
