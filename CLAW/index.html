@@ -22,13 +22,28 @@
       document.addEventListener('DOMContentLoaded', function(){
         document.querySelectorAll('.js-flip').forEach(function(el){
           var target = el.querySelectorAll('.m-flip_item');
-          var height = target[0].offsetHeight;
-          el.style.height = height + 'px';
-          el.addEventListener('mouseenter', function(){
+          function setHeight() {
+            var height = target[0].offsetHeight;
+            el.style.height = height + 'px';
+            return height;
+          }
+          var height = setHeight();
+          function flipUp() {
+            height = setHeight();
             target.forEach(function(item){ item.style.top = -height + 'px'; });
-          });
-          el.addEventListener('mouseleave', function(){
+          }
+          function flipDown() {
             target.forEach(function(item){ item.style.top = '0px'; });
+          }
+          el.addEventListener('mouseenter', flipUp);
+          el.addEventListener('mouseleave', flipDown);
+          el.addEventListener('focus', flipUp);
+          el.addEventListener('blur', flipDown);
+          window.addEventListener('resize', function(){
+            height = setHeight();
+            if (el.matches(':hover') || el === document.activeElement) {
+              target.forEach(function(item){ item.style.top = -height + 'px'; });
+            }
           });
         });
       });
@@ -40,21 +55,21 @@
     <link rel="canonical" href="https://talkingtorobots.com/CLAW/">
     <title>CLAW Lab</title>
     <meta name="title" content="CLAW Lab">
-    <meta name="description" content="Connecting Language to Actions and the World Lab - at CMU">
+    <meta name="description" content="Connecting Language to Action and the World Lab - at CMU">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://talkingtorobots.com/CLAW/">
     <meta property="og:title" content="CLAW Lab">
     <meta property="og:image" content="https://yonatanbisk.com/images/CLAW-stacked-full.png">
-    <meta property="og:description" content="Connecting Language to Actions and the World Lab - at CMU">
+    <meta property="og:description" content="Connecting Language to Action and the World Lab - at CMU">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://talkingtorobots.com/CLAW/">
     <meta property="twitter:title" content="CLAW Lab">
     <meta property="twitter:image" content="https://yonatanbisk.com/images/CLAW-stacked-full.png">
-    <meta property="twitter:description" content="Connecting Language to Actions and the World Lab - at CMU">
+    <meta property="twitter:description" content="Connecting Language to Action and the World Lab - at CMU">
 
     <link rel="stylesheet" href="../main.css">
     <link rel="icon" type="image/png" href="https://talkingtorobots.com/images/cmu-icon.png">
@@ -64,9 +79,9 @@
       "@context": "https://schema.org",
       "@type": "Organization",
       "name": "CLAW @ CMU",
-      "alternateName": "Connecting Language to Actions and the World Lab",
+      "alternateName": "Connecting Language to Action and the World Lab",
       "url": "https://talkingtorobots.com/CLAW/",
-      "description": "Connecting Language to Actions and the World Lab - at CMU",
+      "description": "Connecting Language to Action and the World Lab - at CMU",
       "parentOrganization": {
         "@type": "CollegeOrUniversity",
         "name": "Carnegie Mellon University"
@@ -118,37 +133,40 @@
 
     <div class="wrapper" style="background-image: url(images/CLAW_Spring2024.jpg);background-size: 880px 230px;">
       <div class="content">
-        <center><p class="banner-title"><b>C</b>onnecting <b>L</b>anguage to <b>A</b>ctions & the <b>W</b>orld @ CMU</p></center>
+        <center>
+          <p class="banner-title banner-flip m-flip js-flip" tabindex="0">
+            <span class="m-flip_item"><b>C</b>onnecting <b>L</b>anguage to <b>A</b>ction &amp; the <b>W</b>orld</span>
+            <span class="m-flip_item"><b>C</b>ultivate <b>L</b>asting <b>A</b>we &amp; <b>W</b>onder</span>
+          </p>
+        </center>
       </div>
     </div>
 
-    <br>
-    <div class="row">
+    <div class="row align-items-center my-3">
       <div class="col-sm-1">
       </div>
       <div class="col-sm-6">
-        <br>CLAW, <b>C</b>onnecting <b>L</b>anguage to <b>A</b>ction &amp; the <b>W</b>orld, is run by <a href="https://yonatanbisk.com">Yonatan Bisk</a> and is housed primarily in the <a href="https://lti.cs.cmu.edu/">Language Technologies Institute (LTI),</a> with members from the <a href="https://www.ml.cmu.edu/">Machine Learning Department (MLD),</a> <a href="https://www.ri.cmu.edu/">Robotics Institute(RI),</a> <a href="https://www.cmu.edu/ni/">Neuroscience Institute (NI),</a> and <a href="https://csd.cmu.edu/">Computer Science Department (CSD).</a> 
+        <p class="mb-2">CLAW is run by <a href="https://yonatanbisk.com">Yonatan Bisk</a> and is housed primarily in the <a href="https://lti.cs.cmu.edu/">Language Technologies Institute (LTI)</a>, with members from the <a href="https://www.ml.cmu.edu/">Machine Learning Department (MLD)</a>, <a href="https://www.ri.cmu.edu/">Robotics Institute (RI)</a>, <a href="https://www.cmu.edu/ni/">Neuroscience Institute (NI)</a>, and <a href="https://csd.cmu.edu/">Computer Science Department (CSD)</a>.</p>
 
-          <br><br>
-          What're we up to? <br>
-          <ol>
-            <li><a href="../publications.html">Publications obviously</a></li>
-            <li> Group Meeting Readings: 
-              <ul>
-                <li><a href="https://mitpress.mit.edu/9780262047005/the-evolution-of-agency/">The Evolution of Agency – Michael Tomasello</a></li>
-                <li><a href="https://bookshop.org/p/books/mind-in-motion-how-action-shapes-thought-barbara-tversky/11138346">Mind in Motion: How Action Shapes Thought – Barbara Tversky</a></li>
-              </ul>
+        <p class="mb-1">What're we up to?</p>
+        <ol class="mb-0">
+          <li><a href="../publications.html">Publications obviously</a></li>
+          <li>Group Meeting Readings:
+            <ul>
+              <li><a href="https://mitpress.mit.edu/9780262047005/the-evolution-of-agency/">The Evolution of Agency – Michael Tomasello</a></li>
+              <li><a href="https://bookshop.org/p/books/mind-in-motion-how-action-shapes-thought-barbara-tversky/11138346">Mind in Motion: How Action Shapes Thought – Barbara Tversky</a></li>
+            </ul>
+          </li>
+          <!--
+            <li>
+            🌶️ takes made up by Yonatan about everyone.<br>
             </li>
-            <!--
-              <li>
-              🌶️ takes made up by Yonatan about everyone.<br>
-              </li>
-            --> 
-          </ol>
+          -->
+        </ol>
       </div>
       <div class="col-sm-4">
         <div class="row" style="justify-content: center;">
-          <a href="https://yonatanbisk.com"><img src="images/YonatanBisk_400.jpg" alt="Yonatan Bisk (white male wearing a black t-shirt in front of a window)" style="width:200px;height:200px;display:inline;float:right;margin-top:5px;margin-right:10px;margin-bottom:5px;margin-left:10px;border-radius:20%;"></a>
+          <a href="https://yonatanbisk.com"><img src="images/YonatanBisk_400.jpg" alt="Yonatan Bisk (white male wearing a black t-shirt in front of a window)" style="width:200px;height:200px;display:inline;float:right;margin:5px 10px;border-radius:20%;"></a>
         </div>
       </div> <!-- col-->
     </div> <!-- row -->
